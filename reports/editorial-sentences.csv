@@ -1,0 +1,805 @@
+﻿chapter,file,line,sentence_sha256,status,checks,text
+1,01-machine-learning-foundations.md,3,2a2f4f90ad57e2afbc696e7f7c5961e87502de1dd5006667d72a201fca4555ad,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章是繁中互動版的編輯校訂伴讀稿。
+1,01-machine-learning-foundations.md,3,6d921940f2efb0ba906047291db53e4cc96cb5b5f67d080bb993db609b1f803f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,內容依 LeeDL Tutorial 的同名章節與李宏毅機器學習課程主題重新組織，不是原書逐字翻譯。
+1,01-machine-learning-foundations.md,7,e827ccc3a1171b685f2781144ac7c64fe181d3453bb5c431a8fe602bfc787fd5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,機器學習的工作不是「讓電腦自己變聰明」，而是先指定一個可調整的函式，再用資料決定函式中的參數。
+1,01-machine-learning-foundations.md,7,45f7e5eea5dc8d25858a4405166561f6d176c5ed6decc7aafabe714c1054dd34,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型能做什麼，取決於函式族、訓練目標與資料三者的共同限制。
+1,01-machine-learning-foundations.md,11,f423fc5b91984461f99446154e2bb9c767d998a5ce5b07c2cad394b09b3c0e03,pass,zh-Hant-TW;terminology;punctuation;source-boundary,假設我們要預測明日的 PM2.5。
+1,01-machine-learning-foundations.md,11,6f4d8a5fee852682bed01949d060a9eff66a3b2397dd6fbdfabde91435e89c67,pass,zh-Hant-TW;terminology;punctuation;source-boundary,輸入可以包含今日溫度、濕度與風速，輸出則是一個實數。
+1,01-machine-learning-foundations.md,11,628479c5dbc397a871c6275d7f052910b8a01cc13d340cc479a08b2266079978,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這類「輸出一個連續數值」的任務稱為迴歸。
+1,01-machine-learning-foundations.md,13,311305d0a8b3fd74d04820f4bfb70e374d95463f1a8545cb763f45d607cdea80,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型可以先寫成最簡單的線性形式：
+1,01-machine-learning-foundations.md,19,fe4424ec5fc56deff715fcfc0333fdfefb4a96d5d8885e2fdc550a0bf8333c88,pass,zh-Hant-TW;terminology;punctuation;source-boundary,〔受保護內容〕 是第 〔受保護內容〕 個特徵，〔受保護內容〕 是其權重，〔受保護內容〕 是偏置項。
+1,01-machine-learning-foundations.md,19,65c2ce156f49aa78ac3c7fe52bc1fa5f93dbbde0ea19237e762b74209836d136,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個式子不是世界規律。
+1,01-machine-learning-foundations.md,19,a66d6cd75c18a6014179d64b33db2e2cdb6d1fbac9d3a2244fcfdf097bfe3217,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它只是我們允許訓練程序搜尋的一個函式族。
+1,01-machine-learning-foundations.md,23,4d9acf777c9f0e97f553efc3e8b855a51fc7aa9dfbea0fe4cf3b05c7ac544bda,pass,zh-Hant-TW;terminology;punctuation;source-boundary,第一步是定義模型。
+1,01-machine-learning-foundations.md,23,ad6eb0bd301b8e8da4b32f4b25cb66882d2a8697318ecb093ea3e323b684117a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型把輸入 〔受保護內容〕 映射成預測 〔受保護內容〕。
+1,01-machine-learning-foundations.md,23,cf60528b001d290183afe72ee796831e585904c94135b619d1a5dc50e552dc37,pass,zh-Hant-TW;terminology;punctuation;source-boundary,第二步是定義損失函數。
+1,01-machine-learning-foundations.md,23,a282e74c58a1f20807cfdecade6202d437c2444d8c348009e8cf6cd3345bd996,pass,zh-Hant-TW;terminology;punctuation;source-boundary,損失用一個數值衡量預測和正確答案的差距。
+1,01-machine-learning-foundations.md,23,755b3cea7ac266d2e6af6111059af7ec570430228f924f1d0e2a81b1f25bbbeb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,第三步是最佳化。
+1,01-machine-learning-foundations.md,23,1a7ec30d3b62e5b9b8851d15dab89f2a1f07e06d710c564e8b728f31e2a0fb5c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最佳化演算法調整參數，使訓練損失下降。
+1,01-machine-learning-foundations.md,25,3c64e0f960320629e6374464f62fa67bccc64b0a56c5d48b179668f4391e0874,pass,zh-Hant-TW;terminology;punctuation;source-boundary,以平方誤差為例，一筆資料的損失可以寫成：
+1,01-machine-learning-foundations.md,31,3c0af4af7d40d392993ffdbb552de536c9a72eb2995576cf5739f12326ad69f2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練時通常最小化多筆資料的平均損失。
+1,01-machine-learning-foundations.md,31,03c7bd7c01074d1226663bf9ae14a97c11be7d4c002bc763a134d6b3bde81b7e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個平均值只是代理目標。
+1,01-machine-learning-foundations.md,31,f770002cd71a3746ff47beee1b05bd131589c076e592f38a797aeb942260798e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,真正想要的是模型在未見資料上的表現。
+1,01-machine-learning-foundations.md,35,fb73119560adc6efc0b27611c0c51eef647502efe56a214a78797f8525f8a496,pass,zh-Hant-TW;terminology;punctuation;source-boundary,單一線性模型只能表達一個超平面。
+1,01-machine-learning-foundations.md,35,0554bce091d49395225278ba79fbc83ca72e9b4b07a50da8c0186bd22a93d3b5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若輸入與輸出之間存在彎曲、分段或組合關係，線性模型就會出現系統性偏差。
+1,01-machine-learning-foundations.md,35,d44d1a03d6d5b7e3bf440f06ada4ce7b91b6a5b5e583c385841dccc5601dbb2c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,神經網路以多層線性轉換和非線性啟用函數組合出更豐富的函式族。
+1,01-machine-learning-foundations.md,37,18f42c86391615a13f0781d92a8a73812b18d5e09a5a8e11061d92ef51020d8d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,「模型越大越好」仍然是錯的。
+1,01-machine-learning-foundations.md,37,12b3d6d650b9dc680e2087b0c06da348a7d42996f21c9c1403f3ee8ca1d78327,pass,zh-Hant-TW;terminology;punctuation;source-boundary,較大的函式族可以降低模型偏差，也更容易記住資料中的偶然模式。
+1,01-machine-learning-foundations.md,37,11f1f606f1291166b15d4af988c774ea9657616dea7c8049c5a8ff6a9ac0cd44,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型容量必須和資料量、正規化方式及評估程序一起考慮。
+1,01-machine-learning-foundations.md,41,ea4e910e35551cd4f2e33a1b436ea9afa7bbf1993e58050e61d7db2af331a03d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,假設資料只有三筆：〔受保護內容〕、〔受保護內容〕、〔受保護內容〕。
+1,01-machine-learning-foundations.md,41,dad4d0b4980dca2fb4435426114732ca093f5786b2c3d27ad67301ff3430d995,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型 〔受保護內容〕 可以完全貼合這三點。
+1,01-machine-learning-foundations.md,41,ebd6902379332854b05716d21bf35d61930dc0a009bcd881123371d3ac0f3aa9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,然而，三個點不足以證明真實關係永遠是 〔受保護內容〕。
+1,01-machine-learning-foundations.md,41,31d4181a5af9fdfaf7d8f87ddc970d7af8ce1877848fdc9874a23952f2962a4d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若第四筆資料是 〔受保護內容〕，原先的假設就會失效。
+1,01-machine-learning-foundations.md,43,5090532484b44943f9f9d1ff40de3224c89d1ffe128f7503b9d0174e7f1825bb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個例子提醒我們：訓練資料只能排除一部分錯誤假設，不能證明模型已找到唯一真理。
+1,01-machine-learning-foundations.md,47,1aa9e0f3bf86a249a926283fd1a7c91217a98735067decb7f334df23f468fe29,pass,zh-Hant-TW;terminology;punctuation;source-boundary,很多人把「訓練損失很低」當成模型已學會任務。
+1,01-machine-learning-foundations.md,47,e1fa86de6bec65a1506899fd48ec53c6d312f4b22a8908769a92c58c45ded117,pass,zh-Hant-TW;terminology;punctuation;source-boundary,低訓練損失只表示模型能解釋訓練樣本。
+1,01-machine-learning-foundations.md,47,dca610cf7a4260536cf55a9e7a3ad5a09851dfd3920af1a2f64e1f74b44c6a38,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它沒有直接保證泛化，也沒有檢查資料是否含有洩漏或偏誤。
+1,01-machine-learning-foundations.md,49,41e454032f15d0062395d96be61adac0e7ea55f6dc7d9f7abb40b802548ae0e0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,另一個常見誤解是把權重解讀成因果效果。
+1,01-machine-learning-foundations.md,49,bc00074959617e80a3cd143fa38263f57c6e0c8e06f3b82e41276e16f6345c40,pass,zh-Hant-TW;terminology;punctuation;source-boundary,線性模型中的權重描述的是模型內部關係。
+1,01-machine-learning-foundations.md,49,cf09f4942afb28f5b73a4b3c5f2a19f85b060ede720e74b62f00e70179241dff,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若資料不是由適當的因果設計取得，權重通常不能直接回答干預問題。
+1,01-machine-learning-foundations.md,53,e922c6d03d0feedaa35424a26e5db277a07a4a06c804a3dc75cb09ae4ded2a9f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,建立第一個模型時，先寫出四件事：輸入單位、輸出單位、損失定義與評估資料來源。
+1,01-machine-learning-foundations.md,53,8d34f4d4cf569b969c5edaefb8fe1fccbb6afb50a232abd668e8845b13927c2c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,接著建立一個簡單基線，例如平均值預測或線性模型。
+1,01-machine-learning-foundations.md,53,d89ac1a367259b751db9c14c74216be9e419e00b1304dd6d440eedaec4145143,pass,zh-Hant-TW;terminology;punctuation;source-boundary,複雜模型若無法穩定勝過基線，問題通常不在「模型還不夠深」。
+1,01-machine-learning-foundations.md,55,c705c2545624e01fba3d93878942d5e228a5ae4a46938e89d9c0c560b69bd5e8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最後請手算一筆前向計算與一筆損失。
+1,01-machine-learning-foundations.md,55,69478d0d69d89149ea0ef6d673d8f2b24d52125d23a4d1c9a3593d140dffbb5b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,你若無法用具體數字走完模型，就很難在程式出錯時判斷錯誤發生在哪一層。
+2,02-practical-methodology.md,3,acfb19e2643f3f335245b0efb5c67e4ab5cd29855b386c965da247fde1f862cd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章整理模型偏差、最佳化、過度擬合、交叉驗證與資料不匹配。
+2,02-practical-methodology.md,3,0686ec0f088004f00a73eec4f3b2a66c8d9ef9fe075d5452a935ebd26ffb60e4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,文字已依臺灣技術用語逐句校訂。
+2,02-practical-methodology.md,7,831edc14221550816b2589c104afd1fe0e6d370f1cecc1280411c486ec9e690b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型表現不好時，直接更換架構通常沒有診斷價值。
+2,02-practical-methodology.md,7,94f00fa4879bb6830be6af2e57d35525c9249efde6070c1868b04d496e280a8b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,比較有效的做法是先把錯誤分成三類：模型無法表達、訓練程序沒有找到好參數，以及模型只對訓練資料有效。
+2,02-practical-methodology.md,9,8385dd77b6f31e6b80fdb3e3e7c0d88ac2594063b694f9b2a5115cf8fecffabf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這三類問題分別對應模型偏差、最佳化失敗與過度擬合。
+2,02-practical-methodology.md,9,2619ac0317a3e1e4cc414fbaea5e559ee9c04de3b2831c9c504ed277d56e203f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它們可能同時存在，但修法不同。
+2,02-practical-methodology.md,9,37d9f4d89c91b2d9ce373be03d0e78fb5019a6b55be66bbc26b451d514c6a9c0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,增加模型容量可以降低偏差，卻可能加重過度擬合。
+2,02-practical-methodology.md,9,d771cd625e9acbd8817384ea8812114faf4b6f382d614a10bafdcb94acd24f3e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,延長訓練可以改善最佳化，也可能讓驗證表現惡化。
+2,02-practical-methodology.md,13,1800b2c4e449624f221b18e906ac2026d4710f7e368867c80001fe0d98f3de17,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練集用來更新參數。
+2,02-practical-methodology.md,13,a343851bfd0d5a0b252f7819dea1201bcbf7fce9ace68cc7577a9ae3b3bc5b76,pass,zh-Hant-TW;terminology;punctuation;source-boundary,驗證集用來選擇超參數、停止時點與模型版本。
+2,02-practical-methodology.md,13,ed569c417728861d7ccc23e0fafb6301b3657ac1cd125375600870c33030a0cc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,測試集只用於最後評估。
+2,02-practical-methodology.md,13,8bfb93e8281c4ad542843025f873a737365ddd9dc52723021cc5229878c290e2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,測試結果一旦反覆影響開發決策，測試集就實質變成驗證集。
+2,02-practical-methodology.md,15,18e8a10c08736535d9fc7baf175a8ba45b677d968638d952f7749030d04c52ea,pass,zh-Hant-TW;terminology;punctuation;source-boundary,資料切分必須符合部署情境。
+2,02-practical-methodology.md,15,f9332a34abfadadc618a5d8a66371520cbadf7d7433be321b9330fcf357c676a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,時間序列若隨機切分，未來資訊可能流入訓練資料。
+2,02-practical-methodology.md,15,c0dd18d78ef31dcc418144c8f2ba0540ce3134d54b481ce819507347f49914e9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,使用者層級的任務若把同一位使用者分到不同集合，模型可能只是在辨識個人，而不是學到可泛化規律。
+2,02-practical-methodology.md,19,1c80681b19db84f8130d9f7a825b2b3ea5f1d08b1e964c9ffbb8bd2f14b0138f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,令 〔受保護內容〕、〔受保護內容〕 與 〔受保護內容〕 分別表示訓練、驗證與測試誤差。
+2,02-practical-methodology.md,19,25c8048e9fb87c8887dbd9d994ed2ad742dab3b0722ad0fc912a5dc16b0ec7c9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若訓練誤差就很高，先檢查模型偏差或最佳化。
+2,02-practical-methodology.md,19,5effb2ad30db49b33f5734cd215c784feb57b9e9792cdb93250325507f724c7d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若訓練誤差低而驗證誤差高，優先檢查過度擬合、資料洩漏與切分方式。
+2,02-practical-methodology.md,21,99b0a975755d410ba72094f1b7d131628fe0782cd68491924cb00faaf0991321,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若驗證誤差低而測試誤差高，問題通常不是模型突然失效。
+2,02-practical-methodology.md,21,3e25bf52c3160486d1a0f4d73d12bf47216948f6499d0400f4954a97671a11cf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,更常見的原因是開發過程已對驗證集過度調整，或測試分布與驗證分布不同。
+2,02-practical-methodology.md,25,dffd56e164005e2d248643f5481985d50dd139264b466f1033654a096500c323,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練資料和部署資料可能來自不同裝置、族群、語言或時間。
+2,02-practical-methodology.md,25,6f7dc88f6b62e227095382cbfd6bac5a33d286f397465633e8980599864db4fd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,此時，單純增加訓練資料不一定有效。
+2,02-practical-methodology.md,25,6744a152f00d026d42d63b8170d4a15e7526ed1d9316feb22b3819929d28662e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,你需要知道新增資料是否接近目標分布。
+2,02-practical-methodology.md,27,a846f6a6e77aa73906143be076e17e8b31d144a25956ebae18a9fdfb3343c1f9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一個實用做法是建立「訓練開發集」。
+2,02-practical-methodology.md,27,b804156759f175fb503d3c14b32ff9b795a28af0ef22d7aca5bee7dbb8b64765,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它從訓練來源抽樣，但不參與訓練。
+2,02-practical-methodology.md,27,391e69e574a57863dc6e646832822a67cdfea331f00f33d447158330b1a6d1a8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若模型在訓練開發集表現好，在正式驗證集表現差，主要問題是分布不匹配，而不是一般過度擬合。
+2,02-practical-methodology.md,31,bd9224e101d0919ee018bec51e44985558b9ed8a90cd788b9c3a7e9d6d512806,pass,zh-Hant-TW;terminology;punctuation;source-boundary,資料量很少時，〔受保護內容〕 折交叉驗證可以減少單次切分的偶然性。
+2,02-practical-methodology.md,31,19c54414985e0355bbc3515e98cd08f307bc18f0d207182fa21f2cf2db04da26,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它會產生多個模型與多個分數，因此報告時應呈現平均值與變異，而不是只挑最好的一折。
+2,02-practical-methodology.md,33,01e100c4a64f4e6b99852b94d746a9e7ab52d675444c611c32ed8ccea8a6ba37,pass,zh-Hant-TW;terminology;punctuation;source-boundary,交叉驗證不會自動修正錯誤的資料單位。
+2,02-practical-methodology.md,33,8762d24a7610151c6f627a281ebf567702a646272751e060d1615d087a90a6a5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若同一病人的多張影像散落在不同折，模型仍可能看到高度相似樣本。
+2,02-practical-methodology.md,33,7e13b5ac6c312f0b3d20f7fa95fc2e0ca0fa14a903dd76bfded02af7665551f8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,分折必須在真正獨立的單位上進行。
+2,02-practical-methodology.md,37,c214846706e5fa8cfa7d4db01d5f5bae1ae47a4c847e774ec18b3260215444ab,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先建立可重現基線。
+2,02-practical-methodology.md,37,ed0b5528ad03c2fb644ec00918e8775abb7c662c15453567abd62269d9c8a675,pass,zh-Hant-TW;terminology;punctuation;source-boundary,再畫出訓練與驗證曲線。
+2,02-practical-methodology.md,37,581353f7dfc30d52aaa9adc1288e95828bca01448f012bc4656fcfd8910bb475,pass,zh-Hant-TW;terminology;punctuation;source-boundary,接著抽查錯誤案例，並把錯誤依資料品質、標註、模型能力與決策閾值分類。
+2,02-practical-methodology.md,37,5c19a90a119ad6bfe3171d76829cb68f74575e5ff4c603b3de97536a26f129b6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最後只改動一個主要因素，再比較變更前後結果。
+2,02-practical-methodology.md,39,29fb13d69a8b134bd8c324ba8912dcf9eaac54ddb857acae815e1c1443a4dfd9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個流程看起來比直接換模型慢。
+2,02-practical-methodology.md,39,0504cbf6bf0cc9cadfbf609286787d5c17c12ff10057de41068b2d12ad02b264,pass,zh-Hant-TW;terminology;punctuation;source-boundary,實際上，它避免把多個不確定因素混在同一次實驗中，通常會縮短總開發時間。
+2,02-practical-methodology.md,43,fbd5210537667db4e3a2ae5a9c0344c486856bad46ec4717dc1587bdea40faea,pass,zh-Hant-TW;terminology;punctuation;source-boundary,「測試集完全沒看過」不代表測試沒有偏誤。
+2,02-practical-methodology.md,43,7f3f7c6ae54df732f8b6fdc5253243dcbedeb9e43d179931167e3b0787f692e1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,資料收集方式、標註準則與取樣比例仍可能使測試集偏離真實環境。
+2,02-practical-methodology.md,45,1dbd558eeab850323c5fe48b777356078937b2be01d8fdda1a69fb29416af55c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,「平均準確率提高」也不代表所有使用者受益。
+2,02-practical-methodology.md,45,b3d4b2b805fb49a183211c43a39d68abac54c8cc1c001ae71ebe3abba52cd447,pass,zh-Hant-TW;terminology;punctuation;source-boundary,重要應用需要分群檢查、校準分析與錯誤成本。
+2,02-practical-methodology.md,45,9e73b3e274ae266b3824789ccc1963798c255f0e2d16aec4e21871d2856c6342,pass,zh-Hant-TW;terminology;punctuation;source-boundary,單一總分可能掩蓋少數族群的嚴重退步。
+3,03-deep-learning-foundations.md,3,fda7cf83981313d3185471c0b766b8cba9f28964e551eb558cb760e631940811,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章涵蓋臨界點、批次、動量、自適應學習率、分類損失與批次正規化。
+3,03-deep-learning-foundations.md,3,0cb8f3f82bd1740207d9e3ff482a4f70f1f1959d23a33873cd983552770e5844,pass,zh-Hant-TW;terminology;punctuation;source-boundary,公式與術語已逐項複核。
+3,03-deep-learning-foundations.md,7,503a62109300023993b6232b8c2b7449c0b96c6c519668cfd85380ce945cd297,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練神經網路時，梯度接近零只表示一階變化很小。
+3,03-deep-learning-foundations.md,7,844a5d7d6b4ad303fb95f8f3efb83c061740ae20b5ee5afa58bf9f46544e6ac1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,臨界點可能是局部最小值、局部最大值或鞍點。
+3,03-deep-learning-foundations.md,7,20e8263e48b946edddefd81e177ce0bc5f62ac84ef5ad350c45683d76f206f4c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,高維空間中，鞍點常比壞的局部最小值更值得注意。
+3,03-deep-learning-foundations.md,9,e028e11abf6dfe4c8c1b16d67426ed04fb3c6bb65958516ec250f40f6f94d0ef,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Hessian 矩陣描述二階曲率。
+3,03-deep-learning-foundations.md,9,bd7edf9d8b461d94aceb185f35fd7bc98474ffb549312dcf27f43c1ad9a2aba2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若其特徵值有正有負，臨界點沿某些方向上升，沿另一些方向下降，因此它是鞍點。
+3,03-deep-learning-foundations.md,9,110b5fb6a481633229f8f994b7119fa13d04c09da88aa9b4efc62a0286c1752e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,實務上很少直接計算完整 Hessian，因為參數量通常太大。
+3,03-deep-learning-foundations.md,13,7f212e89b58c44f727157ec5bbdac518fe56c28374e58f909e42d09cbce8557c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,小批次梯度是完整資料梯度的隨機估計。
+3,03-deep-learning-foundations.md,13,7fe17b779e3aa303e3d641511b4284a23bb723fafbc4169c68b7ffe22a2d5f66,pass,zh-Hant-TW;terminology;punctuation;source-boundary,小批次較小時，單次更新便宜且雜訊較大。
+3,03-deep-learning-foundations.md,13,8dcb013bd799a426556eb2c7556ddb37c943cee375ad7e01f6bf731b338bed28,pass,zh-Hant-TW;terminology;punctuation;source-boundary,較大的梯度雜訊有時能幫助模型離開平坦或不良區域，但也會使訓練曲線更抖動。
+3,03-deep-learning-foundations.md,15,e5a116f6a5b5f39d6b51b932a2eab54ee61eba78d8e496a516c8705908f9d1fa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,大批次能提高硬體利用率，卻不保證每個訓練步驟更有價值。
+3,03-deep-learning-foundations.md,15,646934527d2a3f3eaa534519e6feacd9ea851401011185b20a0bb100391b7c8f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,比較不同批次大小時，應同時說明更新次數、看過的樣本數、學習率與總計算量。
+3,03-deep-learning-foundations.md,19,ae7a16a0f311b33c37485cfca643747a7933ac1cf684cfe270e7be9eb418be20,pass,zh-Hant-TW;terminology;punctuation;source-boundary,普通梯度下降只使用目前梯度。
+3,03-deep-learning-foundations.md,19,7c22a956043637b767a7743f77dd41bfd32afe3e9be5a6a82c20b4e64e389f99,pass,zh-Hant-TW;terminology;punctuation;source-boundary,動量法保留一個速度狀態：
+3,03-deep-learning-foundations.md,25,dbe8041d95a2eaa3acce30e3b15257278b9d468e7611390d81d650a1b2ece2a1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,當多個步驟的梯度方向一致時，動量會累積速度。
+3,03-deep-learning-foundations.md,25,4595852f953ccb2f5724ae311c986441ab35ea5d6e3fcd6a6fae34af42a15031,pass,zh-Hant-TW;terminology;punctuation;source-boundary,當梯度方向來回震盪時，累積效果會互相抵銷。
+3,03-deep-learning-foundations.md,27,06ed2264c78e75fd518ccad0c1160af0a5b24e7662123f482fdb44fdca94c8e8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,AdaGrad 會依歷史平方梯度縮小每個參數的有效學習率。
+3,03-deep-learning-foundations.md,27,7303d0aa4e1468b051f46eb6e6f828af837ec2c12916b1340104b43cb01c8f7e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,RMSProp 以指數移動平均避免分母只增不減。
+3,03-deep-learning-foundations.md,27,285137367925ba871d37d16413c9027340f5bbc7546cc3461dccecb6d501ac20,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Adam 再加入一階動量與偏差修正。
+3,03-deep-learning-foundations.md,27,ca8c1c723bba6cc9c4e7f54db22b68eaffb79eb28286bdea9fc67ee0f05812cf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些方法不是免調參按鈕。
+3,03-deep-learning-foundations.md,27,4139e3591417cd9efb0bef7de1ed4a66e80106e3ac059aaffd798f9f7d07de8d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,學習率、權重衰減與訓練長度仍會顯著影響結果。
+3,03-deep-learning-foundations.md,31,3bb9d94a7319f88bbfa2b412e408d078232942593b1dd0464ab7d4754dd57e25,pass,zh-Hant-TW;terminology;punctuation;source-boundary,多類別分類常以 logit 〔受保護內容〕 經 softmax 轉成機率：
+3,03-deep-learning-foundations.md,37,d2f4efaabb32eb193a39354677f3e478440c4b822e8fb6346fb4192d476bdd80,pass,zh-Hant-TW;terminology;punctuation;source-boundary,交叉熵會對正確類別的低機率給予較大懲罰。
+3,03-deep-learning-foundations.md,37,907d2f725e5bfced895d27fc22c4c81ef9ad3006d6125f80e794e6566eb5132f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,實作時應直接使用框架提供的穩定版本，不要先手動計算 softmax 再取對數。
+3,03-deep-learning-foundations.md,37,167e037bb724cef9fcfdc11372c47cbb0fa7457b06f75089ff2b5d9b3167cc1c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,後者容易出現數值溢位或 〔受保護內容〕。
+3,03-deep-learning-foundations.md,39,994199c84a819af4e265ee3d6b6a34808cbdf70c2ef13dd18a74da55b4acf2a5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,分類準確率和交叉熵回答不同問題。
+3,03-deep-learning-foundations.md,39,2066961d38d0539208afc6d29ac756d5ed4128846edddf433168e513824b0fe7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,準確率只看最大機率的類別是否正確。
+3,03-deep-learning-foundations.md,39,443cbee85e23360d2f0e91258bc3938231e56170eadd80bda1f1545ed45341b5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,交叉熵還會懲罰過度自信的錯誤。
+3,03-deep-learning-foundations.md,39,7d73ef4e0c1607869609cf47191ce999786083a848b11f3c5fa05f7c2b97a8e1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,因此，兩者可能朝不同方向變化。
+3,03-deep-learning-foundations.md,43,a18a93ae5afdbbd8f509ba333e14bc100788741499c0ca390d8e980f746a5cfd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,批次正規化以一個小批次的平均值與變異數調整中間表示，再學習縮放與位移。
+3,03-deep-learning-foundations.md,43,8cdc63b9ee90aa3b3726f56b9b2cde83d9bc70153891cc6c254398ebc62f310d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練時使用批次統計量，推論時通常使用移動平均統計量。
+3,03-deep-learning-foundations.md,45,447ff2fcb3287e44f585eb80ac8dac466df9aae333acf67d86ad811be1f639d4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個差異會造成常見錯誤。
+3,03-deep-learning-foundations.md,45,efe8f2fe56f6587335bd532d44261a50f61d8a370b0d4bff61f13ee0ed703aca,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若模型在推論時仍停留在訓練模式，輸出會依同一批次中的其他樣本改變。
+3,03-deep-learning-foundations.md,45,b16e9148df7cfe49f7c0adb63e288c8792069ce0606546a9b1cdca389e9d5b54,pass,zh-Hant-TW;terminology;punctuation;source-boundary,小批次或分布漂移也可能使統計量不穩定。
+3,03-deep-learning-foundations.md,49,9ac8af3155a447e2dc3ac68e55144788c8fc08e3e68c32d47d67bda5640055c1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請同時記錄訓練損失、驗證損失、梯度範數、學習率與參數更新量。
+3,03-deep-learning-foundations.md,49,06d689bdbcf55fefffe11c42edad7a1a676087562c5f4140b8b38e69e99184cb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只看損失很難區分梯度消失、梯度爆炸與學習率不合適。
+3,03-deep-learning-foundations.md,51,98f10dcadcf9827db9afc004fa7e0d0c4c12ff6c8e5b7ef6aecb83558c27dfd4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若訓練突然產生 NaN，先檢查輸入範圍、損失中的除法與對數，再檢查學習率與混合精度。
+3,03-deep-learning-foundations.md,51,79306be77a92b02ddd99d3f61d091741848d9eefa767205e08a5cc7015b0b5b6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,直接降低學習率可能暫時掩蓋問題，卻不一定修正根因。
+4,04-convolutional-neural-networks.md,3,a2ac29bcd214f67e1a5554cd82a0153e60b335bba96d39e9433eda43c517192c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章以感受野、參數共享與下採樣說明卷積神經網路。
+4,04-convolutional-neural-networks.md,3,22370b59e0e8a2d880dec2a018804a6919d9c15463b4df7c71af8380972a8023,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它保留原課程的直覺導向，但使用重新撰寫的繁中內容。
+4,04-convolutional-neural-networks.md,7,02a2a72e17c3c644b200160773c98780c85905804f756f1ced12b9a4072b1179,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一張影像可能有數百萬個像素。
+4,04-convolutional-neural-networks.md,7,69e0afff79c113283254bdea208eca49ec172069e0c1742674d7d8a8d0fa2ab6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若每個輸出神經元都連到每個像素，參數量會快速膨脹。
+4,04-convolutional-neural-networks.md,7,bfae9bf3d46ca5264ee1eaa5724225d5e6cb6c331f0fc6a23bf05ca332d2b013,pass,zh-Hant-TW;terminology;punctuation;source-boundary,影像還有兩個重要結構：局部鄰域通常比遠距像素更相關，同一種模式可能出現在不同位置。
+4,04-convolutional-neural-networks.md,9,230b113f2a4ea23afaf4ffa068bd7ecdf4ac8e64950d3cac67c19864aa0c8d07,pass,zh-Hant-TW;terminology;punctuation;source-boundary,卷積神經網路利用這兩個結構，限制每個單元只觀察局部區域，並在不同位置重複使用同一組權重。
+4,04-convolutional-neural-networks.md,13,fcd483e694d2c05e574248bf52c632c6ee834f49b2c4e5d8e9ce4c6c3253765e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,二維卷積的單一輸出可以寫成：
+4,04-convolutional-neural-networks.md,19,3821edf1d793150548693ff322d462c0407f1696130225e20f785d183d1e1f4b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,〔受保護內容〕 是卷積核，〔受保護內容〕 與 〔受保護內容〕 分別是輸入與輸出通道。
+4,04-convolutional-neural-networks.md,19,32806dfde94a2bc18182e01c7b0824b933332aa629ff29cd92a0d5f69e800fce,pass,zh-Hant-TW;terminology;punctuation;source-boundary,深度學習框架通常實作互相關，而不是數學定義中會翻轉卷積核的卷積。
+4,04-convolutional-neural-networks.md,19,875245ea98fd44527c4f1e1a06ccdb4579932bb9029fb30ea272da1635f0e6b2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型訓練會吸收這個差異，因此實務上仍沿用「卷積」名稱。
+4,04-convolutional-neural-networks.md,21,e0cc44c2e23b690296ef8f5fcebeae08e96d7d8ccf2b176baaef0d4b61cc9fdf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,感受野不是固定只看一個小窗。
+4,04-convolutional-neural-networks.md,21,c5f84215acd25bc19aaa5702fd72eb4140a4b0c8725c053c79d3e7a1b3193e2d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,多層卷積堆疊後，上層單元能間接整合更大的輸入區域。
+4,04-convolutional-neural-networks.md,21,0282746d1f88b43e9023e23a81ff2ca6d0757c69bd76d22b835ee28ff5f1a69a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,步幅、膨脹率與池化都會改變有效感受野。
+4,04-convolutional-neural-networks.md,25,f4752f14931d32bfdc40535d44662a6c38267b73d1c55c65ea788a26f65880f3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,同一個卷積核在所有位置使用相同參數。
+4,04-convolutional-neural-networks.md,25,bfa49136174f41976bc277200eb549715b310ecb1a01dc42f63cf990f2fe2512,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這使模型對平移具有等變性：輸入模式移動時，特徵圖中的回應也會跟著移動。
+4,04-convolutional-neural-networks.md,27,16996f6d8fb8411e9eea00b2659a71f5d5c60cea453f3b26324f82afec8b0f8d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,等變性不等於不變性。
+4,04-convolutional-neural-networks.md,27,458d0a0d6b948654fc8e4633ae016d57d87e63354255658bb1e8ff4b97663449,pass,zh-Hant-TW;terminology;punctuation;source-boundary,分類模型通常還需要池化或全域聚合，才會降低輸出對位置的敏感度。
+4,04-convolutional-neural-networks.md,27,0a987f4b825e36f38f50ef557e02fe07f0ddf7182e84400202dd9a1bc92900c9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若任務需要精確位置，例如語意分割，過度下採樣反而會傷害表現。
+4,04-convolutional-neural-networks.md,31,dcfd116767c3d9e8e948a449d0622efec86c11f3f9a1a1c96ae6dcfcf61a535f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最大池化與有步幅卷積可以降低空間解析度，減少計算並擴大感受野。
+4,04-convolutional-neural-networks.md,31,d844ce57487c0639040fa1660d46cbb5a24d6573bb125b3330538977f6426bc1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,代價是細節資訊可能消失。
+4,04-convolutional-neural-networks.md,31,e45b719842fcfd9b56b08ed9a192b8bb9a51b69a3fbdc82d400293389f57f471,pass,zh-Hant-TW;terminology;punctuation;source-boundary,小物件偵測、醫學影像與文字辨識尤其容易受影響。
+4,04-convolutional-neural-networks.md,33,28ebd468311c9dd120e970cdd2701f4dbf5ba52bac9005447e5e594bec78932b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,設計網路時應先問任務需要哪一種空間精度。
+4,04-convolutional-neural-networks.md,33,4e920ba5bcb8225a36ab65752fba6896f0c395e0b8ffbdc296dd54346ce8894b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不要因為經典架構有池化，就在每一層機械地把尺寸減半。
+4,04-convolutional-neural-networks.md,37,6897828b5530985b2b1ded396e9581584eebbf9eee817862e9a15e6aead67498,pass,zh-Hant-TW;terminology;punctuation;source-boundary,假設輸入是 〔受保護內容〕。
+4,04-convolutional-neural-networks.md,37,e4c46e4c5fa40a811665145cd92039a2efb0775adf9b3f9e4712b666305d820f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,使用 16 個 〔受保護內容〕 卷積核、步幅 1 與一格填補後，輸出是 〔受保護內容〕。
+4,04-convolutional-neural-networks.md,37,4ae6f63c1d54584a8f098b31f16b6ee2a7361f62301e8ea32e2ced7015820a51,pass,zh-Hant-TW;terminology;punctuation;source-boundary,接著使用 〔受保護內容〕、步幅 2 的池化，輸出變成 〔受保護內容〕。
+4,04-convolutional-neural-networks.md,39,9f17304078b0adeeadbcf63382ac8fd239f85d7b6f59d2539c52e359a313e295,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個追蹤應包含張量形狀與參數量。
+4,04-convolutional-neural-networks.md,39,8eaa982b503a242627bc8fc207db5e3d9fefee6757e6940021e7a918bc43b321,pass,zh-Hant-TW;terminology;punctuation;source-boundary,卷積層參數量是 〔受保護內容〕，與影像寬高無關。
+4,04-convolutional-neural-networks.md,43,f63bcd5cc921116994a745d328bc7b939f8a9b44ecad46d252bf95b8a6b61269,pass,zh-Hant-TW;terminology;punctuation;source-boundary,卷積核不一定能被直接命名為「眼睛偵測器」或「邊緣偵測器」。
+4,04-convolutional-neural-networks.md,43,d7aa7adf88338809b9a292e10d6f943dbd9d0cabd97474ced170a77f18a47a4a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,早期層有時呈現可辨識模式，較深層通常是分散式表示。
+4,04-convolutional-neural-networks.md,43,22b194199cbf74b406d1d412ee2234b848dd1e16e4f7abcda9f13a6ee616dc7c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,單一通道的視覺化不能充分解釋模型決策。
+4,04-convolutional-neural-networks.md,45,2a80fb7a0305fd61d4b1744d48526255b58580834752cfb006b4f6f4cdf91950,pass,zh-Hant-TW;terminology;punctuation;source-boundary,另一個誤解是「CNN 天生不受平移影響」。
+4,04-convolutional-neural-networks.md,45,eee4d6c960e0e669742b70bcab2af2feda7129d890647f2cace72f70f361f9eb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,填補方式、邊界、步幅與池化都會破壞理想性質。
+4,04-convolutional-neural-networks.md,45,ae68bd79e5644a4975152aacf5a55e1d4c0dbaced52ef4b2a520b6bd70ee7be6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,實際不變性仍需透過資料增強與架構設計驗證。
+4,04-convolutional-neural-networks.md,49,fe9c9893fbfc5f701508d52221b178124f3c45ff529af7619013d38316650236,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每新增一層就列出輸入形狀、輸出形狀、參數量與理論感受野。
+4,04-convolutional-neural-networks.md,49,c2c088e1e5c6144fc3a75015ee5361d5842b96470b256ef7e9d78a79851d0b41,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這張表比只看模型摘要更容易發現尺寸錯誤。
+4,04-convolutional-neural-networks.md,51,56bfce1147383585de969d68da70bc98a52e5ce739b6a0584f7271729b3fb059,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請另外檢查資料增強是否保留標籤語意。
+4,04-convolutional-neural-networks.md,51,2a5d2d8d55b6207132fcd1ec8ada8c24125fb0d8f43281163e209c1b35b64824,pass,zh-Hant-TW;terminology;punctuation;source-boundary,水平翻轉適合許多自然影像，卻不一定適合文字、心電圖或具有左右意義的醫學影像。
+5,05-recurrent-neural-networks.md,3,0313ec50ae2bc37f70323930ee1791468426380eed304e44fe0cb73e8627fa27,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章說明序列狀態、LSTM、雙向模型與梯度問題。
+5,05-recurrent-neural-networks.md,3,f4eb03e81884d80297f87140c564e19eaecb8441ea4aedf326119203baf2ef13,pass,zh-Hant-TW;terminology;punctuation;source-boundary,用語已統一為循環神經網路、隱藏狀態與閘門。
+5,05-recurrent-neural-networks.md,7,779921ed4a3c967942d825c2aaf4d825e6b5606cb01449366ef22695cd8e66f0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一般前饋網路把每個輸入獨立處理。
+5,05-recurrent-neural-networks.md,7,c810644edb43d55bf45e541f13cda7b9b7c176a2606a76f8f00efd605badc0f8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,序列任務則需要知道先前發生了什麼。
+5,05-recurrent-neural-networks.md,7,2a1a707ce0d845b8aaf2f9a02fc2b94c69d1eeb3a75c91a809238254564a5bee,pass,zh-Hant-TW;terminology;punctuation;source-boundary,循環神經網路以隱藏狀態 〔受保護內容〕 保留到時間 〔受保護內容〕 為止的摘要：
+5,05-recurrent-neural-networks.md,13,0e44f27c276fd1ea5a12f4558151bf4df8e7ad6ba8c9682e1e228d0a948aaaa3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,同一組參數在所有時間步驟重複使用。
+5,05-recurrent-neural-networks.md,13,aefe851659c9c8807dca4230f7f39c211ec57603fed1e85e9fc5a332fc931138,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這讓模型可以處理不同長度的序列，也讓誤差會沿時間反向傳播。
+5,05-recurrent-neural-networks.md,17,b87ba607f17f98e7009d2ac497484f2b83cd6025362e9d7063f5860453b6fd75,pass,zh-Hant-TW;terminology;punctuation;source-boundary,〔受保護內容〕 的維度有限，因此它必須壓縮歷史。
+5,05-recurrent-neural-networks.md,17,98a00f11582e55407c61c6ac1857dd3a8ebddab0edbff37196c5ed8ffa03970a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,壓縮會保留對目前目標有用的資訊，也可能丟失長距離依賴。
+5,05-recurrent-neural-networks.md,17,050a07395449bbe6dce1d084de8f8ae982ce4a06312a74b47aac7b7bab2a506d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型不是把整段文字原封不動放進一個向量。
+5,05-recurrent-neural-networks.md,19,c576c1f6e5285ca2474e13361e6cf89e64e6d068e29ad3574b1ebf7b38180ead,pass,zh-Hant-TW;terminology;punctuation;source-boundary,序列到標籤任務可以只讀取最後狀態或聚合所有狀態。
+5,05-recurrent-neural-networks.md,19,73f2aaf8c9a28048abc7172ea04fa53a716ff61f35a32300d74b103f8652d019,pass,zh-Hant-TW;terminology;punctuation;source-boundary,序列到序列任務則需要為每個輸出位置產生表示。
+5,05-recurrent-neural-networks.md,19,dbf5262f30f08abf01f2597adf29aaebea90c4a3d850482a018ff94d66458aaf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同讀出方式對資訊瓶頸有不同影響。
+5,05-recurrent-neural-networks.md,23,ae512dab40381432ccc17c66c3f0bb8d9fc1d35a213740759cbad0bfc01a4274,pass,zh-Hant-TW;terminology;punctuation;source-boundary,時間反向傳播會反覆乘上狀態轉移的 Jacobian。
+5,05-recurrent-neural-networks.md,23,9f458ce4d3f2b0d6229c6ef6a889193655b0bbd63bef56082a4729f6e8574769,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若相關特徵值長期小於 1，梯度會指數衰減。
+5,05-recurrent-neural-networks.md,23,9dcfe243d022fa889f756267ff0722dff3376184ce757df13a3464cda48ee063,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若長期大於 1，梯度可能爆炸。
+5,05-recurrent-neural-networks.md,25,d2afff37673c8d6c3e4443ad424c052a1a678d4e9d498347aadfcadef1e15097,pass,zh-Hant-TW;terminology;punctuation;source-boundary,梯度裁剪可以限制爆炸，卻不能恢復已消失的訊號。
+5,05-recurrent-neural-networks.md,25,d2937940cee31a9a648746dfa079fe0acfea42a6bff7bf2100dc11410d90388d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,較好的狀態更新、殘差路徑與正規化能改善問題，但仍需透過序列長度與梯度統計驗證。
+5,05-recurrent-neural-networks.md,29,6db10b9b284c1fc27f876689800a6d0ad20886c40f89fe1d09aa178a5cfa5807,pass,zh-Hant-TW;terminology;punctuation;source-boundary,LSTM 引入細胞狀態與多個閘門。
+5,05-recurrent-neural-networks.md,29,c897d71a0b27bcb233ee32c2ebc024bff6997a6850d412d2253c456deeb18a5b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,遺忘閘門決定保留多少舊狀態，輸入閘門決定寫入多少新資訊，輸出閘門決定暴露多少內部狀態。
+5,05-recurrent-neural-networks.md,31,89a5b76f56e3f3823091080b8caa077f49d4b18e0ddcf8db2548923e9fe1a089,pass,zh-Hant-TW;terminology;punctuation;source-boundary,其重要直覺不是「它永遠不會忘記」，而是模型能學習何時建立近似加法的資訊通道。
+5,05-recurrent-neural-networks.md,31,eb886f894f3a211a6bafbabfb07ff816d43b19fc5b7d07215573ebc42d11342b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這條通道比反覆經過飽和非線性更容易傳遞梯度。
+5,05-recurrent-neural-networks.md,35,d4907f9570bf7ebea46c0879b2c2aa904692a7d7d4516beceb27c67a295a0ca9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,雙向循環神經網路同時讀取前文與後文。
+5,05-recurrent-neural-networks.md,35,6be40510d1140e9231cd955829b8b8834b4bdd787f557c1c9e96e15f28eada1e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它適合離線標註，例如句子中的詞性標記。
+5,05-recurrent-neural-networks.md,35,ed3df73df02e3e8bfac1435575c60bc69ceec2995126a79440cc81afa0e34e40,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不適合需要即時生成的因果場景，因為未來輸入在決策時尚不存在。
+5,05-recurrent-neural-networks.md,37,1440e6ed44f7be47b1532aeeecfb570e8445a6aee9c023fd354607bb2484c8e3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,把雙向模型用在即時系統前，必須先確認延遲與可用資訊。
+5,05-recurrent-neural-networks.md,37,098e20e15ed315f1d5623026477a14c0d5703d2091d2bdee6ce5e0bf81a6cfcf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,離線評估若使用未來訊息，部署結果會產生不可避免的落差。
+5,05-recurrent-neural-networks.md,41,cecfcf0558e1557937a2d659210c8b1a92ec106c20e5a3ef0c535e9d1d6a1a6b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,考慮句子「這部電影不算好看」。
+5,05-recurrent-neural-networks.md,41,c3967dd5d453fcc7314bbc6073926538a33402ab6eb4ade9d4ee8b09b13b32b3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若模型只看到「好看」，它可能預測正面。
+5,05-recurrent-neural-networks.md,41,ff9a14a92e50592bbf44727e9c8e921c02f1829c12d3a22c1ebc18cd81823ffb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,循環狀態需要保留「不算」帶來的否定作用，直到讀到後面的評價詞。
+5,05-recurrent-neural-networks.md,43,a97170927301d65a5f695376d91a9324de0488ee703545932e651708f279a8f3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個例子也揭露限制。
+5,05-recurrent-neural-networks.md,43,f63870a8a84451ef1f6eb432cd8bb6dbcff473518174ffa54b2102da5c7e58f8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若否定詞與評價詞相隔數百個詞，單一路徑狀態可能難以保留訊息。
+5,05-recurrent-neural-networks.md,43,aba7ea5b6a49be0c8ba25b9e4f2125b1454e618df5b0144636e3e82618fa9507,pass,zh-Hant-TW;terminology;punctuation;source-boundary,注意力機制提供了更短的資訊路徑。
+5,05-recurrent-neural-networks.md,47,02841633c764e87da7f1951da9017ed13d037b6bbe3cc89de53f25ed5051e980,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練序列模型時，先畫出有效序列長度分布。
+5,05-recurrent-neural-networks.md,47,0dd0506121fd7904dc17f4eb2dd69d319015fa21378ee4653be1cee67ad3223c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,固定截斷長度會直接決定模型可觀察的歷史。
+5,05-recurrent-neural-networks.md,47,32c08a31ba34654225cb9cfc798826971c7defb2f222ce16df7789cbfb580115,pass,zh-Hant-TW;terminology;punctuation;source-boundary,填補位置必須用遮罩排除，否則模型會把填補符號當成資料。
+5,05-recurrent-neural-networks.md,49,5d8f86d23af14ab17745341d1b76dd7ac796dfa12eb9c6d207a59f44f4ef3e2e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請同時檢查教師強制與自由生成的差距。
+5,05-recurrent-neural-networks.md,49,c9e3234583b0d03e7e37e8d2395f16b20beff28fdb65c83dd3b1c076dee93ec9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練時若永遠餵入正確前一個詞，模型在生成時面對自己的錯誤輸出，誤差可能逐步累積。
+6,06-self-attention.md,3,690a2917a1400cfea5af8266eefa9871843c123562e36b27a17ec17e73742799,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章以查詢、鍵和值拆解自注意力。
+6,06-self-attention.md,3,86c2c4aa21ebc21a2c08faca090e08562f925ca10e20bca94dc89001da333193,pass,zh-Hant-TW;terminology;punctuation;source-boundary,公式、縮放因子與遮罩語意已逐項複核。
+6,06-self-attention.md,7,1fc1fd48ab7341c38f244413336037b23191684ea639ea4e368a5fe9dee08af6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,循環模型讓資訊逐步通過相鄰時間點。
+6,06-self-attention.md,7,6b8b3636f9c44c528402ad402737bfc50ad1062e01e2bde570a7a62ef00d2147,pass,zh-Hant-TW;terminology;punctuation;source-boundary,長距離關係需要經過很多次狀態更新。
+6,06-self-attention.md,7,4b50134ebc68a67cf8c1db1633eabf19359459ef6b49974452d7aecbf42633bb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自注意力讓每個位置直接讀取其他位置，縮短資訊路徑。
+6,06-self-attention.md,9,70f21e1bcdb06eead7b74620be1414ab48125c4d86dcd6cb0cf1ee4e73adbe3b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它的代價也很清楚。
+6,06-self-attention.md,9,0bfd9239831852827f123456a81e6a6a2e8ae4891c1693f4952e6ae85882b7a9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,完整注意力需要建立長度平方的相似度矩陣。
+6,06-self-attention.md,9,fdb4042f6d9ecaf650f811c66fc1ba47b9640144f127b510600db5bd4c2219cc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,序列變長時，記憶體與計算成本會快速增加。
+6,06-self-attention.md,13,bdedb4dabee80196f1f766b142016626c8375e2f47b1855815421d516764becb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,對輸入矩陣 〔受保護內容〕 做三個線性投影：
+6,06-self-attention.md,19,53c6079a97f982bfaf0423e2ecadc43d249a7a4941f8661315c6db7d7d1fcd47,pass,zh-Hant-TW;terminology;punctuation;source-boundary,縮放點積注意力為：
+6,06-self-attention.md,25,eb1002be0501c9e0c7886683c104f2e1205d55f48c3e317451d993e2d7b8e005,pass,zh-Hant-TW;terminology;punctuation;source-boundary,〔受保護內容〕 衡量每個查詢與每個鍵的相容程度。
+6,06-self-attention.md,25,c73e13db8f81e1d300a9d2ebd1005ef9915e14a95328ebf6dc8d248205766d68,pass,zh-Hant-TW;terminology;punctuation;source-boundary,〔受保護內容〕 是遮罩。
+6,06-self-attention.md,25,8d90ddd951e030a3fa1f234709b7c3fc51099777db66fe7e86f4e139dd72ac18,pass,zh-Hant-TW;terminology;punctuation;source-boundary,除以 〔受保護內容〕 可降低高維點積的尺度，避免 softmax 過早飽和。
+6,06-self-attention.md,29,e21bd6beb915746101fc390b3cd3ad379e4c4143b171e3100f95fc369178c0a0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,權重表示在目前參數與輸入下，值向量被加權聚合的比例。
+6,06-self-attention.md,29,9f35ee2f2356896e3b4ca620a1dbf07cd45d22a34a357db38a1a86b24aca8bc0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不是天然的因果解釋，也不一定等同人類所說的「模型正在注意什麼」。
+6,06-self-attention.md,31,89a6a618ac10fac3308c5dcb39b3be9586d6eb17423b6b2d5fa2683fd942203e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,兩個模型可以產生相似輸出，卻有不同注意力分布。
+6,06-self-attention.md,31,89ec2ce46531aa3bbb29beb7fd2b59ad181b4f8727a4340a5e2add90547fd4fa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若要把權重當作解釋，必須額外驗證權重變動是否真正影響輸出。
+6,06-self-attention.md,35,36579b25b6048a89d3d8f4d26f1023f8bb28f9c6389021f73dd18bf619e1dff9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,多頭機制把表示切到多個子空間，各自計算注意力，再合併結果。
+6,06-self-attention.md,35,9ba3383e99f58a8e00aca309525a06f9d78f3b046480f1711e32e4ee04f084e1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同頭可以學到不同關係，但不保證每個頭都有清楚可命名的功能。
+6,06-self-attention.md,37,faf271b2935d2b743fb378a1ea54e5adf952cde333f16caf0cb1234515b9cc46,pass,zh-Hant-TW;terminology;punctuation;source-boundary,頭數增加時，每個頭的維度通常下降。
+6,06-self-attention.md,37,18aeb648be7a422660f77482d70c68cd8be070fd7de412f27063d96ccef811bb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,計算量不會因頭數而無限制增加，但投影與記憶體配置仍會影響效率。
+6,06-self-attention.md,41,a8e61986f44e1f03bc64e032321ef11421b0defec67bfe54e76cdb4737815a64,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自注意力本身對輸入順序沒有辨識能力。
+6,06-self-attention.md,41,81d83f1494c19510d203eb1ca416e49927be8fe70a9cbf907ac54c55c6a67245,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若只交換兩個位置而同步交換其表示，計算結果也會相應交換。
+6,06-self-attention.md,41,013a26f39ac3eb77154b31504e2afee4e92baa0e498592ff2d47cff34e5f5898,pass,zh-Hant-TW;terminology;punctuation;source-boundary,位置編碼或旋轉位置表示為模型加入順序資訊。
+6,06-self-attention.md,43,f2a18f027ab4909ab564ff2ae29f77f822fb41db303fafcfb336c704a9b94f50,pass,zh-Hant-TW;terminology;punctuation;source-boundary,絕對位置、相對位置與旋轉位置表示各有不同外推性質。
+6,06-self-attention.md,43,8858c135f7fe31a6f54637e206a9e8f28fb17773ee7540a24f052dc416fc6e3e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型在比訓練序列更長的輸入上是否穩定，不能只由位置方法名稱推斷。
+6,06-self-attention.md,47,5083982e6fe8cba47c241c43b6f5d07a296c89225c20dfc13bc317c6a65e0c7d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自回歸語言模型必須防止位置 〔受保護內容〕 讀到未來詞元。
+6,06-self-attention.md,47,db3b6be919e40d9834baeb25223d733b4edf0547aea6678a38d1292805859ffd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,因果遮罩會把未來位置的 logit 設為極小值，使 softmax 權重接近零。
+6,06-self-attention.md,49,eba3369637aad75237150f41dc5695987135e420c5e59f876a7f9afd40f64bb8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,遮罩方向若寫反，訓練損失可能異常漂亮，生成卻完全失效。
+6,06-self-attention.md,49,f652401021855cf2efff767d993b9a8b0687ede50d88b1b956f06e310ade34e3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最可靠的測試是建立一個極短序列，直接檢查每個位置可見的索引。
+6,06-self-attention.md,53,e86b9ff73ec81bd20d56a7574c9eb4d510c0f9c6aee886477ed54edf45018c43,pass,zh-Hant-TW;terminology;punctuation;source-boundary,記錄 〔受保護內容〕、〔受保護內容〕、〔受保護內容〕 與注意力矩陣的形狀。
+6,06-self-attention.md,53,6b20bbdf37ee21e286c3aa15b910103b1e16f262a6427fafa07cfe2bf7b28650,pass,zh-Hant-TW;terminology;punctuation;source-boundary,特別注意批次、頭數、序列長度與每頭維度的排列順序。
+6,06-self-attention.md,53,99860138fb77c5403c22fc11220380d8d3028282a99e292374f0e59a6a3336fe,pass,zh-Hant-TW;terminology;punctuation;source-boundary,許多錯誤不會造成程式崩潰，只會在錯誤軸上做 softmax。
+6,06-self-attention.md,55,7724f87e724ab54961e43fdb02803d6b59b1f7abbc9e591bcf21c201c35a04d6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,長序列最佳化需要區分演算法複雜度與硬體效率。
+6,06-self-attention.md,55,282249b88e952e577fc09131f570ab465d5680054836ae12a6fbeff77ae92393,pass,zh-Hant-TW;terminology;punctuation;source-boundary,FlashAttention 改善資料搬移與區塊計算，仍然計算精確的完整注意力。
+6,06-self-attention.md,55,8dac91fe528fb0f82a03d7387dc70cec2e7e8b86e20b520014bef87e15b4adcb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不是把注意力矩陣改成稀疏近似。
+7,07-transformer.md,3,2eea54297269d176282f131c62ec6e80ea7176f1641ebbf6db66bcc37e0125f8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章從序列到序列任務組裝 Transformer。
+7,07-transformer.md,3,68317e3974e79223bc8d6926469c1e2b601ffe3e2e999bd92a8b770970d9397b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,編碼器、解碼器、遮罩、殘差連接與訓練差距已分開說明。
+7,07-transformer.md,7,ab1754bf25a2739888234ae47435603aa65160fa7691af8040ced0991b2788fe,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Transformer 接收一個詞元序列，輸出另一組上下文表示或下一詞元分布。
+7,07-transformer.md,7,32644497469559729d695d9c1567029e53c8d7930dbb2547fa108d46209d5dba,pass,zh-Hant-TW;terminology;punctuation;source-boundary,編碼器適合建立雙向表示。
+7,07-transformer.md,7,5d832e38080a3ebe17ec9b77a6df57aa3e34a7f5fa6ee41f6743ec554be39a64,pass,zh-Hant-TW;terminology;punctuation;source-boundary,解碼器適合依序生成。
+7,07-transformer.md,7,44ea2dbb6ba92d5fdd3bac3f505bb6cb6d36c1292ef88aa9fda17a3a118ff65d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,編碼器與解碼器組合則適合翻譯、摘要等條件生成任務。
+7,07-transformer.md,9,78fe33c5719a4dcbb06412de40a1d193891d78a0b16a8c52d28585f87f27fd43,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Transformer 不是單一注意力層。
+7,07-transformer.md,9,3c0b295cee6ed242cac017ad21ae242fa19caec8a96aed5918014668d8431a6f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它是注意力、前饋網路、殘差連接、正規化、位置資訊與輸出頭的組合。
+7,07-transformer.md,13,4f3ad07bf06007f152550336cc8b98776b1d1709356dee0709a69778a615a676,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一個典型編碼器區塊包含多頭自注意力與逐位置前饋網路。
+7,07-transformer.md,13,8a6b6e40820361ada84bcc6957b99c13c2f49c93e3377767a1fd7093043fb702,pass,zh-Hant-TW;terminology;punctuation;source-boundary,殘差連接讓每個子層學習對既有表示的修正，而不是重新建立完整表示。
+7,07-transformer.md,15,ad3bf66b8584c1d1e63c5db15840d30401d619b1a9308081cdddf715e0a521d3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,前正規化與後正規化的訓練性質不同。
+7,07-transformer.md,15,5b2defc7b5750a65fcaf755bd32e69e3c5d9f4b9f44d7c927b205cd39c4fa9e3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,現代大型模型常使用前正規化，因為梯度路徑較穩定。
+7,07-transformer.md,15,e748d8163065b3fddc252a5922830ad2e70b6bfc1c88fc6354828ef63b544179,pass,zh-Hant-TW;terminology;punctuation;source-boundary,選擇哪一種仍應與初始化、深度與既有實作相容。
+7,07-transformer.md,19,c0afd2b76472ba6d7a5c3473ce7180fa76ff58e8c5d5d8337977209cd2176b38,pass,zh-Hant-TW;terminology;punctuation;source-boundary,解碼器的自注意力使用因果遮罩。
+7,07-transformer.md,19,b2414d3f0292b0d69ceeb21dcb3a86a341557eea12ffd3731aaee68562e42a5d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,位置 〔受保護內容〕 只能讀取 〔受保護內容〕 到 〔受保護內容〕 的詞元。
+7,07-transformer.md,19,df6a21dd891317ed86af91b966dcb656dde00134239b29d301f2256d84e41510,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若有編碼器，解碼器還會用跨注意力讀取來源序列。
+7,07-transformer.md,21,fba5851eff48dd7cf8dbff5e6d91157650641ecd1d805b4bcbd85eb48f8309cd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,跨注意力中的查詢來自解碼器，鍵和值來自編碼器。
+7,07-transformer.md,21,70e15b2a2a884464a6464ac9e12387715f04674ac38a15a61560b120d1553c72,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個方向說明了解碼器正在詢問來源表示，而不是反過來。
+7,07-transformer.md,25,1d2b5593c174c29a99123d1a4e59f6b6582daa0d77760c9a430f65bc43fb8df3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練時可以一次提供整段正確答案，並利用因果遮罩平行計算所有位置的下一詞元損失。
+7,07-transformer.md,25,8e665d3335eb76a26c4c4b1041c40c1748db437d83b2c119d9e61450cdb17b0e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成時沒有未來正確答案，因此必須逐步取樣或搜尋。
+7,07-transformer.md,27,bb1da8478bba2b4933c6de7d21f76cbd645b4990f740f3f28f140dc34ea6c59f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個差異造成兩個問題。
+7,07-transformer.md,27,aff504ba3dc10c0b82f6c5a975d696d57929dc73a82d22a13d19b1fe1189cb0d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,第一，生成成本隨輸出長度增加。
+7,07-transformer.md,27,05385893d5a0107d4599cf985b26e99b5354ed517acf42ca5e538d6143c54e6b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,第二，模型會在生成時看到自己先前的錯誤，而訓練時通常看到正確前綴。
+7,07-transformer.md,31,64e67fb802ab1f8d0c24e0be2abca853391eafe6e5f901a15a5418e7c3c0b207,pass,zh-Hant-TW;terminology;punctuation;source-boundary,束搜尋保留多個高分候選，可以減少貪婪解碼過早做錯選擇的風險。
+7,07-transformer.md,31,d39d6117a9caf6fd9247363713c158fe8444e15434f4125e3cd95e1ff12637c1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,較大的束寬不一定產生較好文字。
+7,07-transformer.md,31,7372440ef3d6ba041f168ceb5cb0e61a12cb46c06373626fed29b08e6c4a15d6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型分數、長度偏好與任務評估之間可能不一致。
+7,07-transformer.md,33,68aeddb000283f002414ae04567dededad647c7d3c5a215e121665c54fbee392,pass,zh-Hant-TW;terminology;punctuation;source-boundary,開放式生成通常使用溫度、top-k 或 nucleus sampling 控制多樣性。
+7,07-transformer.md,33,b375dcaa25323152b23eefa651a570d12a0b74afe1f15069e256e9d7837f6db4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些方法改變的是取樣分布，不會讓模型獲得原本不知道的事實。
+7,07-transformer.md,37,b7edb3cbb10997d61758f4c158654fe10a7ff3545d23cd7f9b367286735be772,pass,zh-Hant-TW;terminology;punctuation;source-boundary,假設批次大小為 8、序列長度為 128、模型維度為 512、頭數為 8。
+7,07-transformer.md,37,934d2556f272c2483195744507a2fc21de1d723379ca93ad98db16d8889ae86e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每頭維度是 64。
+7,07-transformer.md,37,d06bd9120d9cb18b80d0acbfb34961fa3de7bc94075cf853de7417203b74536f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,常見的 〔受保護內容〕 形狀可表示為 〔受保護內容〕。
+7,07-transformer.md,39,aa979886e673d1647f80b8c63c95dea25716a9073982c4905645d3e3295ac96e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,完成注意力後，各頭會重新串接成 〔受保護內容〕。
+7,07-transformer.md,39,9dd6e68e0fdf7e052703f1e4153de8837dfb4edbf6a6216bac09021c17692109,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若你無法明確說出每個軸的意義，就應先停下來檢查張量轉置。
+7,07-transformer.md,43,d918dfe7825f2a18cc344f4a4004bd9c4090fd9b929b8246ac1fee0017cb920d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Transformer 能處理長距離關係，不代表它會可靠使用任意遠的資訊。
+7,07-transformer.md,43,63be503a056833839507ba45f54104c53bb76e71348f0ac48ccb375670814042,pass,zh-Hant-TW;terminology;punctuation;source-boundary,注意力分散、位置外推、上下文干擾與訓練資料都會限制實際能力。
+7,07-transformer.md,45,caef31589d7bb08b52e469384cc90b80e08da2ed0c439126198ceb041e0345dc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型上下文視窗很長，也不代表每個位置具有相同資訊品質。
+7,07-transformer.md,45,90abdc608d0bbcdcc935cde27cc2f5cbf4caa952a21d1f8179440a2e092213fe,pass,zh-Hant-TW;terminology;punctuation;source-boundary,評估應改變關鍵資訊的位置、長度與干擾內容，而不是只測一個固定提示。
+7,07-transformer.md,49,0139dcaf3555bc8ece36402db30cb56076b8939c5e80ef1770d28deff127678b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先以極小模型在可控資料上過度擬合。
+7,07-transformer.md,49,aad848adab7fb722f5a7a4362013b83867aad6b6a0e0f19c82d1fad83458b832,pass,zh-Hant-TW;terminology;punctuation;source-boundary,確認遮罩、位移後的標籤與終止詞元都正確，再擴大模型。
+7,07-transformer.md,49,ed18d9a913e008b90be778373ec8debfa8731a3612749f01dd2c3d544a39111f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這一步能排除大量看似「模型不收斂」的索引錯誤。
+7,07-transformer.md,51,d0c7ba6ea19136edae1b0685fc265c0945f9c3c083ceb15cc5226e966e250a63,pass,zh-Hant-TW;terminology;punctuation;source-boundary,部署時還要記錄 KV cache 的記憶體成本。
+7,07-transformer.md,51,f347e6b4e445bf46ce9f6a3ca0fe8acedbcc8798e968cf8e170b42997726e066,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自回歸解碼會重用舊的鍵和值，降低重複計算，但快取會隨序列長度與層數增加。
+8,08-generative-models-and-gan.md,3,70f82f7f7d8bfde4b4af17a032a7bca0406233a21777fd1d53ee7576a24cb4d0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章涵蓋生成器、判別器、Wasserstein 距離、條件生成與 CycleGAN。
+8,08-generative-models-and-gan.md,3,6611164e5113b15858a729efec165e63d59cb3746754db9dff38d01f4a4d952d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,內容已去除宣傳式敘述，改以可驗證機制為主。
+8,08-generative-models-and-gan.md,7,3713568d387e17dc8474d85a9b651fbdd74ff7b5d75550c7b530518a0e6c4c5b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成模型試圖描述資料分布，或至少產生和資料分布難以區分的樣本。
+8,08-generative-models-and-gan.md,7,4347a4defec275c513da388e3499ff8e49b1e2d9bbcd42aa6c6758164063baf9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這與分類不同。
+8,08-generative-models-and-gan.md,7,3c53063b29cf166d891c9bd23f04e6dc8d5127a5714ed94ef07b1c10a2337c21,pass,zh-Hant-TW;terminology;punctuation;source-boundary,分類只需要找出決策邊界，生成則需要處理資料中大量可能變化。
+8,08-generative-models-and-gan.md,9,32d14c42b18e0223b737ed2894ab6288c8943a2b5034b9adb8c049323a86142c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成品質不能只看少量漂亮圖片。
+8,08-generative-models-and-gan.md,9,15bf293a697f87e49bd078bec498633c88a14e4817a3fa6185435afcab621dae,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型可能記住訓練資料、忽略部分模式，或只在人工挑選的提示上表現好。
+8,08-generative-models-and-gan.md,13,d85a06b608bcc085b0b0210ce6fe37454a9da0f965f55d547da3506a545de5b4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成器 〔受保護內容〕 把隨機向量 〔受保護內容〕 轉成樣本。
+8,08-generative-models-and-gan.md,13,0503fd29472e110e79d58d60b321cd6044a6d1ba6f28e2bddd766b04be583824,pass,zh-Hant-TW;terminology;punctuation;source-boundary,判別器 〔受保護內容〕 區分真實資料與生成資料。
+8,08-generative-models-and-gan.md,13,3b0b47c2cffd4f89964bdb26105733a01d0156518c023bd0d16ac500ab17e963,pass,zh-Hant-TW;terminology;punctuation;source-boundary,原始目標可寫成：
+8,08-generative-models-and-gan.md,19,9bfe19fab9bb9bc9da7f76c704e39f2dfd6c97503fa7d0431b1c6c0a24980570,pass,zh-Hant-TW;terminology;punctuation;source-boundary,判別器提供一個可學習的訓練訊號。
+8,08-generative-models-and-gan.md,19,1c0a3d6e85fe0ea1e34a424911747bdfd74fff22ab756c46dc3ebb52b9da8305,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成器不需要直接定義每個像素的正確答案，但它的梯度品質取決於判別器狀態。
+8,08-generative-models-and-gan.md,23,8a69af01c891e6ee1c186b25a315d00efe3fef8683385d801c1748340d20d52f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若判別器太強，生成器可能得到接近飽和的梯度。
+8,08-generative-models-and-gan.md,23,70c84c460fcd63e9e37f8349da48c803359456f020861f7d8ce10d448d3f70ec,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若判別器太弱，它又無法提供有用方向。
+8,08-generative-models-and-gan.md,23,131a139a5a534b236c8a317eb67c6ce2e5e80dbc058220958a71c6ea9e4a8a25,pass,zh-Hant-TW;terminology;punctuation;source-boundary,雙方目標同時變動，使訓練不像固定損失的監督式學習。
+8,08-generative-models-and-gan.md,25,c9a248a0b8469f86d74d2a3387177b037acd4569dc91f3aff8a0d0dae340558e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模式崩潰是另一個問題。
+8,08-generative-models-and-gan.md,25,94db0d7acc5ebc532cdebdd8aae4c756bd7a1e2be55597fbc25b9ee118186d32,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成器可能只產生少數容易騙過判別器的模式。
+8,08-generative-models-and-gan.md,25,dbb91bed22b8d44ec876809832dfcc3c43bc731f3e19a8e55dfa80efd12d56c5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,樣本看起來清晰，分布覆蓋卻很差。
+8,08-generative-models-and-gan.md,29,37e137cd98d9053f3d2f87d8d651030c1f1677835418cfd3bcc5565a69015f77,pass,zh-Hant-TW;terminology;punctuation;source-boundary,WGAN 以 Earth Mover 距離的對偶形式建立較平滑的訓練訊號。
+8,08-generative-models-and-gan.md,29,eeb64ceb434223420382827e22401f54d95add2f492f293d546a2cd3c9d2a0b2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,此時網路輸出通常稱為 critic，而不是機率判別器。
+8,08-generative-models-and-gan.md,31,b291722e46a4a922d1766c5c87cb280c08602f36d674d89d17ca1d4e00c0692c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Lipschitz 約束是 WGAN 的核心條件。
+8,08-generative-models-and-gan.md,31,172319d3c26fee40dbeddced336119406db3085838328b6652ef9e02bf44d804,pass,zh-Hant-TW;terminology;punctuation;source-boundary,早期權重裁剪很粗糙，梯度懲罰提供較實用的替代方案。
+8,08-generative-models-and-gan.md,31,1e54f52bfc0cd17a91ffc932cf272d6fcf9ad311c849947ce5ebeafd3f03618a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只把損失名稱改成 Wasserstein，卻不處理約束，不能得到同樣理論性質。
+8,08-generative-models-and-gan.md,35,c6229d0748cd9cb2f54f355a19309e9b841a39125eafadd8e1623a366791caaf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,條件 GAN 讓生成器與判別器都接收條件 〔受保護內容〕，例如類別或文字。
+8,08-generative-models-and-gan.md,35,f20f8dd17030f22effe96719515da6700101200be6074252a665b7451857940d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,條件提供控制，但不保證模型完全遵循指令。
+8,08-generative-models-and-gan.md,37,e89c3aa19e7c226b3f6e498cf7b2aea8e7e31f48d1811c9fe19b1cee6bf21b45,pass,zh-Hant-TW;terminology;punctuation;source-boundary,評估條件生成時要分開看樣本品質與條件一致性。
+8,08-generative-models-and-gan.md,37,83a72c526e943d283bd418637f5a14e15454d0d7b518e8f3580ce1a15f2d6ac7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,高畫質圖片若違反條件，仍然是任務失敗。
+8,08-generative-models-and-gan.md,41,e2cd32f0d4086997b11bde200de4b51cbe06ad31fe8831c16c2ba74f4d49ac6c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,CycleGAN 使用兩個方向的映射與循環一致性，讓未配對的兩個領域互相轉換。
+8,08-generative-models-and-gan.md,41,95e53d3c3c13156ad4bfae3fbc9bba1eebfffde5d8a4077008a8227cb45e962d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,循環一致性要求轉換後再轉回來時能恢復原樣。
+8,08-generative-models-and-gan.md,43,8fe8381a59c0113a775c779ff5bb010788b57938c6e9ed00a57c66df7931b8f7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個約束不保證語意永遠正確。
+8,08-generative-models-and-gan.md,43,6957a72d3505d73dc63889abe6c1cac6f73076849c0cbfd016dfc11fb191337c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,映射可能藏入不易察覺的資訊，或在多對一問題中任意選擇一種對應。
+8,08-generative-models-and-gan.md,43,11659e90daeaaf01949ec985c058964d63e2719da04f32cb08cac0501798f38a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,涉及醫療或科學影像時，不能只靠視覺自然度判斷可靠性。
+8,08-generative-models-and-gan.md,47,190c030940d9425d3151bf0f0f5ca83adf907f92e2c07033b123f7ecb1b42b1d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,FID 比較真實與生成特徵分布的平均值與共變異數。
+8,08-generative-models-and-gan.md,47,934785ff5fc2870a6b726ef3b7840e89afce2b33cfba52a8c25771dc21a2e8b2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它對樣本數、特徵網路與實作細節敏感。
+8,08-generative-models-and-gan.md,47,56efc9aeca198e508ee2df4a30272ffd07087bdea404383b4683a55fea5fb5de,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同資料集或不同程式庫的 FID 不一定可直接比較。
+8,08-generative-models-and-gan.md,49,4b1c3a06ad5c9d866509b967220c06d380eb33e8f99f14a9adf02243327002a1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成評估應同時檢查品質、多樣性、記憶化、條件一致性與人類偏好。
+8,08-generative-models-and-gan.md,49,7466cc2d829353cbde213a0a4669743b8b6990aa1da8b48f24b8f1072f4b9e11,pass,zh-Hant-TW;terminology;punctuation;source-boundary,任何單一分數都只覆蓋部分風險。
+8,08-generative-models-and-gan.md,53,da85891caf242b4b34e185c3db097652c314ee2319ba5ba1dcab0e02a2270752,pass,zh-Hant-TW;terminology;punctuation;source-boundary,保留一組固定潛在向量，並追蹤訓練過程，另外定期產生隨機樣本。
+8,08-generative-models-and-gan.md,53,8847a5bcf161743081e90500575617fae28352a01d90a22f56149512ba839b49,pass,zh-Hant-TW;terminology;punctuation;source-boundary,前者能觀察同一位置的演化，後者能檢查多樣性。
+8,08-generative-models-and-gan.md,55,a6117869a15ba8aa9ca622908605db7516d84544c178693ddbef2c4debd1f328,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請記錄生成器與判別器的損失、梯度範數及更新比例。
+8,08-generative-models-and-gan.md,55,1fa42def57a0e4ac1eca8b4f491030d60b383693f6445c04cd84442edaea6c87,pass,zh-Hant-TW;terminology;punctuation;source-boundary,GAN 的損失值不一定與視覺品質單調對應，但它們仍能揭露其中一方完全失衡。
+9,09-diffusion-models.md,3,75f4d3e1b8e20f46c393376f572eef39419b485268b3b54a28e15fdb08dcb469,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章聚焦前向加噪、反向去噪、雜訊預測與取樣成本。
+9,09-diffusion-models.md,3,f1b88d6b11a481da2c21978d95cd1e87aa8a3acd9530b5ddb32fbbd5a9cf9bd0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,新增的 flow matching 內容會由研究卡片另行標示。
+9,09-diffusion-models.md,7,3d7307010325b50db864fce90f8fdbe1de812821d9b56f0b55c6b10e75f74deb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,直接從隨機雜訊一步生成高維影像很困難。
+9,09-diffusion-models.md,7,2eb30d9dfac523e2c714e7b4456b143766569bbbb73da848d4898213e0d7822f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,擴散模型把任務拆成很多個較小的去噪步驟。
+9,09-diffusion-models.md,7,488af8f245396b7003041fe6a73e88d8bff3cb6e702ba51a100335d72ebfe0ef,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每一步只需判斷目前樣本中的一部分雜訊。
+9,09-diffusion-models.md,9,26130c1262f4dfd9585cd9e1fa5e29277c7ee1fbc1112dc6b5e4ca26f3f83480,pass,zh-Hant-TW;terminology;punctuation;source-boundary,前向過程逐步加入高斯雜訊，直到資料近似簡單分布。
+9,09-diffusion-models.md,9,65eea0e3c3b2b2b809989e9ec6c69bc17ecbbea4acdc2dd0259430ad699a4d49,pass,zh-Hant-TW;terminology;punctuation;source-boundary,反向過程則學習從雜訊回到資料。
+9,09-diffusion-models.md,13,1b08e794d30bbad24c66088e41a3d19d6f8fe54832271a9f0228abd9681f7560,pass,zh-Hant-TW;terminology;punctuation;source-boundary,常見形式為：
+9,09-diffusion-models.md,19,7e4ffeb9ee0a5420b1c5b4c4e5652dd6188f01dcf415d580c5e60633b55f122e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,透過累積係數，可以直接由乾淨資料 〔受保護內容〕 取樣任意時間的 〔受保護內容〕。
+9,09-diffusion-models.md,19,f3e31b9abb1834f77ec9707e19739cfd532a4867993fc8a778253d3072cc7159,pass,zh-Hant-TW;terminology;punctuation;source-boundary,因此訓練不必真的逐步加噪。
+9,09-diffusion-models.md,21,0f45af8f74bad2628cd8cb9f1896a42d3a3e8f489a6bbc39db914eee1028e2e7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,雜訊排程 〔受保護內容〕 決定每一步破壞多少資訊。
+9,09-diffusion-models.md,21,51b32c246fbe6c914e1abcb9a20cf7f5b522347ef8c0b3c33ce6c76f39c0f495,pass,zh-Hant-TW;terminology;punctuation;source-boundary,排程會影響訊號雜訊比、訓練難度與取樣品質。
+9,09-diffusion-models.md,25,533446617923cfaa4f22269a135f886509b6a35dbec8af4f06ec57961f3b8a4d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型常接收 〔受保護內容〕、時間 〔受保護內容〕 與條件資訊，預測加入的雜訊 〔受保護內容〕。
+9,09-diffusion-models.md,25,dd56862c44ebe3bb9fb108f06d514daa24003c3d44962a9eb387d1090f8b3409,pass,zh-Hant-TW;terminology;punctuation;source-boundary,簡化損失為：
+9,09-diffusion-models.md,31,904e8e54f9d78811ffa8256727bee7ce9d437c012feb8a84fa36992b6866ad8f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,時間嵌入告訴模型目前雜訊程度。
+9,09-diffusion-models.md,31,9ed00ac20c7a02ea7e1e28f64b7e711cd400bbeda076639a53c5c35571546737,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若沒有時間資訊，同一個輸入模式在不同雜訊層級可能需要不同修正。
+9,09-diffusion-models.md,35,6303a878580a2cb0809537ed4248f8c971d91c666e0e4c3f2fec3a0c1b613927,pass,zh-Hant-TW;terminology;punctuation;source-boundary,原始擴散取樣需要多次網路前向計算。
+9,09-diffusion-models.md,35,ba90482012d6d5aaa53a38d1322cf2b15c07521ade1f5245730288481024af25,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每一步都依賴上一步結果，因此無法完全平行。
+9,09-diffusion-models.md,35,4c5d5fbad44540706e2dc7d4da97fb78d2e61dfbf7ce650ee8536c1751f67d75,pass,zh-Hant-TW;terminology;punctuation;source-boundary,改良求解器與蒸餾可以減少步數，但步數下降通常會改變品質、穩定性或多樣性。
+9,09-diffusion-models.md,37,3372535b705c95df1a29818bee6505d8bbcda112dedd9b0b5504cac13b89e187,pass,zh-Hant-TW;terminology;punctuation;source-boundary,比較方法時應同時報告網路評估次數、解析度、硬體與延遲。
+9,09-diffusion-models.md,37,3374e1c9172eec455aae7e164b937b68f90e277b7baf38290ccf6610fc5c2fc2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只說「四步生成」沒有說明每一步模型大小，資訊並不完整。
+9,09-diffusion-models.md,41,73927256e03ec1fa4601e207b2323e0e85d459ccae81d99c6bb7f570f04ca814,pass,zh-Hant-TW;terminology;punctuation;source-boundary,分類器引導使用外部分類器的梯度調整取樣方向。
+9,09-diffusion-models.md,41,d1e573c61d96918024f03c60bad790973e9e4d303304ce7242af834915c796e0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,無分類器引導則混合有條件與無條件預測。
+9,09-diffusion-models.md,41,3f6c8e6f9537468e811561a64ed2ef9439ddcd423d51878e4242cb7712bb5e43,pass,zh-Hant-TW;terminology;punctuation;source-boundary,較高引導強度通常提升條件一致性，也可能降低多樣性或產生過度飽和。
+9,09-diffusion-models.md,43,1f1a7069eaba70276a0cad65dc267bace48e2a12b66b9bb1b9d12f9ab0f94b3e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,引導強度不是越大越好。
+9,09-diffusion-models.md,43,411588e6579d3b15e81e15a8de5a7f7ca232f2782c653288e9c1bc4917410f5a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它是品質、條件遵循與樣本覆蓋之間的控制參數。
+9,09-diffusion-models.md,47,750f42f5bc58325f85a67b67909344a51e85ba7afd60f1b05633bd2a91722c12,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型可以預測雜訊、乾淨樣本或速度參數。
+9,09-diffusion-models.md,47,15e81876bc7b2d152a704fc7f05cbb05d5b2abf3cb0e94ca16188f567678107e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些參數化在理想條件下可互相轉換，但訓練權重與數值條件不同。
+9,09-diffusion-models.md,49,2367d7532ea909307faaf5991c3d2b1a6663748827c37aa7347cedcea8fa150f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,閱讀論文時應確認損失是在何種參數化與訊號雜訊比權重下計算。
+9,09-diffusion-models.md,49,6df90c6f850c31724fc750a3748495106033d60e447f3de5f45ca01963688bf8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,名稱相同的「擴散損失」可能有不同實作。
+9,09-diffusion-models.md,53,7feae6b97666f8ebe9c84c7621fe150904edcfcbd90087ed642396f048a0be5f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,擴散模型的反向步驟不是把一張已存在的隱藏圖片逐漸擦亮。
+9,09-diffusion-models.md,53,e8005a9deb475c526157aa1d4ae63472697bc799a0c98178da3f0b3176f67128,pass,zh-Hant-TW;terminology;punctuation;source-boundary,生成過程是在條件分布下反覆取樣。
+9,09-diffusion-models.md,53,99508c0c0f85235270c5497db4f6c8adcc59690dcaacf785c28904bf18bdc8a2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,中間影像的視覺變化只是高維更新的投影。
+9,09-diffusion-models.md,55,ee10bab4d163cb091656283d884f6e28da5a070f42db9fb4730fa1cb0c02a4f4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型能產生逼真影像，也不代表它理解物理世界。
+9,09-diffusion-models.md,55,186a65f20ace52e5b6acb49ac95a3f78f6d281c089f4c0f1b55f08a8999748f0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,文字、手部結構、計數與幾何一致性仍可能失敗。
+9,09-diffusion-models.md,59,ae4bab0e0c789fe2f35419228b55b32c71f58bf78eb473b2972a0b7e428a9d90,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先檢查前向加噪公式。
+9,09-diffusion-models.md,59,adeed18f96ab1b066d8267fe8fb869bc61e0edb495f29a7f8cf9478283401bfd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,對固定 〔受保護內容〕 畫出不同 〔受保護內容〕 的樣本，確認訊號會逐步消失。
+9,09-diffusion-models.md,59,a51de596eea6619c7747d97803f30e501d39393fa23d1930e85d7a38834ab3af,pass,zh-Hant-TW;terminology;punctuation;source-boundary,再檢查時間索引是否和排程陣列對齊。
+9,09-diffusion-models.md,61,124681ccff5f5bbc8f0dc9f129ff8b67d01358090269b92d0ea5c04742a3e327,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練時固定隨機種子與條件，並記錄生成結果。
+9,09-diffusion-models.md,61,e4aae6d3bae74a23c87ce005933b3746157dfa1be74bbc7b8593dacc9827636d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只比較隨機樣本，很難知道改動來自模型進步還是抽樣運氣。
+10,10-self-supervised-learning.md,3,c422fe3437d27a583789a7ca6d8aedad2570d2729073881b3888d0c9245c9383,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章區分 BERT 式遮蔽建模與 GPT 式自回歸建模。
+10,10-self-supervised-learning.md,3,f19ab8877e41cb0a6b9cb86ee3ca96e921b978385cf9062dc284f954b8ab954d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,內容以目標函數和可用資訊為主，不以模型名稱代替機制。
+10,10-self-supervised-learning.md,7,fcf107f1e78bc5eb8567902e299508f7a84c7dacd052f1ae058ce78a564f72fc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自監督式學習不需要人工為每筆資料建立任務標籤。
+10,10-self-supervised-learning.md,7,1a60c526770ecce463129a7467c624cddebfac9681226218e920a70c5cd192c7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練目標由資料結構產生，例如遮住部分詞元再預測，或用前文預測下一個詞元。
+10,10-self-supervised-learning.md,9,305e301c1836c54f8eb222169164fd2e1937b316397ace2e072bd6f25152b19e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,「不需要人工標籤」不等於沒有人工決策。
+10,10-self-supervised-learning.md,9,fe0e5d0c8c14b0d2631b078e6600171dd4f6c43a1b224cb5fb467815936141ce,pass,zh-Hant-TW;terminology;punctuation;source-boundary,資料來源、過濾規則、詞元化、遮蔽策略與目標函數都會決定模型學到什麼。
+10,10-self-supervised-learning.md,13,1b8a6057c83a2e5cdd3f2cc3e5ada65e00339bcfa80b0bc475a1d7663058779d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,BERT 隨機遮蔽部分輸入，使用左右文預測原始詞元。
+10,10-self-supervised-learning.md,13,82296eb84a234008ecfd9e6f806bd8307d9df3d1d3b30762aab645b13a4d2ebc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,雙向上下文適合建立句子表示與詞元分類。
+10,10-self-supervised-learning.md,15,319a9c6ac6f3a14797c2b8c68e785c8c101a6943e9804434711dbe1dcbe393a0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,預訓練與下游使用之間存在落差。
+10,10-self-supervised-learning.md,15,f0854d8a8139654a3e657656ee8cda047b083d89650a649fd628ab7035e3980f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,預訓練時模型看過特殊遮蔽符號，下游通常沒有。
+10,10-self-supervised-learning.md,15,0bac424d90affde366d0b07a7a226333220f6d4909c82965d9465a76855b6ef3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,後續方法會改變遮蔽策略或訓練目標來縮小差距。
+10,10-self-supervised-learning.md,19,a339e87726259e1ca72e3200dcc90cbed40ac07a04f8856c3c992f713aacf935,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自回歸語言模型分解序列機率：
+10,10-self-supervised-learning.md,25,1b7765a494e5a725f935253b80f56b71123914dc91fba9efda64fe752c418490,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每個位置只讀取前文。
+10,10-self-supervised-learning.md,25,866e9f44e19b23c8f2547cdc2fd27ab575fb411ffbf425955fdc3f1bd3a09091,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個目標自然支援生成，也能在大規模資料上提供密集訓練訊號。
+10,10-self-supervised-learning.md,27,92791495525eed40e53152399e192ffa2f2aa99507b0309eecfe8a94c834cd6d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,下一詞元準確不等於完成所有下游任務。
+10,10-self-supervised-learning.md,27,616f7c3c86e529e8a128bd9f30660820380744f2de9bdd41e1f7866451830168,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型需要從統計規律中間接形成可遷移表示。
+10,10-self-supervised-learning.md,27,c183eece314564868b03b4f3727303af5a3967ef4bcc03d17a03371da205b8be,pass,zh-Hant-TW;terminology;punctuation;source-boundary,提示方式、微調與解碼仍會影響任務表現。
+10,10-self-supervised-learning.md,31,b98f5170de43534075ed4704dd4ba5b49648ec4911ce7c4a265ebde8a92b3467,pass,zh-Hant-TW;terminology;punctuation;source-boundary,要恢復被遮住的詞或預測下一個詞，模型必須利用語法、語意與世界知識的統計線索。
+10,10-self-supervised-learning.md,31,f24fcced7c9893e551d047ecdfdffe2f329ca3d4eefb490245509905ce3faa28,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些中間表示可以被下游分類器或生成任務重用。
+10,10-self-supervised-learning.md,33,63fb68f5e4aacb1e94f7538a1dd92f32aae439ca18d815653bfa5f4c1d6703df,pass,zh-Hant-TW;terminology;punctuation;source-boundary,遷移不是保證。
+10,10-self-supervised-learning.md,33,b64d75865cb346c71499b56c4aefc2c26e7d91ff7a60df21ba7a330f12a1db5e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,預訓練資料若缺少目標語言、領域或族群，下游表現可能受限。
+10,10-self-supervised-learning.md,33,3ab379eb7f51fbb13e406b3f9e1685315618f4f1a73e76092107f9329da8cd48,pass,zh-Hant-TW;terminology;punctuation;source-boundary,大規模並不能自動補上未被觀察的分布。
+10,10-self-supervised-learning.md,37,b91c95555a00e1808570264512cc160d50b1d204270f1de5eda39d709a3673fd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,影像自監督常建立同一樣本的不同增強視圖，拉近正樣本表示並分離其他樣本。
+10,10-self-supervised-learning.md,37,e219c9592eb9284c8534b72000ca9ad340764019f9d0e5874cac4a702ab8d4e8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,方法的成敗高度依賴資料增強。
+10,10-self-supervised-learning.md,39,6be50bca4b1415ca718be40c9c69437e1c2923da51416c973dbe3297145a0f8f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若增強破壞任務需要的語意，模型會學到錯誤不變性。
+10,10-self-supervised-learning.md,39,941ecdb4170a02754e8f77e2c8b14ce80de5c0b5888a41f5a421571e33f2ddcb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,例如顏色對一般物體辨識可能不重要，對病理染色或交通號誌卻可能關鍵。
+10,10-self-supervised-learning.md,43,41b672ce6b9be7d9ff5918570ef799105de04efa9444a41fc03b9263ecbbbe98,pass,zh-Hant-TW;terminology;punctuation;source-boundary,詞元化決定模型看到的離散單位。
+10,10-self-supervised-learning.md,43,d6b267d7b7eb73c56f3319f6381912e4382784987b1e434e08fa6e6b701320f2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同語言可能被切成不同長度，進而影響上下文成本與訓練頻率。
+10,10-self-supervised-learning.md,43,9fe6ae0f2d4350421937218fe657c52560b31ba85d624c6cbae4ab4d9e2d4993,pass,zh-Hant-TW;terminology;punctuation;source-boundary,低資源語言常承擔更高的詞元成本。
+10,10-self-supervised-learning.md,45,dc8fa20a25883913151f02f7703d69929c586fa70be5b00ebcd6d18662bdbab0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,評估多語言模型時，除了準確率，也應報告詞元長度、延遲與樣本覆蓋。
+10,10-self-supervised-learning.md,45,9bacc4337a4f401cbfdaa01de28935b13a7ce20ec0bd49a8727e4ab525ec66c1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,否則「支援某語言」可能只表示系統能接受輸入。
+10,10-self-supervised-learning.md,49,d0c904604b0ddb6475b5119e384c9e050bb1267ad4147082fb4008ec8165edde,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自監督式學習不是非監督式學習的單一同義詞。
+10,10-self-supervised-learning.md,49,804057749e3fb68922dee2dee95e98f2c954d1c402114e88d03d48a5a41b83e2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它特別強調監督訊號由資料本身構造。
+10,10-self-supervised-learning.md,49,80b63debb889e1389b6d6c67260957bb97a59742adb826974287f93c5505e1f5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,分群、密度估計與生成模型也可屬於非監督方法，但未必使用自監督任務。
+10,10-self-supervised-learning.md,51,6cd5537970f0b8f1d35050cd1f24e6fd2f0d581c0c1f82861ea7fd2a944e0156,pass,zh-Hant-TW;terminology;punctuation;source-boundary,預訓練損失較低也不一定代表下游公平性、安全性或事實性更好。
+10,10-self-supervised-learning.md,51,7d903eee810e6405d18d7f07ee946e837aa9a8b8501dfc3504db83127fb2835b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些性質需要獨立評估。
+10,10-self-supervised-learning.md,55,4c0de0203c07156de173ef3a530220fc9b2ee8c4e989560743ef1a444a0fe334,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先建立資料管線的可視化樣本。
+10,10-self-supervised-learning.md,55,65c3aaa80daa2d02d8f41ca6d8b85ea08c02bc0cf505be585fa3d6dcd3254c1f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,檢查遮蔽位置、增強結果與詞元邊界是否符合預期。
+10,10-self-supervised-learning.md,55,66f10df22e8a9c16aaab6d09f61cff06109d1c1e69538b806fa22110994a9152,pass,zh-Hant-TW;terminology;punctuation;source-boundary,資料管線若錯，模型仍可能穩定收斂到錯誤任務。
+10,10-self-supervised-learning.md,57,adc7ed620657007777f62f2a624c8d15562b805aa118c8be70733934b58e6860,pass,zh-Hant-TW;terminology;punctuation;source-boundary,微調時比較完整微調、線性探測與參數高效率方法。
+10,10-self-supervised-learning.md,57,64a3244d4799033f5d3a5c8525b8eb4bdbd55d3f5f81e48bcf7a81eb3b9d422f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,三者回答不同問題：模型表示是否可用、需要多少參數調整，以及資源限制下能達到什麼效果。
+11,11-autoencoders.md,3,ae825afd21c2a6d79459eea1fe3af960f5e622de650fd4a44ac75f98bd607306,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章說明壓縮表示、去噪、自動編碼器瓶頸與變分方法。
+11,11-autoencoders.md,3,43085c6f94425204a1e83894fefea6cfa8add7a11386edd74d379e053cfd95aa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,文中不把重建品質直接等同語意品質。
+11,11-autoencoders.md,7,6a1426a818130bbe89fb95739504055f689097a8abfb8c146ce961650ab022cb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自動編碼器由編碼器 〔受保護內容〕 與解碼器 〔受保護內容〕 組成：
+11,11-autoencoders.md,13,3e7cb85b25ad16c5d1bc1d04e78bdc5c7b18f0813c1b31831601e87e6529602e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練會最小化 〔受保護內容〕 與 〔受保護內容〕 的重建誤差。
+11,11-autoencoders.md,13,16c6a448339964aa5a51c45ee7330fd9ec1d4a91ee8e05ded900a0ee14b3b9d6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,中間表示 〔受保護內容〕 是瓶頸，迫使模型保留對重建有用的資訊。
+11,11-autoencoders.md,15,a8f918f793a0c6eec80dd3c18472520b27eda2f366a21f60f4aeaba20d06a721,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若模型容量過大且沒有適當限制，它可能學成近似恆等映射。
+11,11-autoencoders.md,15,95f96e3b067b9959e558604f180edfb48eba62d9ac7521773f1e18a9d431eeb0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,此時重建很好，表示卻未必具有可遷移結構。
+11,11-autoencoders.md,19,c3fe275ee12e114ce84a17dc91262eb098cf318d2dd5877885addd03d02b13a1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最直接的瓶頸是降低維度。
+11,11-autoencoders.md,19,8b655352c35b150ef3f339ede4f98e148ac8fa48aeda38c3241c18f8f55cb4ff,pass,zh-Hant-TW;terminology;punctuation;source-boundary,也可以加入稀疏限制、雜訊、離散碼本或機率分布。
+11,11-autoencoders.md,19,d35c61a02fa68f1d13361f71c172a74ff72a1d58a641bccc025e69dd467580de,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每種限制都改變模型偏好的資訊。
+11,11-autoencoders.md,21,2ffcc5af1ffd55bbf5183d9b9073c0042d63ac491965197f9bdde626a9ff76a0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,瓶頸越窄不一定越好。
+11,11-autoencoders.md,21,bc15b1b732bfc9571d06575ecff5462db274b1602dc956d4d47f1b6e0376d686,pass,zh-Hant-TW;terminology;punctuation;source-boundary,過度壓縮會丟失任務需要的細節。
+11,11-autoencoders.md,21,19e82d328bcbdf6e37c32590cf3b5b5149d11e81284274e636b10f97e58f3371,pass,zh-Hant-TW;terminology;punctuation;source-boundary,理想維度取決於資料複雜度與下游用途。
+11,11-autoencoders.md,25,38191b0a3df64d3c9d37fc4093e1b2e35371fdc19e51e335d210e3919f8d4f72,pass,zh-Hant-TW;terminology;punctuation;source-boundary,去噪自動編碼器先破壞輸入 〔受保護內容〕，再要求模型重建乾淨的 〔受保護內容〕。
+11,11-autoencoders.md,25,7515a6bbcdf7c57cb5d1dc0d271ce7c42f75cd6a79e92ece49ec75bd6455420f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型因此不能只複製每個像素，必須利用資料中的規律。
+11,11-autoencoders.md,27,d15c897b6ea43ca2e367d9a2954994771f5ab0facf4a202bd6d490636616c7e4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,雜訊模型必須接近預期擾動。
+11,11-autoencoders.md,27,945db7adb308409ee287ca68584752de5fd15bd5d54a8ac5406350d23c40ecaa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,隨機高斯雜訊不一定代表真實感測器故障。
+11,11-autoencoders.md,27,b54e6b6ac7c23dd4b9967f44c2f1eee07c874ec39e1f585fa4a57f3877c6dac2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若部署雜訊不同，訓練得到的穩健性可能無法轉移。
+11,11-autoencoders.md,31,c357d034bc5ce7cf692bbcebc8276aa1612d0683cbd9fb8790e36958d6ff227f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,VAE 讓編碼器輸出潛在分布 〔受保護內容〕，並以重參數化技巧取樣。
+11,11-autoencoders.md,31,f08db2a625739e54a99bdfebeec7774d12d6c315b5171dc05de50cc62a869485,pass,zh-Hant-TW;terminology;punctuation;source-boundary,目標通常包含重建項與 KL 散度：
+11,11-autoencoders.md,37,0cc23bedd716dfb97c7f1410f035d1f3a238350ae63e575489bcf627952b2265,pass,zh-Hant-TW;terminology;punctuation;source-boundary,KL 項讓潛在空間接近先驗，便於取樣。
+11,11-autoencoders.md,37,54d04d77f31c8bc48ae2031c4cfdebe19ff6ffc3c3bc9126197cc2786985bbbd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它也會限制編碼器攜帶資訊。
+11,11-autoencoders.md,37,2af616d6c0c6965834e089e34364b5f5702dbd894ae3c0291aa0dee02fd39f7e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,兩項權重不平衡時，可能出現模糊重建或後驗崩潰。
+11,11-autoencoders.md,41,d6b2c5ed22715ce78d0ffc7d9e9650e45d83a49df745d9836e33621b21ebdd7a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,向量量化自動編碼器把連續表示對應到有限碼本。
+11,11-autoencoders.md,41,0bc2c0b0700b6eadd60bec09078139c3fb5041c95f29bfab169efc5713aa3534,pass,zh-Hant-TW;terminology;punctuation;source-boundary,離散碼能與自回歸模型或生成模型組合，也提供較明確的容量控制。
+11,11-autoencoders.md,43,fb5bc68ffdc67f6e085756813092154430aa5284c50bccc09bcf53be8f1c5332,pass,zh-Hant-TW;terminology;punctuation;source-boundary,碼本可能出現部分向量從未被使用的問題。
+11,11-autoencoders.md,43,b0a7f1279ccc76105617346bfd9143c8ec0f6516783af5f4acaee396c28e01ed,pass,zh-Hant-TW;terminology;punctuation;source-boundary,監控碼本使用率與困惑度，比只看重建損失更容易發現崩潰。
+11,11-autoencoders.md,47,48435f9a9a1341049676305443995af14f387e2ba498114e68ef51bf3bb581fa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,人們常希望不同潛在維度分別代表姿勢、顏色或身份。
+11,11-autoencoders.md,47,c66bcbf3c54fab6c103b39d33eda9928c75592bb9b3d002bbb75ed6a5c5eacbc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只靠未標註資料通常無法唯一決定這種分解。
+11,11-autoencoders.md,47,5982f7e976d94d4fa21f63b1563548b84095cd79bc6dbeb924e2052744518514,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同旋轉後的潛在空間可能產生相同重建。
+11,11-autoencoders.md,49,bb8af154b35d74e694b5a8dea894b6c0b4c950fd6748175ec2ee42f6de2f0f82,pass,zh-Hant-TW;terminology;punctuation;source-boundary,因此，「可解耦」必須說明歸納偏置、資料變化與評估指標。
+11,11-autoencoders.md,49,911517a3c937dcff2de42b7efe2ce8bafac317d04535f82b563cdc5271da3878,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只展示幾個插值例子不足以證明語意已被乾淨分離。
+11,11-autoencoders.md,53,00a0134cd2def3cdb05fde9af4804ed0f37bffeb8f1a75d57817c8d5bf2e7879,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先和主成分分析或簡單壓縮基線比較。
+11,11-autoencoders.md,53,929c48f62b1358907fbd4a7cb17196546ba23262d13e44573ce3d73f1966a7ea,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若複雜自動編碼器沒有改善重建或下游任務，應先檢查瓶頸與損失，而不是增加更多層。
+11,11-autoencoders.md,55,cb6a65012f1f511dd0701fd945705b8ad118c425aec4b9795c3a4914af6c9163,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請分開評估重建品質、潛在空間平滑性、生成品質與下游可用性。
+11,11-autoencoders.md,55,5f68b44ac0004dab400bee2911cab78a5c73637ba2d8eb0c0cacd7b9020d7388,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這四個目標相關，但不相同。
+12,12-adversarial-attacks.md,3,f5768cd049e3a1dc13c2fa9adfd66922420f2032b8d11e2fc83b599abb2fe1b0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章區分威脅模型、白箱與黑箱攻擊、數位與實體攻擊，以及被動與主動防禦。
+12,12-adversarial-attacks.md,3,7e5c5e8f2b0b042cd8f8b69da43b791269ecedd1891bc9792cdfd8a77f5248e4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,所有安全敘述均以限制條件為主。
+12,12-adversarial-attacks.md,7,c959096a0d687e7bd8b2af4367617186b2d7a5dad4169c22011c905b1eeb317d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,對抗式攻擊研究模型在刻意設計輸入下的失敗。
+12,12-adversarial-attacks.md,7,c3ebf0ffa669f8f0c6e2096c7c83487b0ed4bb736b5c545bc5e84b6113273727,pass,zh-Hant-TW;terminology;punctuation;source-boundary,討論任何攻擊前，都要先定義攻擊者知道什麼、能改什麼、修改幅度多大，以及成功標準。
+12,12-adversarial-attacks.md,9,d9308e82e9425184f0823994652583c9a87a0c4b45e1a10da623f0831fb09ab7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,沒有威脅模型的「穩健性」沒有明確意義。
+12,12-adversarial-attacks.md,9,4b85616d06abdc2a215d9b7bba4a46e327df514d58de9343def31b0b71a3e0c1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,對 〔受保護內容〕 小擾動穩健，不代表對旋轉、貼紙、文字改寫或資料投毒穩健。
+12,12-adversarial-attacks.md,13,44dbcbfefe8876b4d3bccb4bc8fcb7d135975e62bb3ea98d4c0a08306bc74833,pass,zh-Hant-TW;terminology;punctuation;source-boundary,攻擊者可尋找 〔受保護內容〕，使模型對 〔受保護內容〕 做出錯誤判斷，同時限制 〔受保護內容〕。
+12,12-adversarial-attacks.md,13,26b6fd4d5543037f38f83630f4e83a85ecfcd032a1ce3202b22cec8aec3c1802,pass,zh-Hant-TW;terminology;punctuation;source-boundary,快速梯度符號法為：
+12,12-adversarial-attacks.md,19,d58ab97373910c43bde4daebaf9f6748f9d59059c1c102ec0284e4ad468e5d46,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它沿著增加損失的方向移動輸入。
+12,12-adversarial-attacks.md,19,99d13d3597718ef1da508a79b682785273dc94c651275fcc97d182d98564f2e0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這是一次步驟的白箱攻擊，因為需要取得模型梯度。
+12,12-adversarial-attacks.md,23,ee4fca92fdbb6f1d234e0fc263cc3add08f2a8a73096a918a1f0db88a2054190,pass,zh-Hant-TW;terminology;punctuation;source-boundary,白箱攻擊知道模型架構、參數或梯度。
+12,12-adversarial-attacks.md,23,f25f7ac879f5020cad60cabc5101175ac6a9a477b71aeb50f7879ea8190cbdeb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,黑箱攻擊只能查詢輸出，或利用替代模型的遷移性。
+12,12-adversarial-attacks.md,23,21e045b5ef358605a0317177e53a99a46ace332c8515bfa03817119985ede7f7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,黑箱不等於弱攻擊。
+12,12-adversarial-attacks.md,23,0bfd9d2d7676c24e8b77fbd6e6f0e0f54537eb90727b193e2f63a6d2eb25b541,pass,zh-Hant-TW;terminology;punctuation;source-boundary,大量查詢與適當估計仍可能找到有效擾動。
+12,12-adversarial-attacks.md,25,a6e77c9a55e0941b69c09cfe611d08cc87760919aded44b989cacad5d3fade8e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,報告黑箱結果時，必須說明查詢次數、可見輸出與速率限制。
+12,12-adversarial-attacks.md,25,7698734cef117fe1736a80b203ae317a647228fb996c968b76e954cfc88d0708,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只比較成功率會忽略攻擊成本。
+12,12-adversarial-attacks.md,29,3f848d2114712f103fbbb4f0e1315f935ebe027db716eef08cca6bda674e9c73,pass,zh-Hant-TW;terminology;punctuation;source-boundary,數位擾動能精確改動每個像素。
+12,12-adversarial-attacks.md,29,0d0b8ebc238867601afb63acfa09fa65f1aea7d2e6263bf235c88ffebf63a209,pass,zh-Hant-TW;terminology;punctuation;source-boundary,實體攻擊還要通過列印、光線、視角、鏡頭與壓縮。
+12,12-adversarial-attacks.md,29,e6fb8d5c9c5269448f204a866af96cfb3ba4e7dd7494e759c6c0849a0c4df5f8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,能在單張數位圖片上成功的攻擊，不一定能穩定存在於實體環境。
+12,12-adversarial-attacks.md,31,10035dad276953d8b06c4e0861f8e50d4d4277a8c2a6e96a57b8001e225ae663,pass,zh-Hant-TW;terminology;punctuation;source-boundary,反過來，實體貼紙或物件也可能造成大範圍語意變化。
+12,12-adversarial-attacks.md,31,912da52c569c4d22132f0b48e5ea2524343f8d2c4a07200eb418a9b02c59eb8f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,此時，用像素範數判斷「人眼不可察覺」並不合適。
+12,12-adversarial-attacks.md,35,ff81e93a62a198bb1eb2da8e58f0290528f4a2900265b3fb10c2f8359a3be34d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,輸入壓縮、隨機化或非平滑前處理有時會讓簡單梯度攻擊失效。
+12,12-adversarial-attacks.md,35,6018add9ee52b0b3dc32cf9fb25c82d563f2c70c11471dc3e6b744ff605e49d1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這可能只是梯度難以估計，而不是決策邊界真正變穩健。
+12,12-adversarial-attacks.md,37,9135639034972ae893ecdb5390c07183fa27d53a04523c85fe6c593ac1ae199c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,可靠評估需要自適應攻擊。
+12,12-adversarial-attacks.md,37,d198b028449f6ebbd31471c5869e7a063ebdf194f5025968b493d3afa9519f3a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,攻擊者應知道防禦機制，並針對隨機性、不可微步驟與檢測器調整方法。
+12,12-adversarial-attacks.md,41,ee279a0e591430cc47b6b9fb4a9fd3378e90d466ad7b9754c07d2f90103f8ef3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,對抗式訓練把強攻擊樣本加入訓練，近似解決內外層最佳化。
+12,12-adversarial-attacks.md,41,73224f0ce7273fe36c75e00a06711497f5164c4daaeecc3411ce178a55f9c437,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它通常能提高指定威脅模型下的穩健性，但計算成本高，也可能犧牲乾淨資料準確率。
+12,12-adversarial-attacks.md,43,a9adf24767add395ad1a5e49c3143f452449d86b5aa4038cefe2c0332a46ead6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,其保護範圍仍然有限。
+12,12-adversarial-attacks.md,43,283173de7fff29a08cb004577b174bf4b8d78bef07365ff0de509a7c400407a9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,使用 〔受保護內容〕 攻擊訓練，不保證對其他範數、自然破壞或資料投毒有效。
+12,12-adversarial-attacks.md,47,249d8b9df6e68e4600c062563ba7699b5ffca739af80f2f8a21b1a0327ec4da6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,文字攻擊會受到離散詞元與語意保持的限制。
+12,12-adversarial-attacks.md,47,24aa84f877fed154b2bb05f13b5f899f7f8e7a9238f2cac5075e02963cf05867,pass,zh-Hant-TW;terminology;punctuation;source-boundary,語音攻擊還要考慮播放與錄音通道。
+12,12-adversarial-attacks.md,47,bec401f1b2e483f2916d4645585eab7540d84489c725e15e5e63200c009ebe36,pass,zh-Hant-TW;terminology;punctuation;source-boundary,大型語言模型的提示注入則屬於系統層威脅，不能只用分類模型的像素擾動框架處理。
+12,12-adversarial-attacks.md,49,29ba6feca4aa56134bc0b99dbefa3709f3f32466a5b815efad3de7646e1c778b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,安全評估應涵蓋整個資料與工具鏈。
+12,12-adversarial-attacks.md,49,738f84defcd4cfcf2cb6eb80cc93c34f987f60802ebe85b06681f621daf474d5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,單一模型層的穩健性，不能替代權限控制、輸入隔離與輸出驗證。
+12,12-adversarial-attacks.md,53,e1c9c10a4d215c0fa2cc5262444f0288528aa34b3beb28cd96f6eca4b433afb8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先確認乾淨樣本分類正確，再計算攻擊成功率。
+12,12-adversarial-attacks.md,53,53a6fe45ede00dadb2b13a06201d6db97d3a363b386809408d5b51e30b9a2986,pass,zh-Hant-TW;terminology;punctuation;source-boundary,把原本就分錯的樣本算成攻擊成功會高估效果。
+12,12-adversarial-attacks.md,55,1fe5ad1809df7ae73dd4edd88c69c1a9d433f94745710af289b0ca6024635baa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請報告擾動限制、步數、步長、隨機起點、重啟次數與攻擊目標。
+12,12-adversarial-attacks.md,55,80d8eafd2dc6bb754e1d12548eb67b62c0c5834fadce7ed336f329c8b9947147,pass,zh-Hant-TW;terminology;punctuation;source-boundary,缺少這些資訊，結果難以重現，也無法公平比較。
+13,13-transfer-learning.md,3,e4db772af798f980545ba47be94af9f2c0fcb0191b0aa3c887cd68fe75a5c978,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章區分遷移學習、領域適應與領域泛化。
+13,13-transfer-learning.md,3,2792e7fd09344a55de520ca5f1ff4f883d54f42e252810dd330091d0bf7a9740,pass,zh-Hant-TW;terminology;punctuation;source-boundary,來源與目標分布、標籤可用性及評估切分已逐句釐清。
+13,13-transfer-learning.md,7,ac4f4b1d5cccd442aa5200935138a52dc379c9aa0691b561fe5b9f6fb73f178c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,目標任務常缺少大量標註資料。
+13,13-transfer-learning.md,7,bb39f64dda58109e6e5a12fdd849320d84dc02ba5fb9dd1cbb62c202dc5a1acb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,遷移學習先在來源任務或大規模資料上學習表示，再調整到目標任務。
+13,13-transfer-learning.md,7,dc7b043e0d91f146cb589881e71f761a2e34f302f76fbf0688869091141ad76d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,有效遷移依賴來源表示與目標需求之間的重疊。
+13,13-transfer-learning.md,9,4beb44ad2380ad68368481da15d5b612f91fa1e31c563e925de6dbd2d66e01fa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,來源資料更多不一定更好。
+13,13-transfer-learning.md,9,5859d55808a135d99b0dff8f85b3812e95563f7b8da3dbf6e4b29b7ac2c2baa6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若來源特徵和目標任務無關，或來源偏誤被強化，遷移可能造成負遷移。
+13,13-transfer-learning.md,13,f5745cc983af372be6ba22581c28fc6e1664503c275a34fa86b86914aba9baed,pass,zh-Hant-TW;terminology;punctuation;source-boundary,遷移學習是較大的總稱。
+13,13-transfer-learning.md,13,eea101fb00919487fabdf032410a50039d9dc99eda4ba597e743c0e1a67b71bb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,領域適應通常假設任務相同，但來源與目標輸入分布不同，且訓練時可觀察一些目標領域資料。
+13,13-transfer-learning.md,13,9d1438a62fb52cfc7b61a93b6ff684de2f369b9cb89ed7c5b09e4b3ad0103ed8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,領域泛化則希望在訓練時未見的領域上表現良好。
+13,13-transfer-learning.md,15,0155001db48570fd77c3eb52c224a3fe3c47d48eccba0f4af513338a6e503db1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些設定的資料可用性不同。
+13,13-transfer-learning.md,15,282a0f414c95fd6d22ca2e0939308d320484e5d39f46c9c8738af48ab3417d79,pass,zh-Hant-TW;terminology;punctuation;source-boundary,把測試領域資料用於模型選擇，會把領域泛化問題變成適應問題。
+13,13-transfer-learning.md,19,fa4fae91566fc886ee519fcace29b6abd9fbf23d4d83f10f47d74d1d4855db31,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最簡單的方法是凍結特徵擷取器，只訓練新的輸出層。
+13,13-transfer-learning.md,19,534ed5e77c88f211ae063d069767d08cfc7eea1030d9ce2ce30b7d6662c08a3c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若目標資料足夠，可以解凍部分或全部參數。
+13,13-transfer-learning.md,19,fb76b7d15ff12290ab072328b887d10e1d59744e94e3bec84dbdf2cfd8285480,pass,zh-Hant-TW;terminology;punctuation;source-boundary,較小學習率通常用於已預訓練層。
+13,13-transfer-learning.md,21,3174718029ad3d4400a60b5055ff5dbafc833fcf117c03781afc648b057e827b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,參數高效率微調只更新少量附加參數。
+13,13-transfer-learning.md,21,4b278fe6ad51149a27e94b15ade200c7b4a436b838cafe3683dd49c453f6b255,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它降低儲存與訓練成本，但不代表推論成本一定同等下降，也不保證避免災難性遺忘。
+13,13-transfer-learning.md,25,a3a62a93722d6cbb17cbc3c8fa5696e15934a93494eb5fa772671c53c6c3523e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,領域對抗方法訓練特徵擷取器，使任務分類器能預測標籤，而領域分類器難以辨認資料來源。
+13,13-transfer-learning.md,25,8524957d26dd6690e9e729e67e62176dc816a65ca858852cd58f1f301a9dcca2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,梯度反轉層讓特徵朝領域不變方向更新。
+13,13-transfer-learning.md,27,1d488b63daace35bfab3a327591bc7707c30e9d30b1e011c4b64bb76877c3311,pass,zh-Hant-TW;terminology;punctuation;source-boundary,領域不變不一定等於任務有用。
+13,13-transfer-learning.md,27,015d87bcbe99dd07af2d89e8bb340f2889810f2da6c13fed9cb7a8838e5afb95,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若標籤比例或條件分布在不同領域中改變，強迫所有表示完全對齊可能混合原本應分開的類別。
+13,13-transfer-learning.md,31,53ffe4e84dc0cdee12294ac65d9be3c1c57090cdd69964cf30c4ae2f6d8207d0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,協變量偏移假設 〔受保護內容〕 改變，但 〔受保護內容〕 不變。
+13,13-transfer-learning.md,31,35a59f8a13f42defdbebd514a9d594280e4ac86717edfc13beafdd9bf6ec9534,pass,zh-Hant-TW;terminology;punctuation;source-boundary,標籤偏移假設 〔受保護內容〕 改變。
+13,13-transfer-learning.md,31,6fe261d67850b01c3fa4ce7ce09709ccda610d78db91ee312a787f86ab414438,pass,zh-Hant-TW;terminology;punctuation;source-boundary,概念漂移則表示輸入與標籤的關係也改變。
+13,13-transfer-learning.md,33,565f1b6c52d4223079673ff856acf45fd7b08450d84d2931941c2a7580210353,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同偏移需要不同方法。
+13,13-transfer-learning.md,33,3bbb5703f9e201221f18249c874ab2875cf6a08275e02ded6ca5c60e170dc497,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只用一個整體距離衡量分布差異，可能看不到類別條件內部的錯配。
+13,13-transfer-learning.md,37,27b143fbbc4a0c6daba6b8a84d3988ef41708d08cf395e564778b80cc4bfa138,pass,zh-Hant-TW;terminology;punctuation;source-boundary,假設來源是日間道路影像，目標是夜間道路影像。
+13,13-transfer-learning.md,37,c6b8f268583c5f0603343c7f5928ac144f5275076d668e3951474538746bc9eb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,顏色與照明改變，但交通標誌的語意大致相同。
+13,13-transfer-learning.md,37,fe673b158986fc1f5864d0b9ccab97f28992752c223b9567ed1917880b0286de,pass,zh-Hant-TW;terminology;punctuation;source-boundary,領域適應可以嘗試學習對照明較不敏感的表示。
+13,13-transfer-learning.md,39,e8a838476055ffabbc246ce7545d067c07c9d9f2aeb38db5ab4d782188d0a270,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若目標地區的交通標誌類別本身不同，問題就不只是外觀偏移。
+13,13-transfer-learning.md,39,75b7e1335c1ff625a4d8d18d3ecd5c1c1d614a2df164640f0a51a5b99e981823,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型還需要新的標籤空間或未知類別處理。
+13,13-transfer-learning.md,43,d5fac124bd82b981bccf0837bbb7f24200bdcede282af865665461a18ce6bc5d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,目標領域中的同一人物、裝置或場景不能同時出現在訓練與測試。
+13,13-transfer-learning.md,43,f949f76a480e8ff1b03b015173fe212b9ad7e2566f5bb101e9a7fc29818a4e1d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,否則模型可能利用身份線索，誤導我們以為它已完成領域遷移。
+13,13-transfer-learning.md,45,8dee5f16b0ff4587e49ce1262fb7b68f9cbdf4ffdc48142168ea5780a338de35,pass,zh-Hant-TW;terminology;punctuation;source-boundary,平均表現也可能掩蓋最差領域。
+13,13-transfer-learning.md,45,54d419eb7b961575005bb7fffea01404615cf1d6f3d303dff625f668f2b83203,pass,zh-Hant-TW;terminology;punctuation;source-boundary,實務部署常更關心最差群組、校準與失效偵測，而不是只追求整體平均。
+13,13-transfer-learning.md,49,4694a7ad5ff86fc531e96f8cf8f36016707aefb71f673f75b63e586dd84590b1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,建立四個基線：只用來源、只訓練輸出層、完整微調，以及在少量目標標籤上的監督式上限。
+13,13-transfer-learning.md,49,eb5493dae8ace399ae9d03c37292ae4b4826e7dd2ef6de366b4b54b7ce062830,pass,zh-Hant-TW;terminology;punctuation;source-boundary,沒有這些基線，很難判斷適應方法的真正貢獻。
+13,13-transfer-learning.md,51,130d87c57223562f31ddd7d46f88cad6745f3e77ffb6c5559641e783f0fa73e8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請另外畫出來源與目標的錯誤類型。
+13,13-transfer-learning.md,51,74c46f591a2b2b7ac25d573ebc312589a7fbb8b22d6629051244baf0e24465c9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,表示空間看起來混合，不代表任務決策已改善。
+14,14-reinforcement-learning.md,3,f87bdf72fd12f667662cfac8c1c24c92b3ec2ee20333cac275215485588d32ee,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章以代理人、環境、策略、回報與 Actor-Critic 建立框架。
+14,14-reinforcement-learning.md,3,b90aae77dc02d59bf665cd9d5b6458803d4d9377d9889bf67c0bd8f629270bd7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,所有公式都明確標示折扣因子與期望分布。
+14,14-reinforcement-learning.md,7,1b362277eb218d8c0d575497f84be9250d1fbefe880f33e46980db2a443a14a6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,強化學習中的代理人選擇動作，動作會改變後續狀態與可見資料。
+14,14-reinforcement-learning.md,7,c557d00ba202280c7582226df98b05bab88b62877ac16b0736842bba3b01d063,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練資料不是固定給定，而是由策略與環境互動產生。
+14,14-reinforcement-learning.md,9,003779129489ac3ceee7984bfdd6cf1440b1de97c6cdc24856f42772137b4f73,pass,zh-Hant-TW;terminology;punctuation;source-boundary,即時獎勵也不一定直接對應長期目標。
+14,14-reinforcement-learning.md,9,1fd770a02b7ee7cea10213175afb60351252375ba7a6904140ae00c090e88f66,pass,zh-Hant-TW;terminology;punctuation;source-boundary,代理人需要處理延遲回饋與探索問題。
+14,14-reinforcement-learning.md,13,c41cfb826a16b05cf5505515b05e55f33e729393bb1f45ba6d15d7e9b9d0c44b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一個 MDP 包含狀態 〔受保護內容〕、動作 〔受保護內容〕、轉移、獎勵與折扣因子 〔受保護內容〕。
+14,14-reinforcement-learning.md,13,a4990f48d93640a649b01d269231cc9ac31a7bf30f4e86fef31b4d0f584d9338,pass,zh-Hant-TW;terminology;punctuation;source-boundary,策略 〔受保護內容〕 定義在狀態下選擇動作的分布。
+14,14-reinforcement-learning.md,15,274b50df5ed3400a343408aa2b37a721007c4eb13b44084a5245ff54e7be543e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,從時間 〔受保護內容〕 開始的折扣回報為：
+14,14-reinforcement-learning.md,21,d6700224a485a90f460d7c6ae90decb38287435b49713674d54e5785182995ec,pass,zh-Hant-TW;terminology;punctuation;source-boundary,〔受保護內容〕 控制未來獎勵的權重，也影響估計變異與有效規劃範圍。
+14,14-reinforcement-learning.md,25,20e31d89c25e8e26cd3f73a9e11b25d00059d9ab179405c2670ed299f83e3f38,pass,zh-Hant-TW;terminology;punctuation;source-boundary,策略梯度直接提高高回報軌跡中已採取動作的機率：
+14,14-reinforcement-learning.md,31,5029de8efea336f43bcd536d52d90d63fa3f335a70d3d4cd28b851c69ad9f594,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個估計通常具有高變異。
+14,14-reinforcement-learning.md,31,63f739b4adf089ade6f07871600e9ea8a9a624d373e2c25555f3b9b3dce8c0e0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,減去不依賴當前動作的基線不會改變期望梯度，卻能降低變異。
+14,14-reinforcement-learning.md,35,f442c5a0a57e76e12c8c92f3f930c2dd9ab954b308dc26b8da21a6b96f426d19,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Actor 表示策略，Critic 估計價值。
+14,14-reinforcement-learning.md,35,2688ff845769d9730db42f9552c875c4d974a9b750b844972aa713f918e98644,pass,zh-Hant-TW;terminology;punctuation;source-boundary,優勢函數 〔受保護內容〕 比較某動作相對於狀態平均水準的好壞。
+14,14-reinforcement-learning.md,37,f9f6f2d64e4c0504c8fb0ac3f858309d1660165d1b2501f83273ddabbe518697,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Critic 若估計有偏，會把偏差傳給 Actor。
+14,14-reinforcement-learning.md,37,7b8fc1004d27d51ade97e36eeb49bc0b8f4a0662a48db710759a2266897c69d9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Actor 與 Critic 同時學習，也可能互相放大不穩定。
+14,14-reinforcement-learning.md,37,5b3ae2c711b66be59136666ea3ff482b12d7abc040d4b1947ef344e3f2e7d759,pass,zh-Hant-TW;terminology;punctuation;source-boundary,因此，價值損失下降不代表策略一定變好。
+14,14-reinforcement-learning.md,41,d559d5a7f894b7622911ed1a1a1755a61aec2c60cedf56ad98f756aba11f1927,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只選目前看起來最好的動作可能錯過更高回報策略。
+14,14-reinforcement-learning.md,41,9d482facccc1d35b4c3f0188901d85f4e5ff94346dba564883f8831476b537ec,pass,zh-Hant-TW;terminology;punctuation;source-boundary,過度隨機又會浪費互動。
+14,14-reinforcement-learning.md,41,75b0e564ef642e2f0e590d51a3d3b37143ad7bc865c37625b1337fc54ef42d2e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,熵正規化、隨機策略與內在獎勵都是探索工具，但沒有單一方法適用所有環境。
+14,14-reinforcement-learning.md,43,0504fbf77e0b74f0b397269d28d7ac308eb1a4c3b8a9016bd50e9c337faff13e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,離線強化學習還有分布外動作問題。
+14,14-reinforcement-learning.md,43,e506aa52fa2a74d66f70aa4788fc41b951995d57488db2ca4de2b1e1949cb627,pass,zh-Hant-TW;terminology;punctuation;source-boundary,資料集中沒有的動作，其價值估計可能過度樂觀。
+14,14-reinforcement-learning.md,43,10dbf1593404ad1b4b9c96e41c0f6c6da24dd6c2cd5f8afa5f22879dff9734cb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型無法透過新互動立即修正錯誤。
+14,14-reinforcement-learning.md,47,7cc1974a044ae96ed9d5c2d62472c8db20dc1b682da10ca3412bc6f935f5e63f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,代理人會最佳化實際給定的獎勵，不是設計者心中的意圖。
+14,14-reinforcement-learning.md,47,54581fabaf1cbfd7c93e4dd5a054b93dead9ff7368b965d4d16d684360af0b7e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,代理指標若有漏洞，策略可能利用漏洞取得高分。
+14,14-reinforcement-learning.md,49,c907350e46d0f73cd6d7d0ebb9f7e267c8c8d5124ba9d9a66d77c622427bab58,pass,zh-Hant-TW;terminology;punctuation;source-boundary,因此，獎勵設計應搭配行為檢查、約束與反事實測試。
+14,14-reinforcement-learning.md,49,f1b81235ae01c1adc096a126ff70769def8455e5756cd43d92f52de4d2f43159,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只看總回報會漏掉不安全或不符合意圖的策略。
+14,14-reinforcement-learning.md,53,702c4789deeeacfbaa6c7d9b8b97459e1139e38748102fe4d8ae3b7378a2ee5c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,遊戲中的即時得分容易定義，但「玩得像人」或「避免危險行為」較難寫成單一數值。
+14,14-reinforcement-learning.md,53,1b3ded2a89b18165f710ec373f0d8b088cac6d9b05ca5dc89305b5b4cc4c2baf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若只獎勵存活時間，代理人可能躲在安全角落，不完成真正任務。
+14,14-reinforcement-learning.md,55,4c5e05ffa3bd7fc45b4fc767efed838d3296e5fd505b577758b5d70014a927ed,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這不是模型耍詐。
+14,14-reinforcement-learning.md,55,50cd83a3abba67f51d143fdc357ddbd105288c376f0e2dd90c82f2af85324bab,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它只是忠實最佳化了錯誤規格。
+14,14-reinforcement-learning.md,59,f0fa4d6c6fea164a560b4f90d979108d3f5715c684fdf10136bdf037b3574e6d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先確認隨機策略與簡單規則策略的回報。
+14,14-reinforcement-learning.md,59,34ef64243c4dc939f3540318abece02e74c73e3ff6fe6962a2a78fc9918c352b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,再用多個隨機種子報告平均值與變異。
+14,14-reinforcement-learning.md,59,4b5c2746b32fe741148dcc8096a9ce1bfd3722550cc767ce7b35e0fe2759586f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,強化學習結果常對種子高度敏感，單次最佳曲線沒有代表性。
+14,14-reinforcement-learning.md,61,377b9efdd3e7a5cde0bf0a5d43f4f3f12684e93d5ff6164dc22f42c28f1301ad,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請分開記錄環境步數、梯度更新數、牆鐘時間與評估回報。
+14,14-reinforcement-learning.md,61,7763720c638ce69ec6008f93a428b8e685d8968208e683814fa72f7f5dd88a16,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同演算法可能在樣本效率與計算效率上有相反排序。
+15,15-meta-learning.md,3,d7759e42ca03f428545111b11a94a8ab8d28b20a75a5cc348d6a63c72429e029,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章採臺灣常用譯名「後設學習（meta-learning）」。
+15,15-meta-learning.md,3,9408210e003ed4445ccc23f43b8835f54ca862e5e0da03605ccd38ac7b13adf7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它區分任務內學習、跨任務學習與一般預訓練。
+15,15-meta-learning.md,7,05ec4a89443fac6848d43251099e8ee1170b0af10cadb6b0a655878889169235,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一般機器學習在一個資料集上找參數。
+15,15-meta-learning.md,7,c51f1295d86651c4b0bcb0623185cd19914d7c1f0a372b82656f2082a7117e2c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,後設學習則在多個任務上學習一個初始化、更新規則或推論機制，使模型能用少量新資料快速適應新任務。
+15,15-meta-learning.md,9,e700f173b15c56c488199a51ba46eff3a0b6da413f90015b951772421e13aaec,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個目標需要任務分布。
+15,15-meta-learning.md,9,dc6a5532c53cca79e8d01287e18980fe2798b0e1a18f663d1cfa5263fa7d318c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若訓練任務與測試任務沒有共同結構，快速適應沒有可利用的經驗。
+15,15-meta-learning.md,13,6ca0cc2206fdd1d17b1b8ab1a9549a45bd7c4c3d8ec0dfcdca12c17bd0364ab0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,後設訓練常包含內迴圈與外迴圈。
+15,15-meta-learning.md,13,7adc7b24023b69196bcd44458762bdd1afc93f1bd82d3b1bf8b7a7a0678356f2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,內迴圈用一個任務的支援集調整參數。
+15,15-meta-learning.md,13,7d6ead9d88f932d84542373c37cb4f75b8eadf912fac572df6d2fa2dff1e057f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,外迴圈在查詢集上評估調整後結果，再更新後設參數。
+15,15-meta-learning.md,15,6d8458360a0bf8ffdae6d94532d7e1e01aefaa77f19cdec68d75ce47f6dbbc6b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,可以寫成：
+15,15-meta-learning.md,22,8fca66988184a6a5005004609160b9ae3299a09d09d44080a3ba1172491f5998,pass,zh-Hant-TW;terminology;punctuation;source-boundary,支援集與查詢集必須分開。
+15,15-meta-learning.md,22,0fefea73c2b1cca498452d477e1c668f5ff27969b6be78ad32dc1b6fa9f0b2ad,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若同一樣本同時用於適應與評估，模型可以只記住資料，而不需要學會快速泛化。
+15,15-meta-learning.md,26,7f2bd51db8cf29241f31e39003cbf7b1ae04d2de3a38a58298a2b6ab0a7fd50c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,MAML 尋找一個初始化，使少數梯度步驟就能在多個任務上取得好表現。
+15,15-meta-learning.md,26,4e8931b3c6c0d34fe0680da7ab08b70373654f7126910ec47b01c4218f9d3429,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不是找一組直接適合所有任務的固定參數，而是找一個容易適應的位置。
+15,15-meta-learning.md,28,26639e624f5da2d231f7016e70078682b229e3d0d2d391a91529eeafd195d873,pass,zh-Hant-TW;terminology;punctuation;source-boundary,完整 MAML 需要對內迴圈更新再求梯度，因此包含二階項。
+15,15-meta-learning.md,28,6321d3d9c84cb8cc6f46a790b5f8662a724913d7533506e5c90ced8e736d1968,pass,zh-Hant-TW;terminology;punctuation;source-boundary,第一階近似可降低計算，但可能改變更新方向。
+15,15-meta-learning.md,32,5407760b55943bc7c71123c41352fc724fc4d62ca393ff750f1dfbd507a72e72,pass,zh-Hant-TW;terminology;punctuation;source-boundary,原型網路等方法在嵌入空間中為每類建立原型，再依距離分類。
+15,15-meta-learning.md,32,a29cfce3c895190b39c54261de85b66af0b39d9ffdbeb3cc5f95b55877211a4a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它把快速學習轉成表示與度量問題。
+15,15-meta-learning.md,34,89b947c49de5dbd1681614138eff2f6c88f6e0bd17f0d57f9032845f1246465a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,距離函數與採樣方式非常重要。
+15,15-meta-learning.md,34,4f10daee3ec6aa5718adc96e9dbef6d67f8671ef2c603576b5e8bd8a0d1060f9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若訓練回合（episode）的類別數與樣本數和測試設定差很多，表現可能明顯下降。
+15,15-meta-learning.md,38,97c81c661891b84321c273af6e081ad7bccb482def08fd33736e38e1229b052f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,強大的預訓練模型加上簡單微調，常是後設學習的重要基線。
+15,15-meta-learning.md,38,1e1a9a17a6e4d53cb9fa93e08a00b15af08b4a2e36ab78c68ef7e401c4d0dfea,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若沒有這個基線，很難知道複雜後設演算法是否真的必要。
+15,15-meta-learning.md,40,66cbac006b7a6f2c371b1199d048616b5a30a3182fad2b7a120d8e4ba47d472d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,後設學習的優勢應在相同資料、參數、計算與目標任務下比較。
+15,15-meta-learning.md,40,316093769c2b6be70fd1591c66ee3aa6d3492868e869500c31037ae13e0c7b82,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只比較適應步數而忽略昂貴的後設訓練，會低估總成本。
+15,15-meta-learning.md,44,26ad0e5802c7b9cb5c11160535cd95e1286f2f9522b4f9df3d44bd02e372aef7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,少樣本（few-shot）評估要求訓練與測試類別或任務真正分離。
+15,15-meta-learning.md,44,3ff85f19d76a871e047788410c7ea21e9545b747070220070f1a53bec4f51a1f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,影像來源、背景或拍攝者若重複，模型可能利用非任務線索。
+15,15-meta-learning.md,46,3fc413d5c195cbbf146533df4ff4a1f5fd511ae7724ffb04b5c5066ddd4b55c1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,語言任務也可能存在模板洩漏。
+15,15-meta-learning.md,46,dca678484a71168f8af252de01e0d845a6ec918e3751b3a36a7497ef237f22b6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,表面上是新任務，實際提示格式與答案規則已在訓練中出現。
+15,15-meta-learning.md,50,f2a6276bb731f336d849446c3edce87425331ef7ce2e8436c2ee3add957daf60,pass,zh-Hant-TW;terminology;punctuation;source-boundary,後設學習不是讓模型獲得一般意義上的「學習意識」。
+15,15-meta-learning.md,50,01bb4cb89b40b3b08227571e495f721fe66502c8a3106a1062b53d3425098627,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它只是最佳化跨任務的適應表現。
+15,15-meta-learning.md,52,50a4f857640f14f8850139ca26da7db2ae984c44c8a477f59415ff2ecbbd5260,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一個模型在五樣本分類上表現好，也不代表它能適應任意新領域。
+15,15-meta-learning.md,52,feb7c5adfff7b9c0f2f790a43465cef9d9c10a4492a1cd2109686a65cc8532b0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,能力範圍仍由後設訓練任務分布決定。
+15,15-meta-learning.md,56,0978a0ed2ad672f43ff42b12a15a8591561cf8ef568becea0984c71919b4aa64,pass,zh-Hant-TW;terminology;punctuation;source-boundary,建立從頭訓練、預訓練後微調、最近鄰與簡單原型方法。
+15,15-meta-learning.md,56,83b79d14fe17d0bddd0e3e057582d351cb6d1fb68a26c9d9539684bcdb5927cb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,報告後設訓練成本、適應成本與最終表現。
+15,15-meta-learning.md,58,a2a905587d1333e6324613fd8a4d3ae7a8502b1921eab0e137c2707a077bf8f5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,請用多個回合與信賴區間報告結果。
+15,15-meta-learning.md,58,14080efa35da157a4599b48155e450a179213b5a14d2662cb10df46c3197dbf3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,少量任務上的平均值很容易受到任務難度抽樣影響。
+16,16-continual-learning.md,3,d2fcb4fcd81ec2b08a517e567211b9b762ef39c33d9a326e4660fa3c34142ae1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章使用「終身學習」描述模型依序接收任務的設定。
+16,16-continual-learning.md,3,78f91660c08e9aea2fd8b11bfdfb2d7af4d782aed4c7e5d64205ddbba8e27ec5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不暗示模型具有人的終身發展能力。
+16,16-continual-learning.md,7,17c5e2eae6543346eddb8c8ecd8230d11f387e2c5ba85be2210455045a50a730,pass,zh-Hant-TW;terminology;punctuation;source-boundary,神經網路依序學習多個任務時，新任務梯度可能覆寫舊任務需要的參數。
+16,16-continual-learning.md,7,623942b9a97385984d16aebf88562f47f44e03794cfd2c2cf0bbbaaca5a831a8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型在新任務進步，舊任務表現卻快速下降，這稱為災難性遺忘。
+16,16-continual-learning.md,9,15e81979073ee39d15c2d5c8e092a89ee4d8c57027125ca43957f7e3cc4f5b36,pass,zh-Hant-TW;terminology;punctuation;source-boundary,遺忘不是只看最後準確率。
+16,16-continual-learning.md,9,d86eaf3dedef4b898084957b080b3cd6cc0314992a994f40d2dee7120caf67b5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,評估需要記錄每個任務在不同訓練階段的表現矩陣，才能區分前向遷移、後向遷移與遺忘。
+16,16-continual-learning.md,13,e40a9498806bb6b526f96b7f053bc8054fc5e647c81ed19c4f3c4ccc6c245bf0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,回放方法保留部分舊資料，或用生成模型重建舊樣本，再與新資料共同訓練。
+16,16-continual-learning.md,13,995c3ba15e8c773453c692e1a67d1dfacda1242462ca284b608100851d5d7496,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它通常有效，但涉及儲存、隱私與樣本選擇。
+16,16-continual-learning.md,15,0fd517f7df09868ee785011669acc24ae54fe528b0d22ed3d5aa438f28c71e27,pass,zh-Hant-TW;terminology;punctuation;source-boundary,正規化方法估計哪些參數對舊任務重要，限制它們大幅改變。
+16,16-continual-learning.md,15,5e807f78550f97d78d4770c1c3dcd963a79b6c960b079bbfc16546cd38f3a6b4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,EWC 以 Fisher 資訊近似參數重要性。
+16,16-continual-learning.md,15,74cb7d03411bd5cfbfb6a53388e014223f4ce33aeeffff550ed460215f6c761e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,近似錯誤或任務很多時，限制可能逐漸累積。
+16,16-continual-learning.md,17,fd2faeb2ba388bcbcd8ae7576dde3cd3f591a19aacc85277f43c578d70f82cb8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,架構方法為新任務增加元件、路由或遮罩。
+16,16-continual-learning.md,17,88fc538e5470fea638962e08f32991eb5333fa5a163efb7fee88d443724184f8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它能降低干擾，也會增加模型大小與任務辨識需求。
+16,16-continual-learning.md,21,f95d62dff7362cce7b65d68c6acc8611e8311655aebb36e87a14a9d2c2590755,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Task-incremental 設定在測試時知道任務編號。
+16,16-continual-learning.md,21,8a490a963cadd1a94700e381a22974695cc74093e597c37e7f6ce469897fe6d3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Domain-incremental 不提供任務編號，但標籤空間相同。
+16,16-continual-learning.md,21,0b890a4fbb8cdf4f33c10fcff08398a253a893c6edc20839e3f66a3a618ea802,pass,zh-Hant-TW;terminology;punctuation;source-boundary,Class-incremental 需要在持續擴大的類別集合中預測，通常最困難。
+16,16-continual-learning.md,23,3aca78406459899dcb6319ab21345e1865d3a10ad9fca3c2674cade4a72f3af9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同設定的結果不能直接比較。
+16,16-continual-learning.md,23,8ffa4aee21bac83775e7813a68eeaffd9bb497347ec726532c614e01f6528547,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若測試時提供任務編號，模型得到額外資訊。
+16,16-continual-learning.md,27,e5f185d593af3fcb583eb6347ed6c61322da18f65a4cd36db615175990395080,pass,zh-Hant-TW;terminology;punctuation;source-boundary,有限緩衝區需要決定保留哪些樣本。
+16,16-continual-learning.md,27,67520512228e99d63b7892aa49eee1e62fdba8568861f15914d4cb5b0356bf32,pass,zh-Hant-TW;terminology;punctuation;source-boundary,蓄水池取樣（reservoir sampling）能讓串流中的每筆資料具有相同保留機率，類別平衡策略則可避免舊類別完全消失。
+16,16-continual-learning.md,29,7d7b79bf04f92be9a36e847261537797dccf5ed7cc3d82b7105d04fc0102b299,pass,zh-Hant-TW;terminology;punctuation;source-boundary,儲存原始資料可能違反隱私或授權。
+16,16-continual-learning.md,29,8cadce29494130632af629ada61274a802459f6cde006658b3ce7da12b58a59a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,特徵回放與生成回放降低部分風險，但仍可能洩漏資訊，也可能產生累積誤差。
+16,16-continual-learning.md,33,b63022f219f4675a527e7ca82d41a2770ccd527f77510182a73ac90937b4f886,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型若過度保護舊能力，就難以適應新任務。
+16,16-continual-learning.md,33,333f59adf64bbd7c6228251215de607bf7835094c7e6ca60bc84734f0153d54f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若過度可塑，就會快速遺忘。
+16,16-continual-learning.md,33,f9b4ea88d0e93fbcb35f40c9a2d07aff7b96f250329c623607b0e18e48034764,pass,zh-Hant-TW;terminology;punctuation;source-boundary,終身學習的核心不是把遺忘降到零，而是在穩定與適應之間選擇可接受的平衡。
+16,16-continual-learning.md,35,7cb68d97bc57e09d6f5a56cbd23110ef4b7422879f01c581f45d23f55bb8e0f4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個平衡取決於應用。
+16,16-continual-learning.md,35,4cc6b11573f21b08470b01635809e6d168d3141e12d86bfbcafe5cd013624ab5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,醫療系統可能要求舊能力有嚴格下限，推薦系統則可能更重視近期分布。
+16,16-continual-learning.md,39,8b7821bb04ddcff1d7ae8cec7c3075453eff0cbb9067f35dec67a0e53b14c19c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,真實資料流不一定有清楚任務邊界。
+16,16-continual-learning.md,39,8d702cbabc45d2cebca844fc04db295db195d641f3f303565b64a4d091fc879a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,季節、使用者與裝置變化可能連續發生。
+16,16-continual-learning.md,39,c01af059bcdccb992cc3996cb92dd1fbad84978a8152a0de7ff4ca13cf87fb68,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只在人工切分的五個任務上成功，不代表系統能處理持續漂移。
+16,16-continual-learning.md,41,26b338fb202916b418e9fb5dc26a2c592105b3df64d04f25dfa76f2fc83042e6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型需要漂移偵測、回滾與資料監控。
+16,16-continual-learning.md,41,4ecae48820ac53434bee8b5bc11c9bb3d288719809aa3527b8806534aa3d769f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,終身學習演算法只是整體系統的一部分。
+16,16-continual-learning.md,45,b45c78266c901118f7a7b44b1ee4b57b423b577a378977d29f2b9daa2349c2ef,pass,zh-Hant-TW;terminology;punctuation;source-boundary,建立「聯合訓練」上限與「只訓練最新任務」下限。
+16,16-continual-learning.md,45,19be463e3ba44ea82bed28ab0a1f73041c836f14b543c0590760a593d4203898,pass,zh-Hant-TW;terminology;punctuation;source-boundary,聯合訓練能看到所有資料，雖不符合持續設定，卻能顯示容量與任務衝突的理想參考。
+16,16-continual-learning.md,47,23c10aec63b9d43bb9fa8063c5230749246aa01d8aac99bb5d07df5c01718db5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,報告平均準確率、每任務遺忘、模型大小、緩衝區大小與總計算量。
+16,16-continual-learning.md,47,e212feddcb3e5939fdd2d338d523787effc0bf3c112d21b7d99152baf84468b3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只報最後平均值會隱藏資源代價。
+17,17-model-compression.md,3,9ade7433934f3dad0caa23dc05e89516fd3a0cf9a447ceb92967d1218e4a95c7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章涵蓋剪枝、知識蒸餾、量化、架構設計與動態計算。
+17,17-model-compression.md,3,95a22796618b27fff205ebe34ed92d30c3904912569fa81b0253547c0b3126a5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,壓縮率、延遲與能源消耗會分開討論。
+17,17-model-compression.md,7,3ba98652faf8efe83a0792dd20b0f70c66bc6d64b44c00e849b693aadd9b83db,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型壓縮的目標可能是降低儲存、記憶體、延遲、能源或成本。
+17,17-model-compression.md,7,031b3e02477ba8a1cded6c246b3119b9b283bbdbd864665fd460723f9ee7494c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些指標相關，但不相同。
+17,17-model-compression.md,7,08933872f68c623ab0c47e608d1ecc77f4a24eea74467adefafbabac4db87a63,pass,zh-Hant-TW;terminology;punctuation;source-boundary,非結構化稀疏能大幅減少非零參數，卻未必在一般硬體上加速。
+17,17-model-compression.md,9,f17f4d059abda202b56fad3fd71210fa354bd1a9758a99b202632cf20afb33e5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,評估壓縮方法前，先寫出部署硬體、批次大小、輸入長度與延遲目標。
+17,17-model-compression.md,9,abb9efd8cb9e94cfef497c969272d072b084725d9d9c0d864416d7da44128b30,pass,zh-Hant-TW;terminology;punctuation;source-boundary,沒有部署條件的 FLOPs 數字不代表實際速度。
+17,17-model-compression.md,13,eb66df00b1607e66c3260506188025c0c88b1da467caf4423e9bcc1a8202467d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,剪枝移除權重、通道、注意力頭或整個區塊。
+17,17-model-compression.md,13,5f9ab7b0ce409ea9e79fcc793866239bb3631c47c8a3c11e50ea480a96545d34,pass,zh-Hant-TW;terminology;punctuation;source-boundary,非結構化剪枝細粒度高，結構化剪枝較容易被硬體利用。
+17,17-model-compression.md,15,0b856c8c61abe30c82ad9faa39aa574765ddc05e23ce33d0554d7278eba64746,pass,zh-Hant-TW;terminology;punctuation;source-boundary,常見流程是訓練、依重要性剪枝，再微調。
+17,17-model-compression.md,15,3fc5513f9028ce47bd4f353f5205e532058cd3e6e8906e112c16b0fc8fced674,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一次剪太多會造成不可逆退化。
+17,17-model-compression.md,15,6a212b0d0e21f9281a09b165689643dbe43a99aa271025a8ea413d163b0436c2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,逐步剪枝能讓模型調整剩餘參數。
+17,17-model-compression.md,19,483f14b9c7f78b45a955e43d7ae8cae1ba5fbd7701caa5df96438797e7212d2d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,彩票假設指出，大型隨機初始化網路中可能存在能獨立訓練的稀疏子網路。
+17,17-model-compression.md,19,8f3940533de3033bf1988ba3e63079d3e4f99c84a88fa20ed246236d79f7b734,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這個觀察促進了稀疏訓練研究。
+17,17-model-compression.md,21,cf31a601e9498fed9223b8c87fbc877ecff8448779e2d35ecf6238fa013a105c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不表示任何模型都能在不付代價下縮到極小。
+17,17-model-compression.md,21,15b52cd72e06fe74e76d1f71d52c80bd792dc1188bf7fa7e0e7c208af6cb4be0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,子網路尋找成本、重設方式與資料規模都會影響結果。
+17,17-model-compression.md,25,e6ad81be3088ba8ff929c7b3397584d9f5df848d9ed7b3a44d56f9f445cc066e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,學生模型同時學習真實標籤與教師輸出。
+17,17-model-compression.md,25,cc407ddd6bbc742562140b2a08a11064e82c5941f36683af91dd996f7366f080,pass,zh-Hant-TW;terminology;punctuation;source-boundary,溫度 〔受保護內容〕 調整 softmax 分布：
+17,17-model-compression.md,31,73f4c7317b8f79f78f63ad58fd08f5ed2cebef991d3961c2243f1880635c1142,pass,zh-Hant-TW;terminology;punctuation;source-boundary,較高溫度會暴露非最大類別之間的相對關係。
+17,17-model-compression.md,31,15cd75cd6b543b024abebfda13569a92013a8031bcac2106bb792f560e068e5c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這些軟目標可能提供比單一標籤更多資訊。
+17,17-model-compression.md,33,5b98192867e24bbdc60ed37fd742ae032b73d2d71698b1d4e65692d0b09f5706,pass,zh-Hant-TW;terminology;punctuation;source-boundary,教師的錯誤也會被傳遞。
+17,17-model-compression.md,33,670ed6612170673f8bd6df3f357e59d6e0b3fd10e036ea7de2d51ad744eb33cf,pass,zh-Hant-TW;terminology;punctuation;source-boundary,蒸餾不是自動去偏或事實修正。
+17,17-model-compression.md,33,ac3779f0ad1687a085ba40753be1298f6a7f3158d3fcf61301c15d472558e9ba,pass,zh-Hant-TW;terminology;punctuation;source-boundary,學生有時只是在更有效率地模仿教師限制。
+17,17-model-compression.md,37,c71a5d2caf14ff96538f1eb3384571ac344f4db2d1de4195576b09c31788961b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,量化以較低位元表示權重、啟用值或 KV cache。
+17,17-model-compression.md,37,6b220190a9b2e408a38fad87ff25a756c299c330e8a53876f1d69e29b34ee3ff,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練後量化不需重新訓練，量化感知訓練則在訓練中模擬量化誤差。
+17,17-model-compression.md,39,d387a11e98a6cd9058e0b25a5eae8b119bb711e702bf00d6db300b04c52a691f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,低位元效果高度依賴數值分布、群組大小、離群值與硬體核心。
+17,17-model-compression.md,39,85f783da85c3d472ecaa2fe39686209dd25f0437208063d8a395d244c929729c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,標示為 4-bit 的方法可能仍有部分參數或累積使用較高精度。
+17,17-model-compression.md,43,573937d19b55a0a09c1ee06cb6ef89a3bd78b2f5233f2e98a05b9449a018f030,pass,zh-Hant-TW;terminology;punctuation;source-boundary,早退、條件路由與混合專家模型只為每個輸入啟用部分計算。
+17,17-model-compression.md,43,2fb581a26124a0a38cb7bed771e19e6d2777cd429de705fa7009bec77ba422d5,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它們可降低平均成本，也會增加路由、負載平衡與最壞延遲問題。
+17,17-model-compression.md,45,b7f926402aa5f883a28cde502a9f451fef3934ecfc29a4d9fc88a978d5edb6cc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,平均 FLOPs 下降時，尾端延遲可能仍然很高。
+17,17-model-compression.md,45,4d5f8d9e2b89979f9bcf579877a99ef06c75505bfb0e63d4d3ee339770c6c25a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,線上服務要同時觀察 p50、p95 與 p99 延遲。
+17,17-model-compression.md,49,9400e8bb4477fe3e8dc77f404232730b25d93ea927d5611bc47aa9460737f2a1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型檔案縮小不代表記憶體等比例下降。
+17,17-model-compression.md,49,3484bdcb57fb2d0155e0ae8c40c1289642a3c37cd17910811cab87e348bd6874,pass,zh-Hant-TW;terminology;punctuation;source-boundary,推論還需要啟用值、工作區與快取。
+17,17-model-compression.md,49,03ddeb3c900a7e2217078508a8599419f6774d468486d016a400cb14e1447715,pass,zh-Hant-TW;terminology;punctuation;source-boundary,長上下文模型的 KV cache 可能超過權重記憶體。
+17,17-model-compression.md,51,f7eb84d5df73c0a87985b537f24f31f8e916800929be8af3b7821e4575ef46cb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,基準測試加速也不等於端到端加速。
+17,17-model-compression.md,51,828e2e59c2bbfdac59d38e8d85b4f5d64e85ca5c45fb8d4988144a4058a4ca01,pass,zh-Hant-TW;terminology;punctuation;source-boundary,詞元化、資料傳輸、排程與後處理都可能成為瓶頸。
+17,17-model-compression.md,55,0c5bc09d425c06dcf355a5646793d82e044a4b6d5b59574021f86436913cd088,pass,zh-Hant-TW;terminology;punctuation;source-boundary,建立未壓縮基線，固定硬體與執行環境。
+17,17-model-compression.md,55,9509db9e51e0cecf18f438ea7901b14e8d2e5990ef30cf2eaf55ef3d66d72358,pass,zh-Hant-TW;terminology;punctuation;source-boundary,報告模型大小、峰值記憶體、吞吐量、首詞延遲、每詞延遲與任務品質。
+17,17-model-compression.md,57,ed1ef8a54b338b33bd8a0fb640aacfa4ca568546f0259cb93239317f3dc35c5b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每次只改一種壓縮因素。
+17,17-model-compression.md,57,dbc5d13a372a0cc49637ed6496957d2760f53fa641fcea73a562d1ded1a91b9d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,剪枝加量化的結果若退化，必須能判斷是哪個步驟造成，而不是只看到最終分數。
+18,18-explainable-machine-learning.md,3,b3bcd4b68b1d2673544179167b8c8c99f832dff6a2cfc9329f78312b27454251,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章區分透明模型、事後解釋、局部與全域解釋。
+18,18-explainable-machine-learning.md,3,59917278832074c4d24def3671ad1a01c522bea4a580173283204c6aa2de6fe3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,所有「解釋」都會說明回答的問題與可驗證限制。
+18,18-explainable-machine-learning.md,7,4abe3c74fe32a9f2ab1fe87ed46a7fa3cc718e28246c7efaa1cbbf4c00a570b7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,工程師可能想找錯誤特徵，醫師可能要理解個案依據，監管者可能關心公平與責任。
+18,18-explainable-machine-learning.md,7,4db173f5f7b58220836be438f68e739c8aefe0c24de8daf199690150a64924e9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不同使用者需要不同形式的解釋。
+18,18-explainable-machine-learning.md,9,ee931fbfc9acc4425a2e2af969d15daa183181274678965e0511eb971e8cae42,pass,zh-Hant-TW;terminology;punctuation;source-boundary,沒有使用情境的「可解釋性」太模糊。
+18,18-explainable-machine-learning.md,9,d8ac1de77b7c561c36866f85c648be7f744ab299dfd870767f5615da13fe41ef,pass,zh-Hant-TW;terminology;punctuation;source-boundary,方法應先定義解釋對象、決策層級與成功標準。
+18,18-explainable-machine-learning.md,13,5612181375349fac80a3c3287296736f2266c96d4bad57749e723ab8ec703834,pass,zh-Hant-TW;terminology;punctuation;source-boundary,線性模型與小型決策樹常被視為透明模型。
+18,18-explainable-machine-learning.md,13,b1f4af8e7232fdee076bf92b9a695179dfb53294f620d7a24c08cc94b3cfef3d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,但參數多、特徵高度相關或前處理複雜時，它們仍可能難以理解。
+18,18-explainable-machine-learning.md,15,11be6abe8bcfd18a2255961a880688894e048ab0b8460f22c42e177aa9cd4d8e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,事後解釋方法在模型訓練後產生特徵重要度、反事實或代理模型。
+18,18-explainable-machine-learning.md,15,b34c5e6884092cbeb8ab63f490c34e92d335e8b83b16d6d81f938fde58e860f7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它們描述模型的某個面向，不會自動讓原模型變得安全或公平。
+18,18-explainable-machine-learning.md,19,df55f9912165dfc9ce419e09ac124b10639f356f2ca4b2490ef2343ec803709e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,局部方法回答「為什麼這一筆得到此輸出」。
+18,18-explainable-machine-learning.md,19,408ac87f5eecae43985a7cc83bffabf24f251064d5d5df8b3494bbba698528a1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,LIME 在個案附近擾動輸入，訓練簡單代理模型。
+18,18-explainable-machine-learning.md,19,7f2e310e3423a7fc3a0b8d4d212ee2a6f52c69d27211c7be8d99f4de5d0d5cda,pass,zh-Hant-TW;terminology;punctuation;source-boundary,SHAP 以合作賽局中的 Shapley 值分配預測貢獻。
+18,18-explainable-machine-learning.md,21,0f121f531a15c61ed8a09632fd0c7c3af4eaecef61472dc9db9eb5a69f1bc4a0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,結果會受到背景分布、擾動方式與特徵依賴影響。
+18,18-explainable-machine-learning.md,21,2ffdd6db66a6e9cdcba6854403bca42a541a5da12ed4c2ec0f06fd9b785ec801,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若產生不合理的資料點，代理模型可能解釋的是模型在分布外的行為。
+18,18-explainable-machine-learning.md,25,14f46a7a34f0cc5d306d899eb91238d5815696be4b63771fea09c2f504207827,pass,zh-Hant-TW;terminology;punctuation;source-boundary,影像顯著圖以梯度或中間特徵找出對輸出敏感的區域。
+18,18-explainable-machine-learning.md,25,1817aa7e03dbb580d26e0f6cb8933bee453f17c6881306573efe77e274afd4ff,pass,zh-Hant-TW;terminology;punctuation;source-boundary,敏感度高不等於該區域具有因果作用。
+18,18-explainable-machine-learning.md,25,cc4c7666440bab94fdac07befe5bba01228ab56f945621465c8ced7b168f4a56,pass,zh-Hant-TW;terminology;punctuation;source-boundary,梯度也可能飽和或對微小擾動不穩定。
+18,18-explainable-machine-learning.md,27,24027f78fa6df109c0abc6cc8bc6f486ef3af302a887dc756ec7660978e3eeb6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,一張看起來合理的熱圖不足以驗證方法。
+18,18-explainable-machine-learning.md,27,e2a68d747d77f1f13b7b961d55193ef71ae9674a8215b97e16e41b83c7bcd6e8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,至少要做參數隨機化、輸入擾動與刪除測試，確認解釋會隨模型與證據改變。
+18,18-explainable-machine-learning.md,31,c2e393222909ab4fcbc4bd407870d683ae6e307d547ad8699cc2b1d3facf92da,pass,zh-Hant-TW;terminology;punctuation;source-boundary,全域方法希望描述模型整體規則，例如特徵重要度、部分依賴圖或代理決策樹。
+18,18-explainable-machine-learning.md,31,b24fb949ec8a265c003baf6d3453bd2944378ef295f30f128e4026ee0eb89d2a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,高維交互作用可能無法被單一排序捕捉。
+18,18-explainable-machine-learning.md,33,f27f245a3aca87e0b1e0ae7eee2274b92a3d958e3eafb5eae84b362aad73cf5d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,部分依賴圖假設能合理改變一個特徵而保持其他特徵分布。
+18,18-explainable-machine-learning.md,33,865e3db52815164a35c780aaa69d293ef0003cdb89f291e4f35560914d418ee0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,特徵高度相關時，圖上會包含現實中不可能的組合。
+18,18-explainable-machine-learning.md,37,a576c961f65941d49b05a5ce12ad0eeb7af90e67473796c687cfea6c9b9d6ddc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,反事實回答「最小改變什麼，結果才會不同」。
+18,18-explainable-machine-learning.md,37,513128e4d17b6966599b6beaa9adb987490d5f940d3c1c1707ffa29f5486fb60,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它比純重要度更接近可行動建議，但改動必須可行、合乎倫理且不違反因果結構。
+18,18-explainable-machine-learning.md,39,68ebf20f90e7a06663c21f8fe3484b4d9de30b71c41e5f951459c096d1fc5a1c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,例如，要求改變年齡或族群不是可行建議。
+18,18-explainable-machine-learning.md,39,ec5d510a8e24278b8b3819a60715eba655da17ec1724ff46ee40f0301bb53e81,pass,zh-Hant-TW;terminology;punctuation;source-boundary,即使改變收入可行，也不能保證模型建議代表真實世界的因果效果。
+18,18-explainable-machine-learning.md,43,f1aa7fa381cecf18d71aadeca3c27be1b649187a257527ea805593d9648329da,pass,zh-Hant-TW;terminology;punctuation;source-boundary,語言模型可以產生流暢理由，但流暢理由可能是事後生成，而不是忠實反映內部計算。
+18,18-explainable-machine-learning.md,43,f2f000791a81cb21fd5c24b83acf9fbf8fe17805b846a8afd5e3fcbdbb03b7e0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,解釋文字需要和干預、證據引用或可重現追蹤結合。
+18,18-explainable-machine-learning.md,45,7121262807593c8e6e589404d2f294aa09e40196d642c9d49029df67577ecc8f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,「模型說它為何這樣做」只是一項輸出。
+18,18-explainable-machine-learning.md,45,2336955772b3db72985b4e221016efd0e651f40ace4f2478f0c38eb9cd29944f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不能單獨證明機制忠實。
+18,18-explainable-machine-learning.md,49,d236ea90cbfbcb1e42ad86c163c736ff636c22ee0d5115283807a32c87146e78,pass,zh-Hant-TW;terminology;punctuation;source-boundary,為每個解釋方法建立三個測試：穩定性、忠實度與可用性。
+18,18-explainable-machine-learning.md,49,656dd57dcd331287995f18649bbc478803c07ce3d31fc5acce90253410f8695d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,穩定性檢查相近輸入是否得到合理一致結果。
+18,18-explainable-machine-learning.md,49,6362bdcd9742a3a0e25b937dd77d43fdaf51e90ab1df6bf53d66c64e89d53290,pass,zh-Hant-TW;terminology;punctuation;source-boundary,忠實度檢查移除重要證據是否改變輸出。
+18,18-explainable-machine-learning.md,49,10cf4a166ed6fd7b29f8de594254b92f1057624bb4621d82b7609b8f8b5949e4,pass,zh-Hant-TW;terminology;punctuation;source-boundary,可用性則由目標使用者評估。
+18,18-explainable-machine-learning.md,51,dda2c108572423f7d40f8e6095be5ed2e0329dfd75ded128bb1803fac4cb1131,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最後保留失敗案例。
+18,18-explainable-machine-learning.md,51,98d8a48d57ad97c3d5c32143f47d481f421efb85a3c84f295e5d2439e8993fcb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,解釋方法如果只展示最漂亮的三張圖，讀者無法知道它在哪些條件下不可靠。
+19,19-chatgpt-and-llms.md,3,e32ac407da66b7a2a472589055593b1e4766b2fd67fe65c1297dac3d1e123cde,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**版本說明**：本章把 ChatGPT 放回預訓練、指令微調、偏好最佳化與工具使用的系統脈絡。
+19,19-chatgpt-and-llms.md,3,510785ce7f4ad58b1bb27eb1b540778b968795a871b0037c779136a65784ec47,pass,zh-Hant-TW;terminology;punctuation;source-boundary,近期模型資訊由獨立研究卡片提供日期與來源。
+19,19-chatgpt-and-llms.md,7,c05bdbc42ed7f807aaa2144001d5849b93137b3ac1f05df5283d7682116b04ca,pass,zh-Hant-TW;terminology;punctuation;source-boundary,大型語言模型根據上下文預測後續詞元。
+19,19-chatgpt-and-llms.md,7,4a190a6ac8c35797a2954196e88fc775397d2426a7d014b061a4232f1bd8d842,pass,zh-Hant-TW;terminology;punctuation;source-boundary,ChatGPT 類系統再加入對話格式、後訓練、安全政策與產品工具。
+19,19-chatgpt-and-llms.md,7,948763abc6bae2e32db2764023ed0aaa3477923016adb0e28a68a663097b9d31,pass,zh-Hant-TW;terminology;punctuation;source-boundary,流暢回答來自生成模型，不等於系統正在查詢一個完整且最新的事實資料庫。
+19,19-chatgpt-and-llms.md,9,f7c0ccdf4aacf44903407548c067ff49362b46938d569b92d0bd2d313241560a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型可以在參數中保留大量統計知識，也可能產生缺乏根據的內容。
+19,19-chatgpt-and-llms.md,9,7147dd9bd003870a48552549faef65cc720628e1c57a2fefa65fb94cc9e30a20,pass,zh-Hant-TW;terminology;punctuation;source-boundary,需要最新或高風險資訊時，應使用檢索、工具與來源驗證。
+19,19-chatgpt-and-llms.md,13,53217f857c2115e9bcc11cca51bdf11ca22db537ecf7f25b48a849dbcd8a9352,pass,zh-Hant-TW;terminology;punctuation;source-boundary,預訓練通常以大規模語料進行下一詞元預測。
+19,19-chatgpt-and-llms.md,13,1936c6b24a88004f1ee071888104cee3044f566eb7889754c25078067cfca4db,pass,zh-Hant-TW;terminology;punctuation;source-boundary,資料品質、重複、污染、語言比例與授權都會影響模型能力。
+19,19-chatgpt-and-llms.md,15,1722f191cf5430182ef60248b9168d3c166a7a5a4a6f6c2f2292289d6f4a7db9,pass,zh-Hant-TW;terminology;punctuation;source-boundary,參數量與資料量只是尺度的一部分。
+19,19-chatgpt-and-llms.md,15,042c41bc2a94d30a21fa01a6b1e45c195e843617752bc0e6fd0691c421c75f41,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練計算、架構、最佳化與資料混合共同決定結果。
+19,19-chatgpt-and-llms.md,15,28824ceb2c36ceb04e297df0a8ceef09daf80ab10a128ca4482e02dc8eb88b99,pass,zh-Hant-TW;terminology;punctuation;source-boundary,不能由單一規模數字推斷所有能力。
+19,19-chatgpt-and-llms.md,19,d13c332ccde12302c1e3aa889297bd5f4bdd68cd8eca73db116221a5a14c009a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,指令微調使用輸入與理想回覆範例，讓模型學會遵循任務格式。
+19,19-chatgpt-and-llms.md,19,e6f5119043a1d90618df2ef646e410d5873493a63ee5e9942af4ccc37901e6f7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它改變的是模型在對話中的行為分布，不是把所有錯誤知識逐筆修正。
+19,19-chatgpt-and-llms.md,21,c52d10bb3caa899dae5132f5a7453a08819493beda1ee6a8a63b83576e1af3a7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,訓練資料若過度集中在固定模板，模型可能在相似提示上表現好，換一種表達就退化。
+19,19-chatgpt-and-llms.md,21,2c0aa00546d9656986f12e06d2bb2caa898e524821dae048b223ec06bd119d78,pass,zh-Hant-TW;terminology;punctuation;source-boundary,評估應包含改寫、干擾與分布外任務。
+19,19-chatgpt-and-llms.md,25,356d892343bdabbab2503aa7a96bfd43728ab54593d733585f0aeff37df1ade1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,RLHF 先訓練偏好或獎勵模型，再用強化學習調整策略。
+19,19-chatgpt-and-llms.md,25,e45dc1575b87f1b2b6a7535490f9d2e483492a39f970dcf2150c87281eef9b4c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,DPO 則可直接由偏好對建立最佳化目標。
+19,19-chatgpt-and-llms.md,25,846d181dbbeed52336ee33f3c53f4c049ec720e6513369f19e715266f2024e3e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,兩者都依賴偏好資料與參考分布。
+19,19-chatgpt-and-llms.md,27,190c7f75cfab69d9f25514da6b48a0cdcf1050ac3300ba315a49e4c6361f1333,pass,zh-Hant-TW;terminology;punctuation;source-boundary,偏好資料反映標註者、指引與抽樣提示。
+19,19-chatgpt-and-llms.md,27,af45a2fb459652dbc8539d26dc7e6cad2f307b33ac843a95b9129daa3a41385d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它不是客觀且完整的人類價值。
+19,19-chatgpt-and-llms.md,27,4332727394cbea45f68c5e117cd2a9746dac67f12581c058fc6b068b5886bb48,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型更符合偏好分數，也不保證事實性或公平性同步提高。
+19,19-chatgpt-and-llms.md,31,1ddae6f6e2f03a557b399688a09c810a1d7791e763e155bc388b874e8b9c9476,pass,zh-Hant-TW;terminology;punctuation;source-boundary,要求模型產生中間步驟有時能改善複雜任務，也可能產生看似合理但錯誤的過程。
+19,19-chatgpt-and-llms.md,31,6e579db812065a51a7397e84b9ae76be9c6ab56a05b0627441d7dd50d91cf1de,pass,zh-Hant-TW;terminology;punctuation;source-boundary,可見文字不必然等同模型內部計算。
+19,19-chatgpt-and-llms.md,33,430fbee4950f262227d3b1775a89422e25eef6fc422869283770593d7aeb5825,pass,zh-Hant-TW;terminology;punctuation;source-boundary,可靠系統應用外部檢查器、可執行程式或形式化驗證確認答案。
+19,19-chatgpt-and-llms.md,33,c238877940938bdce6625a1c03cdba7307ed458d4e6573570f881957c1e6f035,pass,zh-Hant-TW;terminology;punctuation;source-boundary,單純增加思維鏈長度可能增加錯誤累積與成本。
+19,19-chatgpt-and-llms.md,37,9c2e6054145f24c64b95e8e36647cd8a527158a22edce8cb4d0b518e43dfd96b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,RAG 先檢索文件，再把內容交給生成模型。
+19,19-chatgpt-and-llms.md,37,e04edba6fcb47322fd752a8a8727bf05e230c890a5dfa95ff2382d98b0d429db,pass,zh-Hant-TW;terminology;punctuation;source-boundary,它可以提供更新資訊與來源，但仍有檢索漏失、段落切分、引用錯置與提示注入風險。
+19,19-chatgpt-and-llms.md,39,8639a258b43fb9a44f75728c57e38c04f29ca1d6d8ef48160e88ff4107ff592f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,評估 RAG 要分開測檢索召回、證據相關性、答案忠實度與引用正確性。
+19,19-chatgpt-and-llms.md,39,417efbdf6ed57ec7a269c25da0a7fd0278923f587e388e9cc60152343cdfbc39,pass,zh-Hant-TW;terminology;punctuation;source-boundary,只看最終答案會掩蓋錯誤發生在哪一段。
+19,19-chatgpt-and-llms.md,43,318e622a6c108d0ec8eb8c857240c33482e3fd08a96ae57de933b8f318b2fc91,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型可以呼叫搜尋、程式、資料庫與外部 API。
+19,19-chatgpt-and-llms.md,43,5496430a6b4ebe07856c5f2941b63cd5452e75c50fbb5d16f29e3ce3a23cf19b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,工具擴大能力，也引入權限、參數與副作用風險。
+19,19-chatgpt-and-llms.md,45,5494a3ea2b028109bf897ef22f15d3ad034373fdb2155842c9cdeda10ca9381e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,工具呼叫需要結構驗證、最小權限、確認步驟與執行紀錄。
+19,19-chatgpt-and-llms.md,45,a21816bdda67324266ca2dec19a9814075641b3010966d6a84173e93754262d2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,自然語言看起來合理，不代表操作參數安全。
+19,19-chatgpt-and-llms.md,49,07a15e306b4158fe6b7b0ee42d1890f9f6cce827c4932f6188624819b548f75a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型說「我知道」或「我記得」只是語言輸出，不證明它具有人的主觀經驗。
+19,19-chatgpt-and-llms.md,49,f2a841858e4cf1f2b435929210dda78500fcea015e03a66762f014574bb0556e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,把擬人語句當作機制描述，會干擾風險判斷。
+19,19-chatgpt-and-llms.md,51,7a0d354bdcd4ebe16726f162568c3a2f850a0fc441af2dd830da71120cd921aa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,模型在某個基準超過人類平均，也不代表它在所有真實情境超過專家。
+19,19-chatgpt-and-llms.md,51,1daa405cf53d9edcce68a68f1a6ca5efec446efbb966abc74dd32ee2239d3ef3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,基準範圍、資料污染與評分方式都限制結論。
+19,19-chatgpt-and-llms.md,55,cbd90e15b2f52a5ca7dee1016d3333ff5cca25f4c72fa2ce519d1cb6ee0390fd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,建立固定評測集，分開測事實、推理、指令遵循、安全拒答與工具正確性。
+19,19-chatgpt-and-llms.md,55,21a153c61bb666998d63f7bd82a5f1184dabec96817e2cab91f97d5a5fc5837e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每次模型或提示更新後都重新執行。
+19,19-chatgpt-and-llms.md,57,b6f519af53f2f7db6660684966bc25254931812cb000c63c6c43bf0a36be4dbe,pass,zh-Hant-TW;terminology;punctuation;source-boundary,高風險輸出必須保留來源與不確定性。
+19,19-chatgpt-and-llms.md,57,3e700e1824f56567036644186764d262337b345ca456e9aee7085b64432b7e34,pass,zh-Hant-TW;terminology;punctuation;source-boundary,系統若無法取得可靠證據，應明確說明限制，而不是用流暢文字填滿空缺。
+20,20-paper-reading-lab.md,3,2d9402d7b6fa36e64629f1ed4d07cdeeff5c03b7bb4ac6846f3f491f4e66ccb7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,**範圍說明**：本章是互動版研究延伸。
+20,20-paper-reading-lab.md,3,00a71255120c59eadda4a6311b0e3acb8e1af3841db82a0b7da86d84841c097c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,官方 v1.2.4 發行說明提到更新第 20 章的 ICLR Oral 論文解讀。
+20,20-paper-reading-lab.md,3,71f8966f71dac06de7aa827040526851b7b130f3e7e1cc5854ef880edc80a148,pass,zh-Hant-TW;terminology;punctuation;source-boundary,本章不重製該解讀，而是提供可重複使用的原始論文閱讀流程。
+20,20-paper-reading-lab.md,7,ac248f798a4ae9dcb7bea0060a61602ad3649095a47d771dab4d40bf3849ee01,pass,zh-Hant-TW;terminology;punctuation;source-boundary,論文年份只能說明時間，不能代表證據強度。
+20,20-paper-reading-lab.md,7,67fc81972cc9d49f35a13ce79da17f132e734a5cf4bf61c6a694e368b8846ea6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最新模型可能改善某個基準，也可能使用更多資料、計算或未公開流程。
+20,20-paper-reading-lab.md,7,8cebb1d3b2d6883840f72a2a01fe7f9f9ec8d7c4bafc4c00e94c64c9c63b839b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,閱讀時要先找出真正被比較的變因。
+20,20-paper-reading-lab.md,9,6e8d50fc9e39e55bbc49a582a8951fe62cc026f84d98d6002096a3c1a9793604,pass,zh-Hant-TW;terminology;punctuation;source-boundary,課程中的研究卡片分為核心與更新。
+20,20-paper-reading-lab.md,9,c9fb05af72eb431f06d06e92325ed29fb800d0883135027332a658829f72a503,pass,zh-Hant-TW;terminology;punctuation;source-boundary,核心工作建立方法或問題。
+20,20-paper-reading-lab.md,9,e794e540641eda304b1f6bac446c511c29bc772d5b6945d832404b0acb920e18,pass,zh-Hant-TW;terminology;punctuation;source-boundary,更新工作展示後續方向。
+20,20-paper-reading-lab.md,9,17ee815b64a23cebfa9c6cb2b6cfcde9d62ecb7b6da01dd1af9453656699ca45,pass,zh-Hant-TW;terminology;punctuation;source-boundary,兩者不應只依年份排序。
+20,20-paper-reading-lab.md,13,30561d1f0bd8dd8b528fe19b691e3abb52fb44d545f3369fca2847a0150a70f6,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先寫下研究問題、輸入與輸出、主要假設、方法相對基線的改動、評估資料，以及作者主張的結論。
+20,20-paper-reading-lab.md,13,ba5e085ff97ee71d05936b3dedb0bd6391321ce0b91f1cfc52c20426ad414592,pass,zh-Hant-TW;terminology;punctuation;source-boundary,第一遍不要追逐所有公式。
+20,20-paper-reading-lab.md,15,00868f514856d0936a287927a61d0be294d975a53ca2bde60671668a7a8e16d0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若無法用六句話回答，通常表示論文的問題設定還沒有讀清楚。
+20,20-paper-reading-lab.md,15,3e77c77d66266259c416d332811671f1a313d8fdc0147c9a0eb49493ca45fefd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這時繼續看細節只會累積名詞。
+20,20-paper-reading-lab.md,19,cda52b3a61bf1d64489b0d5139381f2f7caf777a5d0bb487ce5e065f2b72d4ad,pass,zh-Hant-TW;terminology;punctuation;source-boundary,論文可能主張更準、更快、更省記憶體或更可擴展。
+20,20-paper-reading-lab.md,19,0cb2845bff535c701dcb16b987ebf2236fee57aa6f07840289f3d048159b45b1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每個主張需要不同證據。
+20,20-paper-reading-lab.md,19,6967bdb1ef5fb015e002c263d1571749a5c7c765d7ed0dcbff0fdba0f22a3809,pass,zh-Hant-TW;terminology;punctuation;source-boundary,準確率需要公平基線與統計變異。
+20,20-paper-reading-lab.md,19,69420faef7e158a3aca7ed1ed5343666895ab71fc4482f682e00f744babd3dd2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,速度需要相同硬體、批次與實作。
+20,20-paper-reading-lab.md,19,ece50a153cdfa4b07634c6b3d49708812ee0194e43829d7b7f362c000c212c2b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,可擴展性需要跨規模趨勢，而不是單一大型實驗。
+20,20-paper-reading-lab.md,21,025780bca9c9f395eaa98ffe1e09dabb0b1ba96fc20915680df1061de6ec9958,pass,zh-Hant-TW;terminology;punctuation;source-boundary,建立一張「主張到圖表」對照表。
+20,20-paper-reading-lab.md,21,897a42b6d5538296891e7a048d2adffbb5fbfcfb4053600e3d655c637f8ca0e2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,找不到直接支援的主張應標為待驗證，而不是自動接受摘要文字。
+20,20-paper-reading-lab.md,25,8dd40b7a7c4d4b4a9aaf560655560df3cdbd25593eb80eb2622185ac71c3371e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,比較模型時，記錄參數量、資料、訓練詞元、計算量、推論設定與外部工具。
+20,20-paper-reading-lab.md,25,70cc9f18ad0579e8fd236be696870d22195b54213e1817f671f3b6b9ad7f5042,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若新方法同時增加多項資源，結果不能只歸因於演算法名稱。
+20,20-paper-reading-lab.md,27,c791ff0c8d6b144c63282db4393ea53d5b0e9521e4ad3510b16cac2588a8a2aa,pass,zh-Hant-TW;terminology;punctuation;source-boundary,基線也必須被合理調整。
+20,20-paper-reading-lab.md,27,4d7a5f8c73ff3e6e2e504f0d13b13ed1b8e59d1c00ee9157c1066e251812ca0c,pass,zh-Hant-TW;terminology;punctuation;source-boundary,使用過時超參數或較弱資料增強，會讓新方法取得不公平優勢。
+20,20-paper-reading-lab.md,31,033700aa1ef0fba23f46fa1a2e26c54bda8abf0de09ecb3dd904aad7a47aad32,pass,zh-Hant-TW;terminology;punctuation;source-boundary,消融移除或替換方法中的元件，檢查哪一部分帶來改善。
+20,20-paper-reading-lab.md,31,ec0be2dc74e166ac1b9468cb68e9d8ce86999c380634fa9b79b96a80d6c0f947,pass,zh-Hant-TW;terminology;punctuation;source-boundary,完整方法勝過基線，不代表每個新增元件都必要。
+20,20-paper-reading-lab.md,33,11d5f3bfbb30d644a601abfc8654b1c8e74ad8b1bec8ea52c4aa627bbb50dca8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,好的消融應對應明確假設。
+20,20-paper-reading-lab.md,33,20d7679767c714c3c15b997fc7a1f3cbdb17cc94e1b9079122bbead79c155c5e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若同時改動三個元件，只能知道組合有效，無法知道個別貢獻。
+20,20-paper-reading-lab.md,37,ab989a1e9693a597fc201a5acd41e35f2c627920b813f4dcaae10a833b393ea0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,單一隨機種子不足以描述訓練變異。
+20,20-paper-reading-lab.md,37,02e85b00fe3fb400ebe93704ccd433aaea659ad5e8b6be713c40ac38ea9262eb,pass,zh-Hant-TW;terminology;punctuation;source-boundary,小資料、強化學習與生成評估尤其容易受到抽樣影響。
+20,20-paper-reading-lab.md,39,faee33a5d0c2625b4c7deddd4218e34d8850e90bd4e456e8e2f2b929bbcc7cae,pass,zh-Hant-TW;terminology;punctuation;source-boundary,查看信賴區間、標準差、重複次數與統計檢定。
+20,20-paper-reading-lab.md,39,7f704c42ca6652ec74c7a7038d2378a6c2e7a8ce81569eb3cbcd1329642883ce,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若差異小於自然波動，排行榜名次不應被解讀成穩定優勢。
+20,20-paper-reading-lab.md,43,e0774439d658167ee744fbf17ef48f0fc049383b37a6036bfa3f702b51383628,pass,zh-Hant-TW;terminology;punctuation;source-boundary,確認資料來源、授權、去重與切分。
+20,20-paper-reading-lab.md,43,912315a61a825668867fd0835331a3347c7979e09fba67f305ee1c213a05831f,pass,zh-Hant-TW;terminology;punctuation;source-boundary,大型語言模型評估還要檢查基準題目是否可能出現在預訓練資料中。
+20,20-paper-reading-lab.md,45,18838b6597fd1d776535f25aff45a6db2b12efce72335fa1f4ed176cef6238e1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,污染不只指完全相同文字。
+20,20-paper-reading-lab.md,45,3b840ff7cf2f46d9844a42e109c7a916a19c9a892b610d15fa3868a20b02f002,pass,zh-Hant-TW;terminology;punctuation;source-boundary,改寫、答案解析與衍生題也可能洩漏。
+20,20-paper-reading-lab.md,45,dca3352b6fda23cad36c118e8586e245a33b48ed6f311f36b7d6232324631416,pass,zh-Hant-TW;terminology;punctuation;source-boundary,論文若沒有充分檢查，結論應保留不確定性。
+20,20-paper-reading-lab.md,49,86df92eef542728ae2560560f5febe7f52931b165482055249a8867633bef3b7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,「有程式碼」不等於可重現。
+20,20-paper-reading-lab.md,49,f6844533f35c4bc0e4142251f44ef2d55f5ec633c3a8a619a0ce12461a26a076,pass,zh-Hant-TW;terminology;punctuation;source-boundary,需要版本、資料處理、權重、超參數與執行環境。
+20,20-paper-reading-lab.md,49,b1be36b626d79f9c3d7dd8cee9a825939e155f4a75acd52fef46cc09c0a65953,pass,zh-Hant-TW;terminology;punctuation;source-boundary,完整重現還應確認最終數字在合理誤差內。
+20,20-paper-reading-lab.md,51,a7178dce7be4a814779cc4516369addbb14ac4a985218c4e3610da19de90286e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,當資源不足以重跑大型模型時，可以重現小型機制、核對數學性質、執行消融子集，並清楚標示未驗證部分。
+20,20-paper-reading-lab.md,55,53ec10e1576f7fc53c31709ff94c60d8eaf1ca975e91ed0f9cf8825896ed30bd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,LeeDL-Tutorial v1.2.4 的發行說明提到更新第 20 章的 ICLR Oral 論文解讀。
+20,20-paper-reading-lab.md,55,6b35d332c9db2c9011242f9a077ebd3db645faef27b97937b03abffbbc9e574b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,可用 LS-Imagine 作為本章流程的具體案例。
+20,20-paper-reading-lab.md,55,40d6b38ba7af06c8466f913a6e1881149eb352966c66fcbf851c87b2a45f6a2b,pass,zh-Hant-TW;terminology;punctuation;source-boundary,該工作研究 Minecraft 類開放世界中的視覺強化學習。
+20,20-paper-reading-lab.md,55,50f7df162e485bf8912024abc20e1cf8797ad10cbc735950204790c9ac3edfd7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,方法把短期逐步想像與長期跳躍式想像放在同一世界模型中，目標是改善長期探索。
+20,20-paper-reading-lab.md,57,6549b5ada4f2d518e4d9ee7c1d299c1094dea6e6ce2bc85b97664b9259dd811e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,閱讀時不要只記住「長短期想像」這個名稱。
+20,20-paper-reading-lab.md,57,ddab79b5e56467f8a8a34395b770cee02a30a392c765d5f5b94e084126c108f0,pass,zh-Hant-TW;terminology;punctuation;source-boundary,先檢查可供性圖（affordance map）、跳躍預測器與時間間隔預測器各自處理哪個失敗來源。
+20,20-paper-reading-lab.md,57,d369dbd0cd29bc24e9521e289c3263530307020b6f0d8534e06170b2f01ea234,pass,zh-Hant-TW;terminology;punctuation;source-boundary,接著核對消融是否能分開支持這些元件。
+20,20-paper-reading-lab.md,57,b4643905f8c7d62a193261046dcee041635a3a9d0db480a82b2eea9db552fb7d,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最後比較環境互動量、計算資源、成功定義與隨機種子。
+20,20-paper-reading-lab.md,59,e9acb725b638ee0aa9bde09a95a39de5ffa869e43bb1d13f1a8881029fec88cd,pass,zh-Hant-TW;terminology;punctuation;source-boundary,主要來源：
+20,20-paper-reading-lab.md,61,bb8a026c8365858266e8604ac577793a5da34f8dc2c84afa1151c0e2d15702e2,pass,zh-Hant-TW;terminology;punctuation;source-boundary,[ICLR 2025 Oral 頁面](〔受保護內容〕
+20,20-paper-reading-lab.md,62,83ea4d9b240a0158c76b448a2288ba15dfcc232a48924f6dff54048524411a9a,pass,zh-Hant-TW;terminology;punctuation;source-boundary,[OpenReview 論文頁](〔受保護內容〕
+20,20-paper-reading-lab.md,63,c2425d27495bfc3250aab21ac6278cf7d81c98f5dad1e2ddbe707ed1c83f5426,pass,zh-Hant-TW;terminology;punctuation;source-boundary,[arXiv:2410.03618](〔受保護內容〕
+20,20-paper-reading-lab.md,64,a2331b98131984d1b48a60c5bc7f28f8ea194655426b8c337eb91b951b81c0f3,pass,zh-Hant-TW;terminology;punctuation;source-boundary,[官方程式碼](〔受保護內容〕
+20,20-paper-reading-lab.md,68,8577e42fbca48a7c516f9e56b2f920294b89fd3caa484633f7ea589408c2064e,pass,zh-Hant-TW;terminology;punctuation;source-boundary,長期想像不代表模型能準確預測任意遙遠未來。
+20,20-paper-reading-lab.md,68,67aff3f05fed17b23ee749dabf81b9f751b9a3b6ad6ada74181410241c09b2dc,pass,zh-Hant-TW;terminology;punctuation;source-boundary,跳躍轉移會省略中間狀態，因此它依賴任務相關性判斷與累積回報估計。
+20,20-paper-reading-lab.md,68,ea36d016046fd9c50672c54869e86d51dbc48df623381d89bc2f505d00c87df8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,若這兩部分失準，較長的想像反而可能放大模型偏差。
+20,20-paper-reading-lab.md,72,c01ad8c40a82dc0b32a578cf5f609dc32de96e693df01d21e5e39ddcc3931b56,pass,zh-Hant-TW;terminology;punctuation;source-boundary,每篇論文保留四層註記：作者明示的事實、由結果支持的推論、你的解讀，以及尚未解決的問題。
+20,20-paper-reading-lab.md,72,b0875304349b3449c3f25359b9ed89c88716f92cdb1f46d398e6b584de513ad7,pass,zh-Hant-TW;terminology;punctuation;source-boundary,這四層不要混在同一段文字中。
+20,20-paper-reading-lab.md,74,5bc34c0fb991bf5a01099374d3e71f84da6581e2b9c34576f9b02c8e373aaed8,pass,zh-Hant-TW;terminology;punctuation;source-boundary,最後用一個反例結束閱讀：在什麼資料、硬體或任務條件下，方法可能不再有優勢。
+20,20-paper-reading-lab.md,74,e74632ed2b3cd38eb37ffc7071066032ae22a7efe36aaade69bfd01c2e0301c1,pass,zh-Hant-TW;terminology;punctuation;source-boundary,能提出具體失效條件，通常比背下架構圖更接近研究理解。

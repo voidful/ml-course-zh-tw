@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import base64
+import json
+from pathlib import Path
+
+from playwright.sync_api import Page, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+REPORT = ROOT / "reports" / "browser-smoke.json"
+DESKTOP = ROOT.parent / "leedl-tw-preview-desktop.png"
+MOBILE = ROOT.parent / "leedl-tw-preview-mobile.png"
+
+
+def browser_fixture() -> dict[str, dict[str, str]]:
+    files = [
+        "data/chapters.json",
+        "data/glossary.json",
+        "data/provenance.json",
+    ]
+    chapters = json.loads((SITE / "data/chapters.json").read_text("utf-8"))
+    files.extend(chapter["html_path"] for chapter in chapters)
+    payload: dict[str, dict[str, str]] = {}
+    for relative in files:
+        path = SITE / relative
+        content_type = "application/json" if path.suffix == ".json" else "text/html"
+        payload[relative] = {
+            "body": path.read_text("utf-8"),
+            "content_type": f"{content_type}; charset=utf-8",
+        }
+    return payload
+
+
+def interactive_document() -> str:
+    html = (SITE / "index.html").read_text("utf-8")
+    css = (SITE / "assets/styles.css").read_text("utf-8")
+    app = (SITE / "assets/app.js").read_text("utf-8").replace("</script>", "<\\/script>")
+    encoded = base64.b64encode(
+        json.dumps(browser_fixture(), ensure_ascii=False).encode("utf-8")
+    ).decode("ascii")
+    shim = f"""
+<script>
+(() => {{
+  const binary = atob({json.dumps(encoded)});
+  const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+  const fixture = JSON.parse(new TextDecoder().decode(bytes));
+  const memory = new Map();
+  try {{ window.localStorage.getItem('__probe__'); }} catch (_) {{
+    Object.defineProperty(window, 'localStorage', {{
+      configurable: true,
+      value: {{
+        getItem: key => memory.has(key) ? memory.get(key) : null,
+        setItem: (key, value) => memory.set(String(key), String(value)),
+        removeItem: key => memory.delete(String(key)),
+        clear: () => memory.clear(),
+      }},
+    }});
+  }}
+  window.fetch = async input => {{
+    let key = typeof input === 'string' ? input : input.url;
+    key = key.replace(/^https?:\\/\\/[^/]+\\//, '').replace(/^\\//, '');
+    const record = fixture[key];
+    if (!record) return new Response('Not found', {{status: 404}});
+    return new Response(record.body, {{
+      status: 200,
+      headers: {{'content-type': record.content_type}},
+    }});
+  }};
+}})();
+</script>
+"""
+    html = html.replace('<link rel="stylesheet" href="assets/styles.css">', f"<style>{css}</style>")
+    html = html.replace('<script type="module" defer src="assets/app.js"></script>', "")
+    html = html.replace("</head>", f"{shim}</head>")
+    html = html.replace("</body>", f"<script>{app}</script></body>")
+    return html
+
+
+def load_interactive(page: Page, document: str) -> None:
+    page.set_content(document, wait_until="load")
+    page.wait_for_selector(".chapter-link")
+    page.wait_for_selector("h1.lesson-title")
+
+
+def main() -> int:
+    document = interactive_document()
+    results: dict[str, object] = {
+        "desktop": {},
+        "mobile": {},
+        "no_javascript": {},
+        "external_requests": [],
+        "console_errors": [],
+    }
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/chromium",
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
+
+        desktop = browser.new_context(viewport={"width": 1440, "height": 1000})
+        page = desktop.new_page()
+        page.on(
+            "request",
+            lambda request: results["external_requests"].append(request.url)
+            if request.url not in {"about:blank"}
+            else None,
+        )
+        page.on(
+            "console",
+            lambda message: results["console_errors"].append(message.text)
+            if message.type == "error"
+            else None,
+        )
+        load_interactive(page, document)
+        assert page.locator(".chapter-link").count() == 20
+        assert "第 1 章" in page.locator("h1.lesson-title").inner_text()
+        page.locator('a[href="#/chapter/diffusion-models"]').click()
+        page.wait_for_selector("text=雜訊預測器")
+        lesson_text = page.locator("#lesson").inner_text()
+        assert "演演算法" not in lesson_text
+        assert "平平均值" not in lesson_text
+        page.locator("#search-toggle").click()
+        page.locator("#search-input").fill("KV cache")
+        page.wait_for_selector(".search-result")
+        assert page.locator(".search-result").count() >= 1
+        page.locator("#search-dialog").evaluate("el => el.close()")
+        page.wait_for_function("!document.querySelector('#search-dialog').open")
+        page.locator(".complete-button").click()
+        assert page.locator(".complete-button").inner_text().startswith("已完成")
+        page.screenshot(path=str(DESKTOP), full_page=True)
+        results["desktop"] = {
+            "status": "pass",
+            "chapter_links": 20,
+            "search": "pass",
+            "progress": "pass",
+            "screenshot": str(DESKTOP),
+        }
+        desktop.close()
+
+        mobile = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+        page = mobile.new_page()
+        load_interactive(page, document)
+        page.locator("#menu-toggle").click()
+        assert "open" in (page.locator("#sidebar").get_attribute("class") or "")
+        page.locator('a[href="#/chapter/chatgpt-and-llms"]').click()
+        page.wait_for_selector("text=檢索增強生成")
+        page.screenshot(path=str(MOBILE), full_page=True)
+        results["mobile"] = {
+            "status": "pass",
+            "navigation": "pass",
+            "screenshot": str(MOBILE),
+        }
+        mobile.close()
+
+        nojs = browser.new_context(java_script_enabled=False, viewport={"width": 1024, "height": 768})
+        page = nojs.new_page()
+        page.set_content((SITE / "index.html").read_text("utf-8"), wait_until="load")
+        assert page.locator(".nojs-chapters a").count() == 20
+        href = page.locator(".nojs-chapters a").first.get_attribute("href")
+        assert href
+        page.set_content((SITE / href).read_text("utf-8"), wait_until="load")
+        assert "第 1 章" in page.locator("main h1").inner_text()
+        assert page.locator("article.prose").count() == 1
+        results["no_javascript"] = {
+            "status": "pass",
+            "chapter_links": 20,
+            "static_chapter": "pass",
+        }
+        nojs.close()
+        browser.close()
+
+    external = [url for url in results["external_requests"] if not url.startswith("data:")]
+    results["external_requests"] = external
+    results["status"] = "pass" if not external and not results["console_errors"] else "fail"
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    print(json.dumps(results, ensure_ascii=False, indent=2))
+    return 0 if results["status"] == "pass" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
