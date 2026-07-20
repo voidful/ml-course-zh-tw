@@ -121,6 +121,14 @@ def main() -> int:
         assert page.locator(".chapter-link").count() == 20
         assert "第 1 章" in page.locator("h1.lesson-title").inner_text()
         assert page.locator("#lesson math").count() >= 1
+        tex_toggle = page.locator(".math-source summary").first
+        tex_code = page.locator(".math-source pre").first
+        assert not tex_code.is_visible()
+        tex_toggle.click()
+        assert tex_code.is_visible()
+        assert tex_code.inner_text().strip()
+        tex_toggle.click()
+        assert not tex_code.is_visible()
         assert page.locator('[data-lab="regression"]').count() == 1
         page.locator("#regression-weight").evaluate(
             "el => { el.value = '2'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
@@ -162,6 +170,7 @@ def main() -> int:
             "search": "pass",
             "progress": "pass",
             "mathml": "pass",
+            "collapsible_tex_source": "pass",
             "interactive_labs": 3,
             "screenshot": str(DESKTOP),
         }

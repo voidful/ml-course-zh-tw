@@ -443,9 +443,10 @@ mark { padding: 0 .08em; border-radius: 3px; background: var(--warm-soft); color
 }
 .math-inline math { font-size: 1.05em; }
 .math-display {
+  position: relative;
   max-width: 100%;
   margin: 1.6rem 0;
-  padding: 1.15rem 1rem .8rem;
+  padding: 2.55rem 1rem 1rem;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-left: 4px solid var(--accent);
@@ -455,10 +456,31 @@ mark { padding: 0 .08em; border-radius: 3px; background: var(--warm-soft); color
 }
 .math-display math { min-width: min-content; font-size: 1.18em; }
 .math-inline math, .math-display math { font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; }
-.math-source { margin-top: .65rem; color: var(--muted); text-align: left; font-size: .7rem; }
-.math-source summary { display: inline-block; padding: .15rem .38rem; border-radius: 5px; cursor: pointer; }
-.math-source summary:hover { background: var(--surface-2); color: var(--text); }
-.math-source code { display: block; margin-top: .5rem; padding: .55rem .65rem; overflow-x: auto; background: var(--surface-2); color: var(--muted); white-space: pre-wrap; }
+.math-source { margin-top: .75rem; color: var(--muted); text-align: left; font-size: .72rem; }
+.math-source summary {
+  position: absolute;
+  top: .55rem;
+  right: .65rem;
+  padding: .22rem .52rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+.math-source summary:hover, .math-source summary:focus-visible { border-color: var(--accent); color: var(--accent-strong); }
+.math-source pre {
+  margin: .8rem 0 0;
+  padding: .75rem .85rem;
+  overflow-x: auto;
+  border-radius: 9px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  text-align: left;
+  white-space: pre;
+}
+.math-source code { padding: 0; background: transparent; color: inherit; font-size: .74rem; }
 .standalone-page {
   width: min(880px, calc(100% - 2rem));
   margin: 0 auto;

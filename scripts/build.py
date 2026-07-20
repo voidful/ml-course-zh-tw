@@ -158,7 +158,8 @@ def render_math(text: str) -> str:
             f'\n<div class="math-display" role="math" aria-label="數學式：{escaped}">'
             f'{convert(tex, "block")}'
             f'<details class="math-source"><summary>TeX 原文</summary>'
-            f'<code>{escaped}</code></details></div>\n'
+            f'<pre aria-label="TeX 原始碼"><code class="language-tex">{escaped}</code></pre>'
+            f'</details></div>\n'
         )
 
     def inline(match: re.Match[str]) -> str:

@@ -62,6 +62,7 @@ all_generated = [
     (SITE / "assets" / "app.js").read_text("utf-8"),
 ]
 math_count = 0
+math_source_count = 0
 for chapter in chapters:
     fragment = SITE / chapter["html_path"]
     static_page = SITE / "read" / f"{chapter['slug']}.html"
@@ -81,11 +82,22 @@ for chapter in chapters:
         assert soup.select_one(".static-lab-fallback"), f"Missing static lab fallback: {chapter['slug']}"
     fragment_soup = BeautifulSoup(fragment_text, "html.parser")
     math_count += len(fragment_soup.find_all("math"))
+    for display_formula in fragment_soup.select(".math-display"):
+        source = display_formula.select_one("details.math-source")
+        assert source is not None and not source.has_attr("open"), (
+            f"TeX source must start collapsed in {chapter['slug']}"
+        )
+        assert source.select_one("summary") is not None, f"Missing TeX toggle: {chapter['slug']}"
+        assert source.select_one("pre > code.language-tex") is not None, (
+            f"Missing TeX code block: {chapter['slug']}"
+        )
+        math_source_count += 1
     assert not fragment_soup.select(".math-inline > code, .math-display > code:first-child"), (
         f"Unrendered TeX remains in {chapter['slug']}"
     )
 
 assert math_count >= 40, f"Expected rendered MathML formulas, found {math_count}"
+assert math_source_count >= 10, f"Expected collapsible TeX source blocks, found {math_source_count}"
 app_js = (SITE / "assets" / "app.js").read_text("utf-8")
 assert 'labShell("regression"' in app_js
 assert 'labShell("attention"' in app_js

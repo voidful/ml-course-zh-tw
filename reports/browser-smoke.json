@@ -5,6 +5,7 @@
     "search": "pass",
     "progress": "pass",
     "mathml": "pass",
+    "collapsible_tex_source": "pass",
     "interactive_labs": 3,
     "screenshot": "/home/voidful/leedl-tw-preview-desktop.png"
   },
