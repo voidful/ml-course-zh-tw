@@ -6,12 +6,14 @@
     "progress": "pass",
     "mathml": "pass",
     "collapsible_tex_source": "pass",
-    "interactive_labs": 3,
+    "formula_explorers": "pass",
+    "interactive_labs": 6,
     "screenshot": "/home/voidful/leedl-tw-preview-desktop.png"
   },
   "mobile": {
     "status": "pass",
     "navigation": "pass",
+    "interactive_formula": "pass",
     "horizontal_overflow": "none",
     "screenshot": "/home/voidful/leedl-tw-preview-mobile.png"
   },

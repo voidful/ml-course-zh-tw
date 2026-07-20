@@ -1,6 +1,6 @@
 [project]
 name = "leedl-tw-interactive"
-version = "0.3.0"
+version = "0.4.0"
 description = "Traditional Chinese interactive edition of Datawhale LEE DL Tutorial"
 requires-python = ">=3.10"
 dependencies = [

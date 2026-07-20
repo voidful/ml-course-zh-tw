@@ -22,6 +22,7 @@ manifest = json.loads((CONTENT / "manifest.json").read_text("utf-8"))
 assert report["chapters"] == 20 == len(chapters), "Expected exactly 20 chapters"
 assert report["chapter_html_files"] == 20, "Missing interactive chapter fragments"
 assert report["static_chapter_pages"] == 20, "Missing no-JavaScript chapter pages"
+assert report["formula_interactions"] == 6, "Formula interaction coverage regressed"
 assert report["editorial_status"] == "pass", "Editorial audit did not pass"
 assert report["editorial_sentences_reviewed"] >= 800, "Sentence audit coverage regressed"
 assert editorial["errors"] == 0 and editorial["warnings"] == 0, "Editorial issues remain"
@@ -33,6 +34,10 @@ assert all(c["objectives"] for c in chapters), "Missing chapter objectives"
 assert all(c["source_sections"] for c in chapters), "Missing source-topic mapping"
 assert all(c["editorial_status"] == "sentence-reviewed" for c in chapters), "Review state drift"
 assert all(c["quiz"]["answer"] < len(c["quiz"]["options"]) for c in chapters), "Invalid quiz answer"
+interactive_chapters = [chapter for chapter in chapters if chapter.get("interaction")]
+expected_interactions = {"regression", "softmax", "convolution", "attention", "diffusion", "return"}
+assert len(interactive_chapters) == 6, "Expected six formula-linked chapter interactions"
+assert {chapter["interaction"]["kind"] for chapter in interactive_chapters} == expected_interactions
 assert len(refs) >= 40, "Research reference set is unexpectedly small"
 latest_2026 = [reference for reference in refs if reference["year"] == 2026]
 assert len(latest_2026) >= 10, "2026 research radar is incomplete"
@@ -78,11 +83,20 @@ for chapter in chapters:
     assert len(soup.find_all("main")) == 1, f"Static chapter needs one main: {chapter['slug']}"
     assert len(soup.find_all("h1")) == 1, f"Static chapter needs one H1: {chapter['slug']}"
     assert soup.find("meta", attrs={"name": "viewport"}), f"Missing viewport: {chapter['slug']}"
-    if chapter["slug"] in {"machine-learning-foundations", "self-attention", "diffusion-models"}:
-        assert soup.select_one(".static-lab-fallback"), f"Missing static lab fallback: {chapter['slug']}"
+    if chapter.get("interaction"):
+        fallback = soup.select_one(".static-lab-fallback")
+        assert fallback, f"Missing static lab fallback: {chapter['slug']}"
+        formulas = soup.select(".math-display")
+        target = formulas[chapter["interaction"]["formula_index"]]
+        assert target.find_next_sibling("aside", class_="static-lab-fallback") is not None, (
+            f"Static interaction is not adjacent to its formula: {chapter['slug']}"
+        )
     fragment_soup = BeautifulSoup(fragment_text, "html.parser")
     math_count += len(fragment_soup.find_all("math"))
     for display_formula in fragment_soup.select(".math-display"):
+        assert display_formula.select_one(":scope > .math-scroll > math") is not None, (
+            f"Formula is missing its independent scroll viewport: {chapter['slug']}"
+        )
         source = display_formula.select_one("details.math-source")
         assert source is not None and not source.has_attr("open"), (
             f"TeX source must start collapsed in {chapter['slug']}"
@@ -100,8 +114,12 @@ assert math_count >= 40, f"Expected rendered MathML formulas, found {math_count}
 assert math_source_count >= 10, f"Expected collapsible TeX source blocks, found {math_source_count}"
 app_js = (SITE / "assets" / "app.js").read_text("utf-8")
 assert 'labShell("regression"' in app_js
+assert 'labShell("softmax"' in app_js
+assert 'labShell("convolution"' in app_js
 assert 'labShell("attention"' in app_js
 assert 'labShell("diffusion"' in app_js
+assert 'labShell("return"' in app_js
+assert "setupFormulaExplorers" in app_js and "math-explore-toggle" in app_js
 
 research_page = BeautifulSoup((SITE / "research.html").read_text("utf-8"), "html.parser")
 assert len(research_page.select(".research-latest")) == len(latest_2026)
@@ -126,5 +144,6 @@ print(json.dumps({
     "sentences_reviewed": editorial["sentences_reviewed"],
     "static_chapter_pages": report["static_chapter_pages"],
     "reference_records": len(refs),
+    "formula_interactions": len(interactive_chapters),
     "remaining_simplified_sentinels": len(report["traditional_chinese_sentinel_hits"]),
 }, ensure_ascii=False, indent=2))

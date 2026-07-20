@@ -115,6 +115,10 @@ function labShell(type, title, intro, body) {
 
 function regressionLabHTML() {
   return labShell("regression", "用拉桿擬合一條直線", "調整權重 w 和偏置 b，觀察預測線、殘差與均方誤差如何同步改變。先猜哪一組參數會最好，再動手驗證。", `
+    <div class="live-formula" aria-label="目前選取資料點的線性模型計算">
+      <span>ŷ</span><span>=</span><span id="regression-formula-w" class="formula-term">0.5</span><span>×</span><span id="regression-formula-x" class="formula-term formula-input">0</span><span>+</span><span id="regression-formula-b" class="formula-term">0.0</span><span>=</span><strong id="regression-formula-result">0.0</strong>
+    </div>
+    <p id="regression-point-note" class="formula-explanation" aria-live="polite">目前查看 x = 0 的資料點；點圖上的資料點可代入另一筆數值。</p>
     <div class="lab-layout">
       <div class="lab-controls">
         <label class="range-control" for="regression-weight"><span>權重 w</span><output id="regression-weight-value">0.5</output></label>
@@ -126,6 +130,7 @@ function regressionLabHTML() {
       </div>
       <div class="lab-canvas">
         <svg id="regression-chart" viewBox="0 0 640 360" role="img" aria-label="資料點、回歸直線與殘差圖">
+          <desc id="regression-chart-description">五個資料點、目前預測直線，以及每個點到直線的殘差。</desc>
           <g class="chart-grid"><line x1="48" y1="42" x2="48" y2="318"></line><line x1="48" y1="318" x2="610" y2="318"></line><line x1="48" y1="180" x2="610" y2="180"></line><line x1="329" y1="42" x2="329" y2="318"></line></g>
           <g id="regression-residuals" class="residuals"></g>
           <line id="regression-line" class="prediction-line"></line>
@@ -146,8 +151,12 @@ function attentionLabHTML() {
         <button class="lab-reset" type="button">回復基準</button>
       </div>
     </div>
+    <div class="live-formula attention-formula" aria-label="目前注意力權重的數值計算">
+      <span>score / T</span><span>=</span><span id="attention-scaled-score" class="formula-term">3.00</span><span>→ softmax →</span><strong id="attention-probability">70%</strong>
+    </div>
+    <p id="attention-formula-note" class="formula-explanation" aria-live="polite">「學習」對「學習」的分數最高，因此取得最大的混合比例。</p>
     <div class="attention-stage">
-      <div id="attention-map" class="attention-map" role="grid" aria-label="注意力權重熱圖"></div>
+      <div class="attention-table-wrap"><table id="attention-map" class="attention-map"><caption class="sr-only">查詢詞元對鍵詞元的注意力權重</caption></table></div>
       <div class="lab-metric" aria-live="polite"><span>目前查詢最關注</span><strong id="attention-focus">學習</strong><small id="attention-entropy">分布熵 0.00</small></div>
     </div>`);
 }
@@ -159,8 +168,14 @@ function diffusionLabHTML() {
       <input id="diffusion-step" type="range" min="0" max="100" value="0" step="1">
       <button class="lab-reset" type="button">回到乾淨訊號</button>
     </div>
+    <div class="live-formula diffusion-formula" aria-label="擴散前向過程的數值分解">
+      <span>x<sub>t</sub></span><span>=</span><span id="diffusion-signal-coefficient" class="formula-term formula-signal">1.00</span><span>× x<sub>0</sub></span><span>+</span><span id="diffusion-noise-coefficient" class="formula-term formula-noise">0.00</span><span>× ε</span>
+    </div>
+    <div class="coefficient-balance" aria-hidden="true"><span id="diffusion-signal-share"></span><span id="diffusion-noise-share"></span></div>
+    <p id="diffusion-formula-note" class="formula-explanation" aria-live="polite">此時資料完全來自乾淨訊號。</p>
     <div class="lab-canvas diffusion-canvas">
       <svg id="diffusion-chart" viewBox="0 0 640 300" role="img" aria-label="乾淨訊號與加噪訊號曲線">
+        <desc id="diffusion-chart-description">乾淨訊號與目前時間步加噪訊號的比較。</desc>
         <line class="signal-axis" x1="30" y1="150" x2="610" y2="150"></line>
         <polyline id="clean-signal" class="clean-signal" points=""></polyline>
         <polyline id="noisy-signal" class="noisy-signal" points=""></polyline>
@@ -169,11 +184,87 @@ function diffusionLabHTML() {
     </div>`);
 }
 
+function softmaxLabHTML() {
+  return labShell("softmax", "把 logit 變成機率與損失", "固定正確答案為 A，調整三個 logit。先預測哪一類會取得最高機率，再觀察 softmax 分母與交叉熵如何一起改變。", `
+    <div class="live-formula" aria-label="softmax 與交叉熵的即時計算">
+      <span>p(A)</span><span>=</span><span>e<sup id="softmax-exp-a">2.0</sup></span><span>/</span><span id="softmax-denominator" class="formula-term">10.11</span><span>=</span><strong id="softmax-prob-a">66.5%</strong><span>；−log p(A) =</span><strong id="softmax-loss">0.41</strong>
+    </div>
+    <div class="lab-layout">
+      <div class="lab-controls softmax-controls">
+        ${["a", "b", "c"].map((key, index) => `<label class="range-control" for="softmax-${key}"><span>logit ${key.toUpperCase()}</span><output id="softmax-${key}-value">${2 - index}.0</output></label><input id="softmax-${key}" type="range" min="-3" max="4" value="${2 - index}" step="0.1">`).join("")}
+        <button class="lab-reset" type="button">回復基準</button>
+      </div>
+      <div class="probability-stage">
+        <div id="softmax-bars" class="probability-bars" aria-label="三個類別的 softmax 機率"></div>
+        <div class="lab-metric" aria-live="polite"><span>模型目前預測</span><strong id="softmax-prediction">A</strong><small id="softmax-note">正確類別 A 的機率越高，交叉熵越低。</small></div>
+      </div>
+    </div>`);
+}
+
+function convolutionLabHTML() {
+  return labShell("convolution", "逐格展開卷積公式", "選擇卷積核，再點輸入像素或輸出位置。被框住的局部視窗、逐項乘法與輸出特徵圖會使用同一組數值同步更新。", `
+    <div class="live-formula convolution-formula" aria-label="目前卷積視窗的逐項乘加">
+      <span>y<sub>i,j</sub></span><span>=</span><strong id="convolution-equation">1×1 + 1×−1 + 1×1 + 1×−1 = 0</strong>
+    </div>
+    <div class="convolution-layout">
+      <div class="convolution-controls">
+        <fieldset><legend>卷積核</legend><div id="convolution-presets" class="segmented">
+          <button type="button" class="active" data-preset="edge">垂直邊緣</button><button type="button" data-preset="blur">平均</button><button type="button" data-preset="diagonal">對角</button>
+        </div></fieldset>
+        <p class="formula-explanation">點輸入格可在 0 與 1 之間切換；點輸出格可移動感受野。</p>
+        <div class="matrix-pair">
+          <div><strong>輸入 x</strong><div id="convolution-input" class="matrix-grid matrix-4" aria-label="可編輯的四乘四輸入"></div></div>
+          <div><strong>卷積核 K</strong><div id="convolution-kernel" class="matrix-grid matrix-2" aria-label="二乘二卷積核"></div></div>
+        </div>
+        <button class="lab-reset" type="button">重設影像</button>
+      </div>
+      <div class="convolution-output-panel">
+        <strong>輸出特徵圖 y</strong>
+        <div id="convolution-output" class="matrix-grid matrix-3" aria-label="三乘三輸出特徵圖"></div>
+        <div class="lab-metric" aria-live="polite"><span>目前輸出 y<sub id="convolution-position">0,0</sub></span><strong id="convolution-value">0.00</strong><small id="convolution-note">邊緣核比較視窗左右兩側。</small></div>
+      </div>
+    </div>`);
+}
+
+function returnLabHTML() {
+  return labShell("return", "看見折扣回報的每一項", "同一串獎勵在不同折扣因子下會得到不同回報。先選獎勵型態，再調整 γ，觀察遠期獎勵如何被逐項縮小。", `
+    <div class="return-toolbar">
+      <fieldset><legend>獎勵序列</legend><div id="return-presets" class="segmented">
+        <button type="button" data-preset="immediate">立即獎勵</button><button type="button" class="active" data-preset="delayed">延遲獎勵</button><button type="button" data-preset="steady">持續獎勵</button>
+      </div></fieldset>
+      <div class="attention-temperature">
+        <label class="range-control" for="return-gamma"><span>折扣因子 γ</span><output id="return-gamma-value">0.90</output></label>
+        <input id="return-gamma" type="range" min="0" max="1" value="0.9" step="0.05">
+        <button class="lab-reset" type="button">回復基準</button>
+      </div>
+    </div>
+    <div class="live-formula return-formula" aria-label="折扣回報的數值展開"><span>G<sub>0</sub></span><span>=</span><strong id="return-equation">0 + 0.90×0 + 0.81×0 + 0.73×0 + 0.66×5</strong><span>=</span><strong id="return-total">3.28</strong></div>
+    <div id="return-terms" class="return-terms" aria-label="各時間步對總回報的貢獻"></div>
+    <p id="return-note" class="formula-explanation" aria-live="polite">γ 越接近 1，較晚出現的獎勵保留得越多。</p>`);
+}
+
 function interactiveHTML(chapter) {
-  if (chapter.slug === "machine-learning-foundations") return regressionLabHTML();
-  if (chapter.slug === "self-attention") return attentionLabHTML();
-  if (chapter.slug === "diffusion-models") return diffusionLabHTML();
-  return "";
+  const renderers = {
+    regression: regressionLabHTML,
+    softmax: softmaxLabHTML,
+    convolution: convolutionLabHTML,
+    attention: attentionLabHTML,
+    diffusion: diffusionLabHTML,
+    return: returnLabHTML,
+  };
+  return renderers[chapter.interaction?.kind]?.() || "";
+}
+
+function mountInteractiveLab(chapter) {
+  const source = interactiveHTML(chapter);
+  if (!source) return;
+  const template = document.createElement("template");
+  template.innerHTML = source.trim();
+  const lab = template.content.firstElementChild;
+  const formulas = $$(".math-display", $(".prose"));
+  const target = formulas[chapter.interaction?.formula_index ?? 0];
+  if (target) target.insertAdjacentElement("afterend", lab);
+  else $(".prose").insertAdjacentElement("afterbegin", lab);
 }
 
 function updatesHTML(chapter) {
@@ -196,6 +287,8 @@ function neighboringHTML(chapter) {
 async function loadChapter(slug, anchor = "") {
   const chapter = state.chapters.find(c => c.slug === slug) || state.chapters[0];
   if (!chapter) return;
+  const requestId = (state.loadRequestId || 0) + 1;
+  state.loadRequestId = requestId;
   state.current = chapter;
   const lesson = $("#lesson");
   lesson.setAttribute("aria-busy", "true");
@@ -205,9 +298,12 @@ async function loadChapter(slug, anchor = "") {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     sourceHTML = await response.text();
   } catch (error) {
+    if (requestId !== state.loadRequestId) return;
     lesson.innerHTML = `<div class="lesson-inner"><h1>章節載入失敗</h1><p>${escapeHTML(String(error))}</p><p>請透過 HTTP 伺服器開啟網站，不要直接使用 file://。</p></div>`;
+    lesson.removeAttribute("aria-busy");
     return;
   }
+  if (requestId !== state.loadRequestId) return;
   const done = state.completed.has(chapter.slug);
   lesson.innerHTML = `<article class="lesson-inner">
     <header class="lesson-hero">
@@ -231,7 +327,6 @@ async function loadChapter(slug, anchor = "") {
       <ol>${learningObjectives(chapter).map(x => `<li>${escapeHTML(x)}</li>`).join("")}</ol>
     </section>
     <section class="source-panel"><strong>來源標示：</strong>下方「經校訂教材」來自 <code>${escapeHTML(chapter.source)}</code>。對應來源主題為「${escapeHTML(chapter.source_sections.join("、"))}」。正文是教學重編，不是原書逐字轉錄。公式與程式碼維持原有記號。</section>
-    ${interactiveHTML(chapter)}
     <section class="prose" aria-label="經校訂教材"><p class="eyebrow">經校訂教材</p>${sourceHTML}</section>
     ${quizHTML(chapter)}
     ${updatesHTML(chapter)}
@@ -242,6 +337,7 @@ async function loadChapter(slug, anchor = "") {
   lesson.removeAttribute("aria-busy");
   document.title = `${chapter.title}｜李宏毅深度學習繁中互動版`;
   $$(".chapter-link").forEach(link => link.classList.toggle("active", link.dataset.slug === chapter.slug));
+  mountInteractiveLab(chapter);
   setupChapterInteractions(chapter);
   renderTOC(chapter);
   $("#chapter-meta").innerHTML = `<p>來源：${escapeHTML(chapter.source)}</p><p>校訂：${escapeHTML(chapter.editorial_status)}</p><p>主題：${escapeHTML(chapter.topics.join("、") || "一般")}</p>`;
@@ -278,7 +374,7 @@ function setupChapterInteractions(chapter) {
     submit.disabled = true;
   });
 
-  $$("pre", $(".prose")).forEach(pre => {
+  $$("pre", $(".prose")).filter(pre => !pre.closest(".math-source")).forEach(pre => {
     const wrapper = document.createElement("div");
     wrapper.className = "code-wrap";
     pre.parentNode.insertBefore(wrapper, pre);
@@ -308,24 +404,30 @@ function setupChapterInteractions(chapter) {
     });
   });
   setupInteractiveLab();
+  setupFormulaExplorers($(".prose"));
   applyGlossary($(".prose"));
 }
 
 function setupInteractiveLab() {
-  const lab = $("[data-lab]");
-  if (!lab) return;
-  if (lab.dataset.lab === "regression") setupRegressionLab(lab);
-  if (lab.dataset.lab === "attention") setupAttentionLab(lab);
-  if (lab.dataset.lab === "diffusion") setupDiffusionLab(lab);
+  const setup = {
+    regression: setupRegressionLab,
+    softmax: setupSoftmaxLab,
+    convolution: setupConvolutionLab,
+    attention: setupAttentionLab,
+    diffusion: setupDiffusionLab,
+    return: setupReturnLab,
+  };
+  $$("[data-lab]").forEach(lab => setup[lab.dataset.lab]?.(lab));
 }
 
 function setupRegressionLab(root) {
   const points = [[-2, -3], [-1, -1], [0, 1], [1, 3], [2, 5]];
+  let selected = 2;
   const weight = $("#regression-weight", root);
   const bias = $("#regression-bias", root);
   const x = value => 48 + ((value + 3) / 6) * 562;
   const y = value => 318 - ((value + 6) / 14) * 276;
-  $("#regression-points", root).innerHTML = points.map(([px, py]) => `<circle cx="${x(px)}" cy="${y(py)}" r="7"></circle>`).join("");
+  $("#regression-points", root).innerHTML = points.map(([px, py], index) => `<g role="button" tabindex="0" data-index="${index}" aria-label="選取資料點 x ${px}，y ${py}"><circle class="point-hit" cx="${x(px)}" cy="${y(py)}" r="16"></circle><circle class="point-dot" cx="${x(px)}" cy="${y(py)}" r="7"></circle></g>`).join("");
 
   const update = () => {
     const w = Number(weight.value);
@@ -341,10 +443,26 @@ function setupRegressionLab(root) {
       `<line x1="${x(px)}" y1="${y(py)}" x2="${x(px)}" y2="${y(w * px + b)}"></line>`
     ).join("");
     const mse = points.reduce((sum, [px, py]) => sum + (py - (w * px + b)) ** 2, 0) / points.length;
+    const [selectedX, selectedY] = points[selected];
+    const selectedPrediction = w * selectedX + b;
+    $("#regression-formula-w", root).textContent = w.toFixed(1);
+    $("#regression-formula-x", root).textContent = selectedX.toFixed(0);
+    $("#regression-formula-b", root).textContent = b.toFixed(1);
+    $("#regression-formula-result", root).textContent = selectedPrediction.toFixed(1);
+    $("#regression-point-note", root).textContent = `x = ${selectedX} 時，目標 y = ${selectedY}、預測 ŷ = ${selectedPrediction.toFixed(1)}，平方誤差為 ${((selectedPrediction - selectedY) ** 2).toFixed(2)}。`;
+    $$("#regression-points g", root).forEach((point, index) => point.classList.toggle("selected", index === selected));
     $("#regression-mse", root).textContent = mse.toFixed(2);
     $("#regression-hint", root).textContent = mse < 0.01 ? "完美擬合：w = 2，b = 1" : mse < 0.5 ? "很接近了，繼續微調" : "試著讓橙色殘差變短";
     root.classList.toggle("lab-solved", mse < 0.01);
+    $("#regression-chart-description", root).textContent = `目前直線為 y 等於 ${w.toFixed(1)} x 加 ${b.toFixed(1)}，五點均方誤差 ${mse.toFixed(2)}。`;
   };
+  $$("#regression-points g", root).forEach(point => {
+    const select = () => { selected = Number(point.dataset.index); update(); };
+    point.addEventListener("click", select);
+    point.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); }
+    });
+  });
   [weight, bias].forEach(input => input.addEventListener("input", update));
   $(".lab-reset", root).addEventListener("click", () => { weight.value = "0.5"; bias.value = "0"; update(); });
   update();
@@ -358,16 +476,120 @@ function softmax(values, temperature) {
   return exps.map(value => value / total);
 }
 
+function setupSoftmaxLab(root) {
+  const labels = ["A", "B", "C"];
+  const inputs = ["a", "b", "c"].map(key => $("#softmax-" + key, root));
+  const bars = $("#softmax-bars", root);
+  bars.innerHTML = labels.map((label, index) => `<div class="probability-row"><strong>${label}${index === 0 ? '<small>正確</small>' : ''}</strong><span class="probability-track"><i data-bar="${index}"></i></span><output data-probability="${index}">0%</output></div>`).join("");
+
+  const update = () => {
+    const logits = inputs.map(input => Number(input.value));
+    const probabilities = softmax(logits, 1);
+    const denominator = logits.reduce((sum, value) => sum + Math.exp(value), 0);
+    inputs.forEach((input, index) => {
+      $("#softmax-" + ["a", "b", "c"][index] + "-value", root).textContent = logits[index].toFixed(1);
+      $(`[data-bar="${index}"]`, root).style.width = `${(probabilities[index] * 100).toFixed(1)}%`;
+      $(`[data-probability="${index}"]`, root).textContent = `${(probabilities[index] * 100).toFixed(1)}%`;
+    });
+    const prediction = probabilities.indexOf(Math.max(...probabilities));
+    const loss = -Math.log(probabilities[0]);
+    $("#softmax-exp-a", root).textContent = logits[0].toFixed(1);
+    $("#softmax-denominator", root).textContent = denominator.toFixed(2);
+    $("#softmax-prob-a", root).textContent = `${(probabilities[0] * 100).toFixed(1)}%`;
+    $("#softmax-loss", root).textContent = loss.toFixed(2);
+    $("#softmax-prediction", root).textContent = labels[prediction];
+    $("#softmax-note", root).textContent = prediction === 0
+      ? `答對，但信心仍會影響 loss；A 與最強對手相差 ${(logits[0] - Math.max(logits[1], logits[2])).toFixed(1)} logit。`
+      : `目前自信地選錯 ${labels[prediction]}；A 的機率越接近 0，−log p(A) 上升得越快。`;
+    root.classList.toggle("lab-solved", prediction === 0 && probabilities[0] > 0.8);
+  };
+  inputs.forEach(input => input.addEventListener("input", update));
+  $(".lab-reset", root).addEventListener("click", () => {
+    inputs.forEach((input, index) => { input.value = String(2 - index); });
+    update();
+  });
+  update();
+}
+
+function setupConvolutionLab(root) {
+  const initial = [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1];
+  const kernels = {
+    edge: {values: [1, -1, 1, -1], note: "邊緣核比較視窗左右兩側；正負值差越大，垂直邊界越明顯。"},
+    blur: {values: [0.25, 0.25, 0.25, 0.25], note: "平均核把局部四格平均，會平滑快速變化。"},
+    diagonal: {values: [1, 0, 0, 1], note: "對角核只累加左上與右下，忽略另外兩格。"},
+  };
+  let values = [...initial];
+  let preset = "edge";
+  let selectedRow = 0;
+  let selectedCol = 0;
+
+  const calculate = () => Array.from({length: 3}, (_, row) => Array.from({length: 3}, (_, col) => {
+    const patch = [values[row * 4 + col], values[row * 4 + col + 1], values[(row + 1) * 4 + col], values[(row + 1) * 4 + col + 1]];
+    return patch.reduce((sum, value, index) => sum + value * kernels[preset].values[index], 0);
+  }));
+
+  const update = () => {
+    const kernel = kernels[preset].values;
+    const input = $("#convolution-input", root);
+    input.innerHTML = values.map((value, index) => {
+      const row = Math.floor(index / 4);
+      const col = index % 4;
+      const active = row >= selectedRow && row <= selectedRow + 1 && col >= selectedCol && col <= selectedCol + 1;
+      return `<button type="button" data-input="${index}" class="${active ? "in-window" : ""}" aria-pressed="${value === 1}" aria-label="輸入第 ${row + 1} 列第 ${col + 1} 欄，值 ${value}">${value}</button>`;
+    }).join("");
+    $("#convolution-kernel", root).innerHTML = kernel.map(value => `<span>${Number(value.toFixed(2))}</span>`).join("");
+    const output = calculate();
+    const flat = output.flat();
+    const scale = Math.max(1, ...flat.map(Math.abs));
+    $("#convolution-output", root).innerHTML = flat.map((value, index) => {
+      const row = Math.floor(index / 3);
+      const col = index % 3;
+      const selected = row === selectedRow && col === selectedCol;
+      return `<button type="button" data-output="${index}" class="${selected ? "selected" : ""}" aria-pressed="${selected}" aria-label="輸出第 ${row + 1} 列第 ${col + 1} 欄，值 ${value.toFixed(2)}" style="--shade:${Math.round(15 + Math.abs(value) / scale * 60)}%">${Number(value.toFixed(2))}</button>`;
+    }).join("");
+    const patch = [values[selectedRow * 4 + selectedCol], values[selectedRow * 4 + selectedCol + 1], values[(selectedRow + 1) * 4 + selectedCol], values[(selectedRow + 1) * 4 + selectedCol + 1]];
+    const products = patch.map((value, index) => value * kernel[index]);
+    $("#convolution-equation", root).textContent = patch.map((value, index) => `${value}×${kernel[index] < 0 ? `(${kernel[index]})` : kernel[index]}`).join(" + ") + ` = ${products.reduce((sum, value) => sum + value, 0).toFixed(2)}`;
+    $("#convolution-position", root).textContent = `${selectedRow},${selectedCol}`;
+    $("#convolution-value", root).textContent = output[selectedRow][selectedCol].toFixed(2);
+    $("#convolution-note", root).textContent = kernels[preset].note;
+    $$("#convolution-presets button", root).forEach(button => {
+      const active = button.dataset.preset === preset;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $$("[data-input]", root).forEach(button => button.addEventListener("click", () => {
+      const index = Number(button.dataset.input);
+      values[index] = values[index] ? 0 : 1;
+      update();
+    }));
+    $$("[data-output]", root).forEach(button => button.addEventListener("click", () => {
+      const index = Number(button.dataset.output);
+      selectedRow = Math.floor(index / 3);
+      selectedCol = index % 3;
+      update();
+    }));
+  };
+  $$("#convolution-presets button", root).forEach(button => button.addEventListener("click", () => {
+    preset = button.dataset.preset;
+    update();
+  }));
+  $(".lab-reset", root).addEventListener("click", () => {
+    values = [...initial]; preset = "edge"; selectedRow = 0; selectedCol = 0; update();
+  });
+  update();
+}
+
 function setupAttentionLab(root) {
   const tokens = ["我", "正在", "學習", "模型"];
   const logits = [[2.8, 0.7, 1.1, 0.2], [1.0, 2.5, 1.5, 0.6], [0.5, 1.4, 3.0, 1.0], [0.3, 0.8, 1.8, 2.6]];
   let selected = 2;
   const query = $("#attention-query", root);
-  query.innerHTML = tokens.map((token, index) => `<button type="button" data-index="${index}" class="${index === selected ? "active" : ""}">${token}</button>`).join("");
+  query.innerHTML = tokens.map((token, index) => `<button type="button" data-index="${index}" class="${index === selected ? "active" : ""}" aria-pressed="${index === selected}">${token}</button>`).join("");
   const map = $("#attention-map", root);
-  map.innerHTML = `<span></span>${tokens.map(token => `<strong>${token}</strong>`).join("")}` + tokens.map((token, row) =>
-    `<strong>${token}</strong>${tokens.map((key, col) => `<span class="attention-cell" data-row="${row}" data-col="${col}" role="gridcell" aria-label="${token} 對 ${key} 的注意力"></span>`).join("")}`
-  ).join("");
+  map.innerHTML = `<caption class="sr-only">查詢詞元對鍵詞元的注意力權重</caption><thead><tr><th scope="col">Q＼K</th>${tokens.map(token => `<th scope="col">${token}</th>`).join("")}</tr></thead><tbody>${tokens.map((token, row) =>
+    `<tr><th scope="row">${token}</th>${tokens.map((key, col) => `<td class="attention-cell" data-row="${row}" data-col="${col}" aria-label="${token} 對 ${key} 的注意力"></td>`).join("")}</tr>`
+  ).join("")}</tbody>`;
 
   const update = () => {
     const temperature = Number($("#attention-temp", root).value);
@@ -378,6 +600,7 @@ function setupAttentionLab(root) {
         const cell = $(`.attention-cell[data-row="${rowIndex}"][data-col="${colIndex}"]`, root);
         cell.style.setProperty("--weight", `${Math.round(value * 84)}%`);
         cell.textContent = `${Math.round(value * 100)}%`;
+        cell.setAttribute("aria-label", `${tokens[rowIndex]} 對 ${tokens[colIndex]} 的注意力 ${(value * 100).toFixed(1)}%`);
         cell.classList.toggle("selected-row", rowIndex === selected);
         cell.classList.toggle("high-weight", value >= 0.38);
       });
@@ -387,30 +610,44 @@ function setupAttentionLab(root) {
     const entropy = -weights.reduce((sum, value) => sum + value * Math.log(value), 0);
     $("#attention-focus", root).textContent = tokens[focus];
     $("#attention-entropy", root).textContent = `分布熵 ${entropy.toFixed(2)} · ${entropy < 0.8 ? "聚焦" : "分散"}`;
+    $("#attention-scaled-score", root).textContent = (logits[selected][focus] / temperature).toFixed(2);
+    $("#attention-probability", root).textContent = `${(weights[focus] * 100).toFixed(1)}%`;
+    $("#attention-formula-note", root).textContent = `查詢「${tokens[selected]}」對「${tokens[focus]}」的原始分數 ${logits[selected][focus].toFixed(1)} 除以溫度 ${temperature.toFixed(1)}，softmax 後取得 ${(weights[focus] * 100).toFixed(1)}%。`;
   };
   $$("button", query).forEach(button => button.addEventListener("click", () => {
     selected = Number(button.dataset.index);
-    $$("button", query).forEach(item => item.classList.toggle("active", item === button));
+    $$("button", query).forEach(item => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
     update();
   }));
   $("#attention-temp", root).addEventListener("input", update);
   $(".lab-reset", root).addEventListener("click", () => {
     selected = 2;
     $("#attention-temp", root).value = "1";
-    $$("button", query).forEach(button => button.classList.toggle("active", Number(button.dataset.index) === selected));
+    $$("button", query).forEach(button => {
+      const active = Number(button.dataset.index) === selected;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
     update();
   });
   update();
 }
 
 function setupDiffusionLab(root) {
-  const samples = Array.from({length: 60}, (_, index) => {
+  const rawSamples = Array.from({length: 60}, (_, index) => {
     const phase = index / 59 * Math.PI * 4;
     const clean = Math.sin(phase) * 0.82 + Math.sin(phase * 0.48) * 0.24;
     const raw = Math.sin((index + 1) * 12.9898) * 43758.5453;
     const noise = (raw - Math.floor(raw)) * 2 - 1;
     return {clean, noise};
   });
+  const cleanRms = Math.sqrt(rawSamples.reduce((sum, item) => sum + item.clean ** 2, 0) / rawSamples.length);
+  const noiseRms = Math.sqrt(rawSamples.reduce((sum, item) => sum + item.noise ** 2, 0) / rawSamples.length);
+  const samples = rawSamples.map(item => ({clean: item.clean / cleanRms, noise: item.noise / noiseRms}));
   const slider = $("#diffusion-step", root);
   const points = values => values.map((value, index) => `${30 + index / 59 * 580},${150 - value * 92}`).join(" ");
   $("#clean-signal", root).setAttribute("points", points(samples.map(item => item.clean)));
@@ -422,11 +659,134 @@ function setupDiffusionLab(root) {
     $("#diffusion-step-value", root).textContent = `${step} / 100`;
     const snr = alpha === 0 ? "∞" : `${(10 * Math.log10((1 - alpha + 0.001) / (alpha + 0.001))).toFixed(1)} dB`;
     $("#diffusion-snr", root).textContent = `SNR ${snr}`;
+    const signalCoefficient = Math.sqrt(1 - alpha);
+    const noiseCoefficient = Math.sqrt(alpha);
+    $("#diffusion-signal-coefficient", root).textContent = signalCoefficient.toFixed(2);
+    $("#diffusion-noise-coefficient", root).textContent = noiseCoefficient.toFixed(2);
+    $("#diffusion-signal-share", root).style.width = `${(1 - alpha) * 100}%`;
+    $("#diffusion-noise-share", root).style.width = `${alpha * 100}%`;
+    $("#diffusion-formula-note", root).textContent = alpha === 0
+      ? "此時資料完全來自乾淨訊號。"
+      : alpha === 1
+        ? "此時資料完全來自雜訊，乾淨訊號係數為 0。"
+        : `訊號係數 ${signalCoefficient.toFixed(2)}、雜訊係數 ${noiseCoefficient.toFixed(2)}；係數平方才是兩者的功率比例。`;
+    $("#diffusion-chart-description", root).textContent = `時間步 ${step}；訊號係數 ${signalCoefficient.toFixed(2)}，雜訊係數 ${noiseCoefficient.toFixed(2)}，SNR ${snr}。`;
     root.style.setProperty("--noise-level", alpha.toFixed(2));
   };
   slider.addEventListener("input", update);
   $(".lab-reset", root).addEventListener("click", () => { slider.value = "0"; update(); });
   update();
+}
+
+function setupReturnLab(root) {
+  const presets = {
+    immediate: {rewards: [5, 0, 0, 0, 0], label: "立即獎勵"},
+    delayed: {rewards: [0, 0, 0, 0, 5], label: "延遲獎勵"},
+    steady: {rewards: [1, 1, 1, 1, 1], label: "持續獎勵"},
+  };
+  let preset = "delayed";
+  const gammaInput = $("#return-gamma", root);
+  const update = () => {
+    const gamma = Number(gammaInput.value);
+    const rewards = presets[preset].rewards;
+    const discounts = rewards.map((_, index) => gamma ** index);
+    const contributions = rewards.map((reward, index) => reward * discounts[index]);
+    const total = contributions.reduce((sum, value) => sum + value, 0);
+    $("#return-gamma-value", root).textContent = gamma.toFixed(2);
+    $("#return-equation", root).textContent = rewards.map((reward, index) => index === 0 ? `${reward}` : `${discounts[index].toFixed(2)}×${reward}`).join(" + ");
+    $("#return-total", root).textContent = total.toFixed(2);
+    $("#return-terms", root).innerHTML = rewards.map((reward, index) => `<div class="return-term"><span>t+${index + 1}</span><div class="return-bar-track"><i style="height:${Math.max(3, contributions[index] / 5 * 100)}%"></i></div><strong>${contributions[index].toFixed(2)}</strong><small>${gamma.toFixed(2)}<sup>${index}</sup> × ${reward}</small></div>`).join("");
+    const horizon = gamma >= 1 ? "∞" : (1 / Math.max(0.001, 1 - gamma)).toFixed(1);
+    $("#return-note", root).textContent = gamma === 0
+      ? "γ = 0 時只保留第一筆獎勵，所有未來項都歸零。"
+      : `${presets[preset].label}的五步回報為 ${total.toFixed(2)}；此 γ 的約略有效視野 1/(1−γ) = ${horizon} 步。`;
+    $$("#return-presets button", root).forEach(button => {
+      const active = button.dataset.preset === preset;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  };
+  $$("#return-presets button", root).forEach(button => button.addEventListener("click", () => {
+    preset = button.dataset.preset;
+    update();
+  }));
+  gammaInput.addEventListener("input", update);
+  $(".lab-reset", root).addEventListener("click", () => { preset = "delayed"; gammaInput.value = "0.9"; update(); });
+  update();
+}
+
+const MATH_SYMBOL_GUIDE = {
+  x: "輸入、樣本或目前狀態；精確意義要配合這一節的文字。",
+  y: "目標值或模型輸出；有帽號時通常表示預測值。",
+  w: "模型可學習的權重，控制對應輸入對結果的影響。",
+  b: "偏置項，讓模型在輸入為零時仍能平移輸出。",
+  d: "維度或特徵數，常用來界定加總範圍。",
+  j: "索引，表示目前正在加總或比較的第 j 項。",
+  k: "類別、時間距離或加總索引；看上下標可判斷角色。",
+  t: "時間步或訓練步驟，描述計算發生的先後。",
+  v: "速度或動量狀態，累積先前梯度的方向。",
+  g: "梯度，指出目前參數讓損失上升最快的方向。",
+  θ: "模型參數的集合；訓練會更新這些數值。",
+  η: "學習率，控制每一步參數更新的幅度。",
+  β: "平滑、動量或雜訊排程係數；角色由公式上下文決定。",
+  z: "logit 或潛在表示；softmax 前的分數還不是機率。",
+  p: "機率或機率分布，所有互斥類別的值通常總和為 1。",
+  Q: "Query：目前位置提出的查詢。",
+  K: "Key 或卷積核；在注意力中用來和 Query 比較，在 CNN 中是共享權重。",
+  V: "Value：注意力權重真正要混合的內容。",
+  X: "整批輸入表示或輸入矩陣。",
+  W: "線性投影的可學習權重矩陣。",
+  M: "遮罩，限制某些位置參與計算。",
+  ε: "雜訊、擾動或誤差項。",
+  γ: "折扣因子，控制較晚獎勵保留多少權重。",
+  r: "單一時間步收到的獎勵。",
+  G: "累積回報，把目前與未來獎勵依折扣加總。",
+  J: "整體最佳化目標，訓練希望提高或降低的量。",
+  π: "策略：在目前狀態下選擇各動作的機率分布。",
+  E: "期望值，表示對指定資料或隨機變數取平均。",
+};
+
+function setupFormulaExplorers(root) {
+  $$(".math-display", root).forEach((card, formulaIndex) => {
+    const math = $("math", card);
+    if (!math || $(".math-explore-toggle", card)) return;
+    const symbols = [...new Set($$("mi", math).map(node => node.textContent.trim()).filter(Boolean))].slice(0, 10);
+    if (!symbols.length) return;
+    const panelId = `formula-explorer-${state.current?.slug || "chapter"}-${formulaIndex}`;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "math-explore-toggle";
+    toggle.textContent = "拆解符號";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", panelId);
+    const panel = document.createElement("div");
+    panel.id = panelId;
+    panel.className = "math-explorer";
+    panel.hidden = true;
+    panel.innerHTML = `<p>選一個符號，公式會標出它出現的位置。</p><div class="math-symbols"></div><output class="math-symbol-note" aria-live="polite">先從等號左邊問：這個公式最後要算出什麼？</output>`;
+    const symbolList = $(".math-symbols", panel);
+    symbols.forEach(symbol => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = symbol;
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        $$("button", symbolList).forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        $$("mi", math).forEach(identifier => identifier.classList.toggle("math-term-active", identifier.textContent.trim() === symbol));
+        $(".math-symbol-note", panel).textContent = `${symbol}：${MATH_SYMBOL_GUIDE[symbol] || "這是公式中的變數或函數名稱。沿著等號兩側查看它被輸入、轉換或輸出的方式。"}`;
+      });
+      symbolList.appendChild(button);
+    });
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "收合拆解" : "拆解符號";
+      panel.hidden = !expanded;
+      if (!expanded) $$("mi", math).forEach(identifier => identifier.classList.remove("math-term-active"));
+    });
+    card.prepend(toggle);
+    $("details.math-source", card)?.insertAdjacentElement("beforebegin", panel);
+  });
 }
 
 function applyGlossary(root) {
@@ -435,7 +795,7 @@ function applyGlossary(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-      if (node.parentElement.closest("code, pre, math, a, button, script, style, h1, h2, h3, h4")) return NodeFilter.FILTER_REJECT;
+      if (node.parentElement.closest("code, pre, math, a, button, script, style, h1, h2, h3, h4, .lab-panel, .math-explorer")) return NodeFilter.FILTER_REJECT;
       return terms.some(item => !used.has(item.term) && node.nodeValue.includes(item.term)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });

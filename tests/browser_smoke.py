@@ -127,8 +127,19 @@ def main() -> int:
         tex_toggle.click()
         assert tex_code.is_visible()
         assert tex_code.inner_text().strip()
+        assert page.locator(".math-source .copy-code").count() == 0
         tex_toggle.click()
         assert not tex_code.is_visible()
+        assert page.locator(".math-explore-toggle").count() == page.locator(".math-display").count()
+        formula_toggle = page.locator(".math-explore-toggle").first
+        formula_toggle.click()
+        formula_panel = page.locator(".math-explorer").first
+        assert formula_panel.is_visible()
+        formula_panel.locator(".math-symbols button").first.click()
+        assert page.locator(".math-term-active").count() >= 1
+        assert formula_panel.locator(".math-symbol-note").inner_text().strip()
+        formula_toggle.click()
+        assert not formula_panel.is_visible()
         assert page.locator('[data-lab="regression"]').count() == 1
         page.locator("#regression-weight").evaluate(
             "el => { el.value = '2'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
@@ -138,20 +149,51 @@ def main() -> int:
         )
         assert page.locator("#regression-mse").inner_text() == "0.00"
         assert "lab-solved" in (page.locator('[data-lab="regression"]').get_attribute("class") or "")
-        page.locator('a[href="#/chapter/self-attention"]').click()
+        page.locator('#regression-points g[data-index="4"]').click()
+        assert page.locator("#regression-formula-x").inner_text() == "2"
+        assert "平方誤差為 0.00" in page.locator("#regression-point-note").inner_text()
+        page.locator('#chapter-nav a[href="#/chapter/deep-learning-foundations"]').click()
+        page.wait_for_selector('[data-lab="softmax"]')
+        page.locator("#softmax-a").evaluate(
+            "el => { el.value = '-3'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
+        )
+        page.locator("#softmax-b").evaluate(
+            "el => { el.value = '4'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
+        )
+        assert page.locator("#softmax-prediction").inner_text() == "B"
+        assert float(page.locator("#softmax-loss").inner_text()) > 5
+        page.locator('#chapter-nav a[href="#/chapter/convolutional-neural-networks"]').click()
+        page.wait_for_selector('[data-lab="convolution"]')
+        assert page.locator("#convolution-input button").count() == 16
+        assert page.locator("#convolution-output button").count() == 9
+        page.locator('[data-preset="blur"]').click()
+        page.locator('[data-output="4"]').click()
+        assert page.locator("#convolution-position").inner_text() == "1,1"
+        assert "0.25" in page.locator("#convolution-equation").inner_text()
+        page.locator('#chapter-nav a[href="#/chapter/self-attention"]').click()
         page.wait_for_selector('[data-lab="attention"]')
         assert page.locator(".attention-cell").count() == 16
         page.locator("#attention-temp").evaluate(
             "el => { el.value = '0.4'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
         )
         assert page.locator("#attention-temp-value").inner_text() == "0.4"
-        page.locator('a[href="#/chapter/diffusion-models"]').click()
+        page.locator('#chapter-nav a[href="#/chapter/diffusion-models"]').click()
         page.wait_for_selector('[data-lab="diffusion"]')
         page.locator("#diffusion-step").evaluate(
             "el => { el.value = '100'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
         )
         assert "-30.0 dB" in page.locator("#diffusion-snr").inner_text()
+        assert page.locator("#diffusion-signal-coefficient").inner_text() == "0.00"
+        assert page.locator("#diffusion-noise-coefficient").inner_text() == "1.00"
         page.wait_for_selector("text=雜訊預測器")
+        page.locator('#chapter-nav a[href="#/chapter/reinforcement-learning"]').click()
+        page.wait_for_selector('[data-lab="return"]')
+        page.locator("#return-gamma").evaluate(
+            "el => { el.value = '0'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
+        )
+        assert page.locator("#return-total").inner_text() == "0.00"
+        page.locator('[data-preset="immediate"]').click()
+        assert page.locator("#return-total").inner_text() == "5.00"
         lesson_text = page.locator("#lesson").inner_text()
         assert "演演算法" not in lesson_text
         assert "平平均值" not in lesson_text
@@ -171,7 +213,8 @@ def main() -> int:
             "progress": "pass",
             "mathml": "pass",
             "collapsible_tex_source": "pass",
-            "interactive_labs": 3,
+            "formula_explorers": "pass",
+            "interactive_labs": 6,
             "screenshot": str(DESKTOP),
         }
         desktop.close()
@@ -181,8 +224,10 @@ def main() -> int:
         load_interactive(page, document)
         page.locator("#menu-toggle").click()
         assert "open" in (page.locator("#sidebar").get_attribute("class") or "")
-        page.locator('a[href="#/chapter/chatgpt-and-llms"]').click()
-        page.wait_for_selector("text=檢索增強生成")
+        page.locator('#chapter-nav a[href="#/chapter/convolutional-neural-networks"]').click()
+        page.wait_for_selector('[data-lab="convolution"]')
+        page.locator('[data-output="8"]').click()
+        assert page.locator("#convolution-position").inner_text() == "2,2"
         mobile_layout = page.evaluate("""() => {
           const rect = document.querySelector('.lesson-hero').getBoundingClientRect();
           return {
@@ -199,6 +244,7 @@ def main() -> int:
         results["mobile"] = {
             "status": "pass",
             "navigation": "pass",
+            "interactive_formula": "pass",
             "horizontal_overflow": "none",
             "screenshot": str(MOBILE),
         }

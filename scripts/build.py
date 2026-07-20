@@ -49,6 +49,7 @@ DISPLAY_MATH_RE = re.compile(r"\$\$([\s\S]*?)\$\$", re.MULTILINE)
 INLINE_MATH_RE = re.compile(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$")
 CHINESE_RE = re.compile(r"[\u3400-\u9fff]")
 WORD_RE = re.compile(r"\b[\w'-]+\b")
+INTERACTION_KINDS = {"regression", "softmax", "convolution", "attention", "diffusion", "return"}
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,7 @@ class Chapter:
     quiz: dict[str, Any]
     topics: list[str]
     references: list[dict[str, Any]]
+    interaction: dict[str, Any] | None
     word_count: int
     minutes: int
     editorial_status: str
@@ -123,6 +125,18 @@ def load_manifest(source: Path) -> dict[str, Any]:
             raise SystemExit(f"Chapter path escapes content root: {item['file']}") from exc
         if not chapter_path.is_file():
             raise SystemExit(f"Missing chapter file: {chapter_path}")
+        interaction = item.get("interaction")
+        if interaction is not None:
+            if not isinstance(interaction, dict):
+                raise SystemExit(f"Chapter {item['slug']} interaction must be an object")
+            interaction_required = {"kind", "formula_index", "title", "fallback"}
+            if interaction_required - set(interaction):
+                missing = sorted(interaction_required - set(interaction))
+                raise SystemExit(f"Chapter {item['slug']} interaction is missing: {missing}")
+            if interaction["kind"] not in INTERACTION_KINDS:
+                raise SystemExit(f"Unknown interaction kind: {interaction['kind']}")
+            if not isinstance(interaction["formula_index"], int) or interaction["formula_index"] < 0:
+                raise SystemExit(f"Invalid formula_index for {item['slug']}")
     return manifest
 
 
@@ -155,8 +169,8 @@ def render_math(text: str) -> str:
         tex = match.group(1).strip()
         escaped = html.escape(tex)
         return (
-            f'\n<div class="math-display" role="math" aria-label="數學式：{escaped}">'
-            f'{convert(tex, "block")}'
+            f'\n<div class="math-display">'
+            f'<div class="math-scroll" tabindex="0">{convert(tex, "block")}</div>'
             f'<details class="math-source"><summary>TeX 原文</summary>'
             f'<pre aria-label="TeX 原始碼"><code class="language-tex">{escaped}</code></pre>'
             f'</details></div>\n'
@@ -164,9 +178,8 @@ def render_math(text: str) -> str:
 
     def inline(match: re.Match[str]) -> str:
         tex = match.group(1).strip()
-        escaped = html.escape(tex)
         return (
-            f'<span class="math-inline" role="math" aria-label="數學式：{escaped}">'
+            f'<span class="math-inline">'
             f'{convert(tex, "inline")}</span>'
         )
 
@@ -309,34 +322,33 @@ def load_editorial_report() -> dict[str, Any]:
 
 def render_static_lab(chapter: Chapter) -> str:
     """Provide a meaningful snapshot when the interactive application is unavailable."""
-
-    fallbacks = {
-        "machine-learning-foundations": (
-            "線性回歸靜態實驗",
-            "互動版可調整 w 與 b。基準設定 w = 0.5、b = 0 時，五個資料點的 MSE 是 5.50；"
-            "把參數改為 w = 2、b = 1，預測會穿過全部資料點，MSE 變成 0。這顯示最佳化是在參數空間中尋找較低損失的位置。",
-        ),
-        "self-attention": (
-            "注意力熱圖靜態實驗",
-            "互動版可選查詢詞元並改變 softmax 溫度。以「學習」為查詢、溫度 1.0 時，對「我／正在／學習／模型」的權重約為 6%／14%／70%／10%，分布熵約 0.91。降低溫度會讓最高權重更集中，但不會讓權重自動成為因果解釋。",
-        ),
-        "diffusion-models": (
-            "擴散時間軸靜態實驗",
-            "互動版可從 t = 0 拖到 t = 100。t = 0 時 xₜ 就是乾淨訊號；若在示意排程中令訊號與雜訊各占一半，SNR 約為 0 dB；接近 t = 100 時，原始結構幾乎被固定雜訊覆蓋。反向模型要學的是每一小步如何去除這些擾動。",
-        ),
-    }
-    fallback = fallbacks.get(chapter.slug)
-    if fallback is None:
+    if chapter.interaction is None:
         return ""
-    title, explanation = fallback
+    title = str(chapter.interaction["title"])
+    explanation = str(chapter.interaction["fallback"])
+    title_id = f"static-lab-{chapter.slug}"
     return (
-        '<aside class="static-lab-fallback" aria-labelledby="static-lab-title">'
+        f'<aside class="static-lab-fallback" aria-labelledby="{html.escape(title_id)}">'
         '<p class="panel-kicker">互動視覺化的靜態解讀</p>'
-        f'<h2 id="static-lab-title">{html.escape(title)}</h2>'
+        f'<h2 id="{html.escape(title_id)}">{html.escape(title)}</h2>'
         f'<p>{html.escape(explanation)}</p>'
         '<p><a href="../">回到互動版操作並驗證你的預測</a></p>'
         '</aside>'
     )
+
+
+def inject_static_lab(chapter: Chapter, source_html: str) -> str:
+    fallback = render_static_lab(chapter)
+    if not fallback:
+        return source_html
+    soup = BeautifulSoup(source_html, "html.parser")
+    formulas = soup.select(".math-display")
+    index = int(chapter.interaction["formula_index"]) if chapter.interaction else 0
+    if index >= len(formulas):
+        raise SystemExit(f"Interaction target formula is missing: {chapter.slug} index {index}")
+    fragment = BeautifulSoup(fallback, "html.parser")
+    formulas[index].insert_after(fragment)
+    return str(soup)
 
 
 def render_static_chapters(chapters: list[Chapter]) -> None:
@@ -344,7 +356,9 @@ def render_static_chapters(chapters: list[Chapter]) -> None:
         shutil.rmtree(STATIC_CHAPTERS)
     STATIC_CHAPTERS.mkdir(parents=True)
     for chapter in chapters:
-        source_html = (SITE / chapter.html_path).read_text("utf-8")
+        source_html = inject_static_lab(
+            chapter, (SITE / chapter.html_path).read_text("utf-8")
+        )
         previous = chapters[chapter.order - 1] if chapter.order > 0 else None
         following = chapters[chapter.order + 1] if chapter.order + 1 < len(chapters) else None
         navigation: list[str] = []
@@ -375,7 +389,6 @@ def render_static_chapters(chapters: list[Chapter]) -> None:
                 '    <p>本頁是逐句校訂的繁中教學重編稿。它依官方章節主題重新組織，不是原書逐字轉錄。</p>',
                 f'    <p class="chapter-source">來源檔案：<code>{html.escape(chapter.source)}</code></p>',
                 f'    <nav class="static-nav" aria-label="章節導覽">{"".join(navigation)}</nav>',
-                f'    {render_static_lab(chapter)}',
                 f'    <article class="prose">{source_html}</article>',
                 f'    <nav class="static-nav" aria-label="章節導覽">{"".join(navigation)}</nav>',
                 "  </main>",
@@ -567,6 +580,14 @@ def build(source: Path) -> dict[str, Any]:
         else:
             converted = protect_and_convert(raw, converter)
         body_html = markdown_to_html(converted, item["title"])
+        interaction = item.get("interaction")
+        if interaction is not None:
+            formula_count = len(BeautifulSoup(body_html, "html.parser").select(".math-display"))
+            if interaction["formula_index"] >= formula_count:
+                raise SystemExit(
+                    f"Interaction target formula is missing: {item['slug']} "
+                    f"index {interaction['formula_index']} of {formula_count}"
+                )
         text = plain_text(body_html)
         references = select_references(item["topics"])
         for reference in references:
@@ -597,6 +618,7 @@ def build(source: Path) -> dict[str, Any]:
                 quiz=select_quiz(item["title"], text),
                 topics=list(item["topics"]),
                 references=references,
+                interaction=interaction.copy() if interaction else None,
                 word_count=word_count,
                 minutes=minutes,
                 editorial_status="sentence-reviewed",
@@ -680,6 +702,7 @@ def build(source: Path) -> dict[str, Any]:
         "chapters": len(chapters),
         "chapter_html_files": len(list(CHAPTER_HTML.glob("*.html"))),
         "static_chapter_pages": len(list(STATIC_CHAPTERS.glob("*.html"))),
+        "formula_interactions": sum(chapter.interaction is not None for chapter in chapters),
         "editorial_status": editorial["status"],
         "editorial_sentences_reviewed": editorial["sentences_reviewed"],
         "traditional_chinese_sentinel_hits": sentinel_hits,
