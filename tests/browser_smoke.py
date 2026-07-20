@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 from pathlib import Path
 
 from playwright.sync_api import Page, sync_playwright
@@ -94,11 +95,13 @@ def main() -> int:
         "console_errors": [],
     }
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            executable_path="/usr/bin/chromium",
-            headless=True,
-            args=["--no-sandbox", "--disable-dev-shm-usage"],
-        )
+        launch_options: dict[str, object] = {
+            "headless": True,
+            "args": ["--no-sandbox", "--disable-dev-shm-usage"],
+        }
+        if executable := os.environ.get("CHROMIUM_EXECUTABLE"):
+            launch_options["executable_path"] = executable
+        browser = p.chromium.launch(**launch_options)
 
         desktop = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = desktop.new_page()
@@ -117,7 +120,29 @@ def main() -> int:
         load_interactive(page, document)
         assert page.locator(".chapter-link").count() == 20
         assert "第 1 章" in page.locator("h1.lesson-title").inner_text()
+        assert page.locator("#lesson math").count() >= 1
+        assert page.locator('[data-lab="regression"]').count() == 1
+        page.locator("#regression-weight").evaluate(
+            "el => { el.value = '2'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
+        )
+        page.locator("#regression-bias").evaluate(
+            "el => { el.value = '1'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
+        )
+        assert page.locator("#regression-mse").inner_text() == "0.00"
+        assert "lab-solved" in (page.locator('[data-lab="regression"]').get_attribute("class") or "")
+        page.locator('a[href="#/chapter/self-attention"]').click()
+        page.wait_for_selector('[data-lab="attention"]')
+        assert page.locator(".attention-cell").count() == 16
+        page.locator("#attention-temp").evaluate(
+            "el => { el.value = '0.4'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
+        )
+        assert page.locator("#attention-temp-value").inner_text() == "0.4"
         page.locator('a[href="#/chapter/diffusion-models"]').click()
+        page.wait_for_selector('[data-lab="diffusion"]')
+        page.locator("#diffusion-step").evaluate(
+            "el => { el.value = '100'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
+        )
+        assert "-30.0 dB" in page.locator("#diffusion-snr").inner_text()
         page.wait_for_selector("text=雜訊預測器")
         lesson_text = page.locator("#lesson").inner_text()
         assert "演演算法" not in lesson_text
@@ -136,6 +161,8 @@ def main() -> int:
             "chapter_links": 20,
             "search": "pass",
             "progress": "pass",
+            "mathml": "pass",
+            "interactive_labs": 3,
             "screenshot": str(DESKTOP),
         }
         desktop.close()
@@ -147,10 +174,23 @@ def main() -> int:
         assert "open" in (page.locator("#sidebar").get_attribute("class") or "")
         page.locator('a[href="#/chapter/chatgpt-and-llms"]').click()
         page.wait_for_selector("text=檢索增強生成")
+        mobile_layout = page.evaluate("""() => {
+          const rect = document.querySelector('.lesson-hero').getBoundingClientRect();
+          return {
+            viewport: window.innerWidth,
+            scrollWidth: document.documentElement.scrollWidth,
+            heroLeft: rect.left,
+            heroRight: rect.right,
+          };
+        }""")
+        assert mobile_layout["scrollWidth"] <= mobile_layout["viewport"] + 1
+        assert mobile_layout["heroLeft"] >= 0
+        assert mobile_layout["heroRight"] <= mobile_layout["viewport"] + 1
         page.screenshot(path=str(MOBILE), full_page=True)
         results["mobile"] = {
             "status": "pass",
             "navigation": "pass",
+            "horizontal_overflow": "none",
             "screenshot": str(MOBILE),
         }
         mobile.close()
@@ -164,10 +204,14 @@ def main() -> int:
         page.set_content((SITE / href).read_text("utf-8"), wait_until="load")
         assert "第 1 章" in page.locator("main h1").inner_text()
         assert page.locator("article.prose").count() == 1
+        assert page.locator(".static-lab-fallback").count() == 1
+        assert page.locator("math").count() >= 1
         results["no_javascript"] = {
             "status": "pass",
             "chapter_links": 20,
             "static_chapter": "pass",
+            "mathml": "pass",
+            "static_lab_fallback": "pass",
         }
         nojs.close()
         browser.close()

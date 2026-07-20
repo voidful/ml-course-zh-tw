@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0",
-  "review_date": "2026-07-20",
+  "review_date": "2026-07-21",
   "scope": "逐句檢查 content/ 中全部 20 章繁中教學重編稿",
   "reviewer": "GPT-5.6 Pro 編輯校訂",
   "independent_human_review": false,
   "complete_book_page_alignment": false,
   "status": "pass",
   "chapters": 20,
-  "sentences_reviewed": 804,
+  "sentences_reviewed": 858,
   "chapter_files": {
-    "01-machine-learning-foundations.md": "67e79d30d297a9cc5e65ecdd32b51276d60abb4ed933b00c5f2547dfc7bc1986",
+    "01-machine-learning-foundations.md": "6038782bc5b99c816a7c9c518deb234f27bc183ccaab94e5680c8709a6ab4f8e",
     "02-practical-methodology.md": "74a8f6de1d8cceeaded347edd80c0312ed1037d244934cc8839ed47a228c6a16",
     "03-deep-learning-foundations.md": "88310ad6ff65d39cf321e00eb20a85bf9e9e7497f3f4a262ffec7e522f3f037b",
     "04-convolutional-neural-networks.md": "bef4f6de7a99865496133fc7ecfa7ba2884d75ffc9531a6b50fe4e9bce6ec8f5",
     "05-recurrent-neural-networks.md": "4bbdd408c3b974962b8558e59ffb4f056665279dee74207a3cba46b2522ccdac",
-    "06-self-attention.md": "9e7119b1f55e5962d95abb587af909f7faa447025f760e0035b8d50136a29b9d",
+    "06-self-attention.md": "a8ed1bd36903faa16a53ed699c473f10c01c76768158b3b462ce5b21b7da80da",
     "07-transformer.md": "6a1e39cd4149aff585a52a0f7f8c089c91691632293fb4e1fb55b9ab7222db61",
     "08-generative-models-and-gan.md": "3ee9e3d862f0da35091de37f25c4781da29c608d68623bee8d8ee7c9b7edd80b",
-    "09-diffusion-models.md": "e1eb2eb320e3f43f71d8c7f364ce013c283c3051d77c9f063810d7e97c9e0af3",
+    "09-diffusion-models.md": "987834cfb2b7797b65931a51cb59e8aaccd24942004ab5518bcd19a102d03709",
     "10-self-supervised-learning.md": "19866d18cebd97efaebcbe1f951999b82d55be949f175f65cf49f345f8cac520",
     "11-autoencoders.md": "4c3bd9fc4def8f5a3742178f7418d86e7c529dcc75ce745590e5c108aba97638",
     "12-adversarial-attacks.md": "573d76271b6801012f4fc50f4fb8a438d289149801857cc68c57ed8c21bbcc94",
@@ -27,8 +27,8 @@
     "16-continual-learning.md": "a4117a600afe3fac4d4c671f1b585be466c1446e2eb0090ff8c10a2e4e7d7226",
     "17-model-compression.md": "a5afe1110282c35b631893ebf9a9555ba89f224be3bd9051a62d99d06350324b",
     "18-explainable-machine-learning.md": "f8a837b8ff8f15fe83a6508f1ed2886ef43ef2752dc1646549e33297bb2cd48f",
-    "19-chatgpt-and-llms.md": "8d6e5034ff581e56c6adb1d2ec2f89c6a1f202786fa05b160b0af0620b632e50",
-    "20-paper-reading-lab.md": "1aea3e5f36668e277fd9c18b7c091847def9bcf4eb62beff545a733cd4e32e1a"
+    "19-chatgpt-and-llms.md": "e8f0a2fe360909d5fd56e5df28aed6ac710d331bb04f4fe1170f6e53fdd77d0e",
+    "20-paper-reading-lab.md": "0af22871dcc0dee5cb991d1e128a8ac8142637f5b04e7cf7a17b79b7a1113096"
   },
   "errors": 0,
   "warnings": 0,
@@ -66,7 +66,91 @@
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
       "line": 7,
-      "sentence_sha256": "e827ccc3a1171b685f2781144ac7c64fe181d3453bb5c431a8fe602bfc787fd5",
+      "sentence_sha256": "0640edf88caedb70f800f25899f08c62ba194b613d11ecd58282448155f8c47f",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "假設你要預測明天的 PM2.5。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 7,
+      "sentence_sha256": "ed80d3700ab5ebe3b79d0d895b05601afc5a38d9c8e5afce4b749ebfd41ab966",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "你可能先寫規則：風速高就降低預測，濕度高就提高預測。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 7,
+      "sentence_sha256": "1df72dcb1ee9759d92f319c606470506d70a79f60af74c4693746f53c9490ebb",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "但規則一多，例外會跟著變多；一個條件修好，另一個地區又壞掉。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 7,
+      "sentence_sha256": "da90f403e64820bf71a3ab144b6e90f1357072fa103d633768668f3f4e42908e",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "怎麼辦呢？"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 9,
+      "sentence_sha256": "6e4689059ec0064cf4d7d03cacc1e8a6495c61d9a860027bd7d62fbe19fc6045",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "機器學習的第一個轉彎，是不再手寫每一條規則，而是寫一個「可調整的規則家族」，再讓資料決定其中的數字。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 9,
+      "sentence_sha256": "1fce81e9a4496f7c35e6e2207287600a821d748a28602a323ddbfa2c3c2793e3",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "本章的 punchline 是：**模型不是答案，模型是你允許訓練程序找答案的範圍。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 13,
+      "sentence_sha256": "5156ec603156a37696337396a710519ec77d1454fe141a909e561578083e5be7",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -79,8 +163,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 7,
-      "sentence_sha256": "45f7e5eea5dc8d25858a4405166561f6d176c5ed6decc7aafabe714c1054dd34",
+      "line": 13,
+      "sentence_sha256": "6d67df8d82cd39fe5df4f8e73bf6f80f7860b93137fb7b8d2b3c2212fed148e6",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -93,8 +177,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 11,
-      "sentence_sha256": "f423fc5b91984461f99446154e2bb9c767d998a5ce5b07c2cad394b09b3c0e03",
+      "line": 17,
+      "sentence_sha256": "b5b9d998d7f2b4b7cfb0ba4d33cf9faaa84e86a5daac6bc5d67cebe3d8be1e88",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -107,8 +191,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 11,
-      "sentence_sha256": "6f4d8a5fee852682bed01949d060a9eff66a3b2397dd6fbdfabde91435e89c67",
+      "line": 17,
+      "sentence_sha256": "d883f49557be9e0025f823c6af9b8942d0eb2cc02a21291567b2a4a128e8a252",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -121,8 +205,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 11,
-      "sentence_sha256": "628479c5dbc397a871c6275d7f052910b8a01cc13d340cc479a08b2266079978",
+      "line": 17,
+      "sentence_sha256": "15ff0221844d29c5b7b8561321f5623b53f36c604513c995fa0c884ceffc4419",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -135,8 +219,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 13,
-      "sentence_sha256": "311305d0a8b3fd74d04820f4bfb70e374d95463f1a8545cb763f45d607cdea80",
+      "line": 19,
+      "sentence_sha256": "4ef1e7ebcaaf46b86b2a99c21ce476add6dce25b57f96d05e1d580cd14674638",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -149,8 +233,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 19,
-      "sentence_sha256": "fe4424ec5fc56deff715fcfc0333fdfefb4a96d5d8885e2fdc550a0bf8333c88",
+      "line": 25,
+      "sentence_sha256": "77aa146dfc44f39663bb188f639b3171765fac9d7497107fa64279dd696f6be2",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -163,8 +247,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 19,
-      "sentence_sha256": "65c2ce156f49aa78ac3c7fe52bc1fa5f93dbbde0ea19237e762b74209836d136",
+      "line": 25,
+      "sentence_sha256": "7e442078f8872cda68345164441745a9d05f962f9a5e57d99a1c047ac1720481",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -177,8 +261,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 19,
-      "sentence_sha256": "a66d6cd75c18a6014179d64b33db2e2cdb6d1fbac9d3a2244fcfdf097bfe3217",
+      "line": 25,
+      "sentence_sha256": "41dc13efbec87e35abfa7b552729320b693b48d6876eba1857c80654598af5fd",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -191,8 +275,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 23,
-      "sentence_sha256": "4d9acf777c9f0e97f553efc3e8b855a51fc7aa9dfbea0fe4cf3b05c7ac544bda",
+      "line": 29,
+      "sentence_sha256": "75c766f0e151a74fe39dc63dbe4a1f8df5bbb8d8dd98787b36a3b4a1ff208a8c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -205,8 +289,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 23,
-      "sentence_sha256": "ad6eb0bd301b8e8da4b32f4b25cb66882d2a8697318ecb093ea3e323b684117a",
+      "line": 29,
+      "sentence_sha256": "cc61f4cdd3b63deb9b642d0eb9c8713d377777668c3fc4f17ee56141a0ee2fe9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -219,8 +303,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 23,
-      "sentence_sha256": "cf60528b001d290183afe72ee796831e585904c94135b619d1a5dc50e552dc37",
+      "line": 29,
+      "sentence_sha256": "c5bfed0c9c14e7b86077412bf8a5d1973fb39cb861693f9669d707a2698e5f2a",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -233,8 +317,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 23,
-      "sentence_sha256": "a282e74c58a1f20807cfdecade6202d437c2444d8c348009e8cf6cd3345bd996",
+      "line": 29,
+      "sentence_sha256": "b00e16268d12c626dcce408875849e3311af97520fbdcdcb3845a14328d232d9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -247,8 +331,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 23,
-      "sentence_sha256": "755b3cea7ac266d2e6af6111059af7ec570430228f924f1d0e2a81b1f25bbbeb",
+      "line": 29,
+      "sentence_sha256": "a1033390ef9c2371367594b8a187422faf5a25ed4afacbb774f285e97257674f",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -261,8 +345,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 23,
-      "sentence_sha256": "1a7ec30d3b62e5b9b8851d15dab89f2a1f07e06d710c564e8b728f31e2a0fb5c",
+      "line": 29,
+      "sentence_sha256": "1571b03770ec35ee8c51f295e250416d66c64d1e86a5aa13819c12ad8fe2bb59",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -275,8 +359,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 25,
-      "sentence_sha256": "3c64e0f960320629e6374464f62fa67bccc64b0a56c5d48b179668f4391e0874",
+      "line": 31,
+      "sentence_sha256": "9ffc6330353aa57a2302672937c54f7ca9ecb9827825f857106a82608599c313",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -289,8 +373,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 31,
-      "sentence_sha256": "3c0af4af7d40d392993ffdbb552de536c9a72eb2995576cf5739f12326ad69f2",
+      "line": 37,
+      "sentence_sha256": "459ede56c662a63d2c62319a21f4a5708939aa4bc62f44bbe9b5c35a24ddaba5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -303,8 +387,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 31,
-      "sentence_sha256": "03c7bd7c01074d1226663bf9ae14a97c11be7d4c002bc763a134d6b3bde81b7e",
+      "line": 37,
+      "sentence_sha256": "6d45b10ad8dd348958eb7a66545ccd927c3d7d4c1f1f9cdd4dc09b3c1253b625",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -317,8 +401,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 31,
-      "sentence_sha256": "f770002cd71a3746ff47beee1b05bd131589c076e592f38a797aeb942260798e",
+      "line": 37,
+      "sentence_sha256": "30375974372974ce73f6ccbd4d9c02c84b6446401f9c5dd7306b20d6df5256d8",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -331,8 +415,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 35,
-      "sentence_sha256": "fb73119560adc6efc0b27611c0c51eef647502efe56a214a78797f8525f8a496",
+      "line": 41,
+      "sentence_sha256": "aee2771cba686528aa2aaec9d335acf821b68f54031325c46ce1361ecdc94e64",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -345,8 +429,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 35,
-      "sentence_sha256": "0554bce091d49395225278ba79fbc83ca72e9b4b07a50da8c0186bd22a93d3b5",
+      "line": 41,
+      "sentence_sha256": "b2bf369aff0d82982650dcd1355c9a4f75a97c0716b1cfbbc879108ab417ae22",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -359,8 +443,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 35,
-      "sentence_sha256": "d44d1a03d6d5b7e3bf440f06ada4ce7b91b6a5b5e583c385841dccc5601dbb2c",
+      "line": 41,
+      "sentence_sha256": "c7f228e5052977c6890c178b7d1d3a2604c9b9cab4ec58c2c4b1659fa60c3e51",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -373,8 +457,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 37,
-      "sentence_sha256": "18f42c86391615a13f0781d92a8a73812b18d5e09a5a8e11061d92ef51020d8d",
+      "line": 43,
+      "sentence_sha256": "b12c0dbb674e9bad640fbcd9fb6f6345a21bdf10855867efd4a905542fa0809f",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -387,8 +471,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 37,
-      "sentence_sha256": "12b3d6d650b9dc680e2087b0c06da348a7d42996f21c9c1403f3ee8ca1d78327",
+      "line": 43,
+      "sentence_sha256": "127aa81ac6ab75ced40372bf1e736d6345acf513fd9f0c810fa16b6e414b1bea",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -401,8 +485,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 37,
-      "sentence_sha256": "11f1f606f1291166b15d4af988c774ea9657616dea7c8049c5a8ff6a9ac0cd44",
+      "line": 43,
+      "sentence_sha256": "6870f4f03314de7aabbb18c54e8a7b7f7254d672fd84c279dfb77e531e45beab",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -415,8 +499,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 41,
-      "sentence_sha256": "ea4e910e35551cd4f2e33a1b436ea9afa7bbf1993e58050e61d7db2af331a03d",
+      "line": 47,
+      "sentence_sha256": "af297f03b1731ffb8db3080ef336ee1bfaaf8dcff08c3008455f79aebb42d564",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -429,8 +513,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 41,
-      "sentence_sha256": "dad4d0b4980dca2fb4435426114732ca093f5786b2c3d27ad67301ff3430d995",
+      "line": 47,
+      "sentence_sha256": "9cc6a81d2526615eab84212c4617b25ecf5a78cc643eadd9e84709d7c76b6289",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -443,8 +527,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 41,
-      "sentence_sha256": "ebd6902379332854b05716d21bf35d61930dc0a009bcd881123371d3ac0f3aa9",
+      "line": 47,
+      "sentence_sha256": "d03e05d8be01d574d335173b26478d2423b46609f68ec20e057e34f339cc5327",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -457,8 +541,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 41,
-      "sentence_sha256": "31d4181a5af9fdfaf7d8f87ddc970d7af8ce1877848fdc9874a23952f2962a4d",
+      "line": 47,
+      "sentence_sha256": "c0deaae2302e0b291e1789a4e5fd1545f543cabc1e9453dc5adfe8bf8d54387f",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -471,8 +555,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 43,
-      "sentence_sha256": "5090532484b44943f9f9d1ff40de3224c89d1ffe128f7503b9d0174e7f1825bb",
+      "line": 49,
+      "sentence_sha256": "4e4b7049f0990c56316ce6e03346fcd9ed427e5cf30c4effe827d79f5daeaad0",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -485,8 +569,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 47,
-      "sentence_sha256": "1aa9e0f3bf86a249a926283fd1a7c91217a98735067decb7f334df23f468fe29",
+      "line": 53,
+      "sentence_sha256": "fa9795a362da68c63536152c8042f69e79eb1d0cc278c7325c6544c27b26d40c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -499,8 +583,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 47,
-      "sentence_sha256": "e1fa86de6bec65a1506899fd48ec53c6d312f4b22a8908769a92c58c45ded117",
+      "line": 53,
+      "sentence_sha256": "7c5830d51e76eeaec93d8c0ceafde6ce0a048d6aa5f93a1e6121dd58c861a04e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -513,8 +597,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 47,
-      "sentence_sha256": "dca610cf7a4260536cf55a9e7a3ad5a09851dfd3920af1a2f64e1f74b44c6a38",
+      "line": 53,
+      "sentence_sha256": "89a97c671e858da6e1a3e014b5f971de939cd9dfea4c259af542b87d8f56d861",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -527,8 +611,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 49,
-      "sentence_sha256": "41e454032f15d0062395d96be61adac0e7ea55f6dc7d9f7abb40b802548ae0e0",
+      "line": 55,
+      "sentence_sha256": "90543f5d80d7a5d67049d91001f7757481ec61494f007957007973bb7f242165",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -541,8 +625,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 49,
-      "sentence_sha256": "bc00074959617e80a3cd143fa38263f57c6e0c8e06f3b82e41276e16f6345c40",
+      "line": 55,
+      "sentence_sha256": "ca80dc0bcecc364d9600cf81bf405e94d435248c2a2dca33cd7c61e16a5d82eb",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -555,8 +639,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 49,
-      "sentence_sha256": "cf09f4942afb28f5b73a4b3c5f2a19f85b060ede720e74b62f00e70179241dff",
+      "line": 55,
+      "sentence_sha256": "521a712cb3e47ac26ce9d3c80f8d1d379af9cbb8983d92f52a3095a60994a341",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -569,8 +653,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 53,
-      "sentence_sha256": "e922c6d03d0feedaa35424a26e5db277a07a4a06c804a3dc75cb09ae4ded2a9f",
+      "line": 59,
+      "sentence_sha256": "71b00b5dc6d5738586c7ea0a48b9b4d17ddc02c61166ec0578e18444716eae73",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -583,8 +667,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 53,
-      "sentence_sha256": "8d34f4d4cf569b969c5edaefb8fe1fccbb6afb50a232abd668e8845b13927c2c",
+      "line": 59,
+      "sentence_sha256": "bce3db1a9b99c5087e3d8ada4b839c0709c15b21f57f5ee6b1c858a886893774",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -597,8 +681,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 53,
-      "sentence_sha256": "d89ac1a367259b751db9c14c74216be9e419e00b1304dd6d440eedaec4145143",
+      "line": 59,
+      "sentence_sha256": "8fd427c288eeaafd0f447c0ee92f2081052847e1782fa03ecf60909d7646d2d8",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -611,8 +695,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 55,
-      "sentence_sha256": "c705c2545624e01fba3d93878942d5e228a5ae4a46938e89d9c0c560b69bd5e8",
+      "line": 61,
+      "sentence_sha256": "5c84645f2a7377d09b8271f16ea65c01e0d82f4ccc65f8d47ffe37b6ab122cfc",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -625,8 +709,8 @@
     {
       "chapter": 1,
       "file": "01-machine-learning-foundations.md",
-      "line": 55,
-      "sentence_sha256": "69478d0d69d89149ea0ef6d673d8f2b24d52125d23a4d1c9a3593d140dffbb5b",
+      "line": 61,
+      "sentence_sha256": "ea0072bd1a3763a4c766c1060624c0dde6645cfde7543fcd15f7fa6874948bbe",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -635,6 +719,48 @@
         "source-boundary"
       ],
       "text": "你若無法用具體數字走完模型，就很難在程式出錯時判斷錯誤發生在哪一層。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 65,
+      "sentence_sha256": "7c17d9e97be776544525560ac5bebeb2da4eddc4985b0381e08a411549fb809f",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "遇到任何新模型時，先不要被名字囇到。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 65,
+      "sentence_sha256": "b875a9b7319f1abb2477f0ec8fe37d91a1cc905b210c18557432c48273042819",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "只問四件事：輸入是什麼、可調參數是什麼、損失怎麼定義、未見資料怎麼測。"
+    },
+    {
+      "chapter": 1,
+      "file": "01-machine-learning-foundations.md",
+      "line": 65,
+      "sentence_sha256": "c8f2552fbb1e0fbaecfb54e82caaf2a633d2334f4a365b66881352bd9307143d",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "這四題答得出來，神祕的模型名稱就會變回一個可檢查的函式，就這樣而已。"
     },
     {
       "chapter": 2,
@@ -2866,7 +2992,105 @@
       "chapter": 6,
       "file": "06-self-attention.md",
       "line": 7,
-      "sentence_sha256": "1fc1fd48ab7341c38f244413336037b23191684ea639ea4e368a5fe9dee08af6",
+      "sentence_sha256": "ad83cab69cc48cc6f8b9bd75cf53782c97c087f72ab7c9ba293cc281523e9125",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "假設句子很長，第一個詞要把資訊傳到最後一個詞。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 7,
+      "sentence_sha256": "02edf04891516816242a69dc16e3649e189481acf80cf8461721c373d6822fc6",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "RNN 的直覺做法是像傳話遊戲，一個位置傳給下一個位置。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 7,
+      "sentence_sha256": "6931ed03a1efc78bd24d44ce67d77ab6391cbc350cdd2ba52432babeb56199e3",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "問題是路徑越長，中間狀態就越容易壓縮或改寫資訊。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 9,
+      "sentence_sha256": "b38fd36e6b6385a10dce2830fdc2959685185c6e5d16295cbd3e9cc3bb7e3a49",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "一個自然的反問是：為什麼不讓每個位置直接去問其他位置？"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 9,
+      "sentence_sha256": "e51279d527e828c32cd75771571f52075f2d8d8aa6bfe89f20270c7620d69b63",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "這就產生了 attention 的基本形狀。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 9,
+      "sentence_sha256": "8ee5e5561e4fb51b473ea497597dad22a18f5b108eb29693854315f5e6802cb7",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "Query 像目前的問題，Key 像每筆資料的索引，Value 才是真正要取回的內容。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 9,
+      "sentence_sha256": "769b834a56cba23ec1fe7234c30e9f0067eefca22c718eeaf027fbbdc0e86329",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "本章的 punchline 是：**attention 不是在挑一個答案，而是先算「每個答案應該混多少」。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 13,
+      "sentence_sha256": "880c1687f8383e03bfdfdd49c60ff0a116258eb0e30a8bed9a3f4a6a1b9db7be",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2879,8 +3103,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 7,
-      "sentence_sha256": "6b8b3636f9c44c528402ad402737bfc50ad1062e01e2bde570a7a62ef00d2147",
+      "line": 13,
+      "sentence_sha256": "ce57aaa609d5a60779d4fcbbfe7c975fb333c80e7c349916c563477394f6d951",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2893,8 +3117,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 7,
-      "sentence_sha256": "4b50134ebc68a67cf8c1db1633eabf19359459ef6b49974452d7aecbf42633bb",
+      "line": 13,
+      "sentence_sha256": "4e44ac603c896f833afaa8fb3b0c4f3acd9a5e0e2014d1da9b7249718c182349",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2907,8 +3131,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 9,
-      "sentence_sha256": "70f21e1bcdb06eead7b74620be1414ab48125c4d86dcd6cb0cf1ee4e73adbe3b",
+      "line": 15,
+      "sentence_sha256": "67ddbb706d376b5270ba316db04266a7982c655cc6da16805561a647db54539f",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2921,8 +3145,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 9,
-      "sentence_sha256": "0bfd9239831852827f123456a81e6a6a2e8ae4891c1693f4952e6ae85882b7a9",
+      "line": 15,
+      "sentence_sha256": "daa8f42e16a68be8f3d1112662419b38ccb21bdfd1ddb97b37ddbedee6f19343",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2935,8 +3159,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 9,
-      "sentence_sha256": "fdb4042f6d9ecaf650f811c66fc1ba47b9640144f127b510600db5bd4c2219cc",
+      "line": 15,
+      "sentence_sha256": "f9a648fc6a2af0d33c364dab0271f16b5ef47bc98fa89b5967698e7afa8f88a6",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2949,8 +3173,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 13,
-      "sentence_sha256": "bdedb4dabee80196f1f766b142016626c8375e2f47b1855815421d516764becb",
+      "line": 19,
+      "sentence_sha256": "22bb53cf5f2f3960f88ce497734af1374dd879de076b5d39af3107be2a11588a",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2963,8 +3187,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 19,
-      "sentence_sha256": "53c6079a97f982bfaf0423e2ecadc43d249a7a4941f8661315c6db7d7d1fcd47",
+      "line": 25,
+      "sentence_sha256": "a4f1973470fe953c09dd2117bd93af78a3cb11008ddce667c699633d66529fa3",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2977,8 +3201,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 25,
-      "sentence_sha256": "eb1002be0501c9e0c7886683c104f2e1205d55f48c3e317451d993e2d7b8e005",
+      "line": 31,
+      "sentence_sha256": "0234f3e3d0f6a574ad7fb946ba4b05379a3859fe79e5d1439f608fa4077abbf0",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -2991,8 +3215,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 25,
-      "sentence_sha256": "c73e13db8f81e1d300a9d2ebd1005ef9915e14a95328ebf6dc8d248205766d68",
+      "line": 31,
+      "sentence_sha256": "85803c033a9da748b7dc1caa95c47cc4fa35beda66bf9282f966c265bb181cb3",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3005,8 +3229,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 25,
-      "sentence_sha256": "8d90ddd951e030a3fa1f234709b7c3fc51099777db66fe7e86f4e139dd72ac18",
+      "line": 31,
+      "sentence_sha256": "35ecbd5ad7671340e9f9daf6cc2c38241f19d5803425137b2c0bac28f6327f77",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3019,8 +3243,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 29,
-      "sentence_sha256": "e21bd6beb915746101fc390b3cd3ad379e4c4143b171e3100f95fc369178c0a0",
+      "line": 35,
+      "sentence_sha256": "e9efc1d2064805cd718a8342c5b3bbc4e3f77bdf58ce74fbcfed1cf160eb027e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3033,8 +3257,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 29,
-      "sentence_sha256": "9f35ee2f2356896e3b4ca620a1dbf07cd45d22a34a357db38a1a86b24aca8bc0",
+      "line": 35,
+      "sentence_sha256": "7816e01ad53954b552dced5196fadfedca21db01667664de1ff9e7a5c02fc5cc",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3047,8 +3271,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 31,
-      "sentence_sha256": "89a6a618ac10fac3308c5dcb39b3be9586d6eb17423b6b2d5fa2683fd942203e",
+      "line": 37,
+      "sentence_sha256": "21d86f2bed3fe2dc27a745ea00acf7f7f0f702b02e0162bbccd6ac794a614c1c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3061,8 +3285,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 31,
-      "sentence_sha256": "89ec2ce46531aa3bbb29beb7fd2b59ad181b4f8727a4340a5e2add90547fd4fa",
+      "line": 37,
+      "sentence_sha256": "d40620707bab8b82c083e4c2458c42d908ae698bee07367fb1a921955e768395",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3075,8 +3299,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 35,
-      "sentence_sha256": "36579b25b6048a89d3d8f4d26f1023f8bb28f9c6389021f73dd18bf619e1dff9",
+      "line": 41,
+      "sentence_sha256": "3ad7f29840a5f0c877fb029e1c671266a7a105f1c55692eb6ea0b63c34309be9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3089,8 +3313,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 35,
-      "sentence_sha256": "9ba3383e99f58a8e00aca309525a06f9d78f3b046480f1711e32e4ee04f084e1",
+      "line": 41,
+      "sentence_sha256": "e66bd30c2eefdc8f0cb3b26c9823f0686a31c373ac889acab74a5bca1e5d7202",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3103,8 +3327,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 37,
-      "sentence_sha256": "faf271b2935d2b743fb378a1ea54e5adf952cde333f16caf0cb1234515b9cc46",
+      "line": 43,
+      "sentence_sha256": "9df1c220f2ddbae79958307a81f3e91e554bc2b41a2b77b7756f4e7427d2d2b5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3117,8 +3341,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 37,
-      "sentence_sha256": "18aeb648be7a422660f77482d70c68cd8be070fd7de412f27063d96ccef811bb",
+      "line": 43,
+      "sentence_sha256": "6d9f35ad11833f7d26b0ead2a876276d2034ff1462cc454fd5762fb70699f843",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3131,8 +3355,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 41,
-      "sentence_sha256": "a8e61986f44e1f03bc64e032321ef11421b0defec67bfe54e76cdb4737815a64",
+      "line": 47,
+      "sentence_sha256": "e9810a19e0ef4aaa52ba1bb31f095e047993af69a544d5fb0f6572e91b81a940",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3145,8 +3369,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 41,
-      "sentence_sha256": "81d83f1494c19510d203eb1ca416e49927be8fe70a9cbf907ac54c55c6a67245",
+      "line": 47,
+      "sentence_sha256": "591c114da2ab04aae0b824f122df39a42baeccaa50eb03d3d5877cef208a43c3",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3159,8 +3383,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 41,
-      "sentence_sha256": "013a26f39ac3eb77154b31504e2afee4e92baa0e498592ff2d47cff34e5f5898",
+      "line": 47,
+      "sentence_sha256": "fea6dd8f379a597661b4be0d2efdbab3f8813e9f04ad64382ce61e83e7f6157c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3173,8 +3397,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 43,
-      "sentence_sha256": "f2a18f027ab4909ab564ff2ae29f77f822fb41db303fafcfb336c704a9b94f50",
+      "line": 49,
+      "sentence_sha256": "71bac13ad9cfaae17187cccfc03f4c951ee48de8c0d4ce49da7aba5d91c1be3c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3187,8 +3411,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 43,
-      "sentence_sha256": "8858c135f7fe31a6f54637e206a9e8f28fb17773ee7540a24f052dc416fc6e3e",
+      "line": 49,
+      "sentence_sha256": "69012bb2e17654dd5d5601f8f226c03e85f0a74aeb75b0106841f7c6d6c5824b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3201,8 +3425,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 47,
-      "sentence_sha256": "5083982e6fe8cba47c241c43b6f5d07a296c89225c20dfc13bc317c6a65e0c7d",
+      "line": 53,
+      "sentence_sha256": "5de4f5a21bc27e73b08d618b67b914ba701b6528aebdbbcae451329bc77eabed",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3215,8 +3439,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 47,
-      "sentence_sha256": "db3b6be919e40d9834baeb25223d733b4edf0547aea6678a38d1292805859ffd",
+      "line": 53,
+      "sentence_sha256": "8c610eab0445fa1975f6333a00cda44d663832f1619f9aae5dcc5a2140fa6a91",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3229,8 +3453,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 49,
-      "sentence_sha256": "eba3369637aad75237150f41dc5695987135e420c5e59f876a7f9afd40f64bb8",
+      "line": 55,
+      "sentence_sha256": "3d50d0570e149be21727b1b0aba55bdc12918b0b5b9c21ee1c649ab32f9466f5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3243,8 +3467,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 49,
-      "sentence_sha256": "f652401021855cf2efff767d993b9a8b0687ede50d88b1b956f06e310ade34e3",
+      "line": 55,
+      "sentence_sha256": "2f735a3abd42a87ebe89863552f92be267994a3531471c3f3db0645ed4169c1d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3257,8 +3481,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 53,
-      "sentence_sha256": "e86b9ff73ec81bd20d56a7574c9eb4d510c0f9c6aee886477ed54edf45018c43",
+      "line": 59,
+      "sentence_sha256": "062977142e1968a949b0d00a4ab2939ec2d548c1e2fb716c589fdaa0ef4cceb1",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3271,8 +3495,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 53,
-      "sentence_sha256": "6b20bbdf37ee21e286c3aa15b910103b1e16f262a6427fafa07cfe2bf7b28650",
+      "line": 59,
+      "sentence_sha256": "c7c4927f9f1d8946b9fab6cdc279b150165af7da1a76bd06eae4cba006a8853c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3285,8 +3509,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 53,
-      "sentence_sha256": "99860138fb77c5403c22fc11220380d8d3028282a99e292374f0e59a6a3336fe",
+      "line": 59,
+      "sentence_sha256": "612d4e6ce00bfb71d4dcecaf488938822e147bbcc7b489bd7fdd5211439578fc",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3299,8 +3523,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 55,
-      "sentence_sha256": "7724f87e724ab54961e43fdb02803d6b59b1f7abbc9e591bcf21c201c35a04d6",
+      "line": 61,
+      "sentence_sha256": "349d7d8bf2845cba289dee58da1284351a183397a9e5e1c285cf0e4a0e36eee6",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3313,8 +3537,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 55,
-      "sentence_sha256": "282249b88e952e577fc09131f570ab465d5680054836ae12a6fbeff77ae92393",
+      "line": 61,
+      "sentence_sha256": "057ea3267b6506b8c4bbb24a7540205d8cef3d772daddc7809b8dc63ad412d4b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3327,8 +3551,8 @@
     {
       "chapter": 6,
       "file": "06-self-attention.md",
-      "line": 55,
-      "sentence_sha256": "8dac91fe528fb0f82a03d7387dc70cec2e7e8b86e20b520014bef87e15b4adcb",
+      "line": 61,
+      "sentence_sha256": "03231b11e7d82c00d9ef54b8bbd4334e93f373fca63c4561cec56e4a20375e16",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -3337,6 +3561,48 @@
         "source-boundary"
       ],
       "text": "它不是把注意力矩陣改成稀疏近似。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 65,
+      "sentence_sha256": "7de6d657bb5fed1221f2976678f7a322a9adc6b0dd50beb5941e61e709798212",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "在互動熱圖中把 softmax 溫度調低前，先預測權重會變得更平均還是更集中。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 65,
+      "sentence_sha256": "e5de83caaec0d0cedc8557909b86d581daa946040e307d207633b26235e127ea",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "接著比較最大權重與分布熵。"
+    },
+    {
+      "chapter": 6,
+      "file": "06-self-attention.md",
+      "line": 65,
+      "sentence_sha256": "2047f5958f6a0d67c0f2e5a2de64610cbc088c9b35518461753142cde596c82a",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "你看到的改變來自同一組 logit 的縮放，不是模型突然換了知識。"
     },
     {
       "chapter": 7,
@@ -4532,7 +4798,77 @@
       "chapter": 9,
       "file": "09-diffusion-models.md",
       "line": 7,
-      "sentence_sha256": "3d7307010325b50db864fce90f8fdbe1de812821d9b56f0b55c6b10e75f74deb",
+      "sentence_sha256": "a99a1ad5416331957777240c9d10a33dacb3e6ff2829d97367f8dc8ccc2fdcbb",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "如果要模型從一團雜訊直接猜出完整影像，它一次就得決定物體、幾何、紋理與光線。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 7,
+      "sentence_sha256": "3187ae4179e59e62b9bb2ef75974d1cd37f8ff853d6a7180b89d64abd0717647",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "這像是要人從「滿屏雪花」直接畫出一張照片，中間沒有任何可修正的機會。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 9,
+      "sentence_sha256": "74a5ce21519abb223dde68a49e5578f9f81ad84bfd1e4d3983a976d3d9901b32",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "擴散模型的發明路徑是把這個大跳躍拆成很多小步驟。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 9,
+      "sentence_sha256": "81a5c6e83bacc7f675206dd39bba7b78bbba67b2ebc2727fd865ecf6ee2a4828",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "每一步都只回答：「現在的樣本應該往哪裡修一點？"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 9,
+      "sentence_sha256": "2d13f0087f8b836d38c407defbb7ed2fe39e0ad0616250750e7e6bc3f4ccc209",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "」本章的 punchline 是：**擴散模型不是很會一次猜對，而是把一個很難的猜測拆成許多個比較簡單的修正。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 13,
+      "sentence_sha256": "342634d4fa2451ae0c116250274cf4bd32c41ebfe77e625c4e8c0381e74e268a",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4545,8 +4881,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 7,
-      "sentence_sha256": "2eb30d9dfac523e2c714e7b4456b143766569bbbb73da848d4898213e0d7822f",
+      "line": 13,
+      "sentence_sha256": "0993f8ad2de23b23b5ec1eb44b5c820d2401327b7e27958cfd010b998fa4902e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4559,8 +4895,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 7,
-      "sentence_sha256": "488af8f245396b7003041fe6a73e88d8bff3cb6e702ba51a100335d72ebfe0ef",
+      "line": 13,
+      "sentence_sha256": "355c374599ebb9f5cd425d9bc793c41e351fe5ce6af47e02f0991f24fa474c31",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4573,8 +4909,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 9,
-      "sentence_sha256": "26130c1262f4dfd9585cd9e1fa5e29277c7ee1fbc1112dc6b5e4ca26f3f83480",
+      "line": 15,
+      "sentence_sha256": "7f1c53ea28a15bde42cf802a24ffe679b87e0af8530f506d6452eeaa6a34a493",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4587,8 +4923,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 9,
-      "sentence_sha256": "65eea0e3c3b2b2b809989e9ec6c69bc17ecbbea4acdc2dd0259430ad699a4d49",
+      "line": 15,
+      "sentence_sha256": "eea2fab0bf26be8e3d9bad21b9d8e6c5779c4324d1c2ce8c388c3e752f4e43e0",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4601,8 +4937,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 13,
-      "sentence_sha256": "1b08e794d30bbad24c66088e41a3d19d6f8fe54832271a9f0228abd9681f7560",
+      "line": 19,
+      "sentence_sha256": "df6b2eade04745663fe3439562354661651e7a91c30fe73bc7e02a5e64ae258a",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4615,8 +4951,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 19,
-      "sentence_sha256": "7e4ffeb9ee0a5420b1c5b4c4e5652dd6188f01dcf415d580c5e60633b55f122e",
+      "line": 25,
+      "sentence_sha256": "27544126fc906fc8c60ae20944d89d2bdb6d6a87d9aba447583b89bd9c5dbf13",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4629,8 +4965,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 19,
-      "sentence_sha256": "f3e31b9abb1834f77ec9707e19739cfd532a4867993fc8a778253d3072cc7159",
+      "line": 25,
+      "sentence_sha256": "b39e45f2f36876ee0bea6306dfe21eebf6223dbf7a860d36ffb9907f9cf81daa",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4643,8 +4979,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 21,
-      "sentence_sha256": "0f45af8f74bad2628cd8cb9f1896a42d3a3e8f489a6bbc39db914eee1028e2e7",
+      "line": 27,
+      "sentence_sha256": "9d13d990bf1a18d5bed241d6538634f33af294ecf67bd4603edd82191ca2db79",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4657,8 +4993,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 21,
-      "sentence_sha256": "51b32c246fbe6c914e1abcb9a20cf7f5b522347ef8c0b3c33ce6c76f39c0f495",
+      "line": 27,
+      "sentence_sha256": "3d52e1f0c2ad25fc1b2bdcc5aa75324526696f664b26ae3ef92e82c284ef02ce",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4671,8 +5007,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 25,
-      "sentence_sha256": "533446617923cfaa4f22269a135f886509b6a35dbec8af4f06ec57961f3b8a4d",
+      "line": 31,
+      "sentence_sha256": "c775141824b7a4461ffaec224180e5b21c5c06d72935364f87fb0dd215f3965c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4685,8 +5021,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 25,
-      "sentence_sha256": "dd56862c44ebe3bb9fb108f06d514daa24003c3d44962a9eb387d1090f8b3409",
+      "line": 31,
+      "sentence_sha256": "986579089ed41b76ec121fc8ec2ac59977968c942dce44dedc9f80ff3d3c0322",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4699,8 +5035,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 31,
-      "sentence_sha256": "904e8e54f9d78811ffa8256727bee7ce9d437c012feb8a84fa36992b6866ad8f",
+      "line": 37,
+      "sentence_sha256": "d6e147a3adff6e17f652fc57a87c544626881a4262a881fb457536d87e5f3791",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4713,8 +5049,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 31,
-      "sentence_sha256": "9ed00ac20c7a02ea7e1e28f64b7e711cd400bbeda076639a53c5c35571546737",
+      "line": 37,
+      "sentence_sha256": "d65961aa4d39a3fa9fb55e0dcfd6b073d58d1ceca428ed8709396f5d405c30bd",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4727,8 +5063,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 35,
-      "sentence_sha256": "6303a878580a2cb0809537ed4248f8c971d91c666e0e4c3f2fec3a0c1b613927",
+      "line": 41,
+      "sentence_sha256": "9feb11c9788f97a04e597a242ab0525ae4e068c0774fb0bde3ebe2bcce14d21d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4741,8 +5077,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 35,
-      "sentence_sha256": "ba90482012d6d5aaa53a38d1322cf2b15c07521ade1f5245730288481024af25",
+      "line": 41,
+      "sentence_sha256": "001a561b4519655dc263074ada23ff5a03c549872e7bb137116d2d97e4f898e5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4755,8 +5091,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 35,
-      "sentence_sha256": "4c5d5fbad44540706e2dc7d4da97fb78d2e61dfbf7ce650ee8536c1751f67d75",
+      "line": 41,
+      "sentence_sha256": "4d5e40e608a85650bbae68017153c45e14cc738f92722d3a69c4cf9815c4a52d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4769,8 +5105,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 37,
-      "sentence_sha256": "3372535b705c95df1a29818bee6505d8bbcda112dedd9b0b5504cac13b89e187",
+      "line": 43,
+      "sentence_sha256": "08fc9f0ed1eb4042b98dbd5db8e3b36a267fa41e11818db4e63a064f19c654ac",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4783,8 +5119,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 37,
-      "sentence_sha256": "3374e1c9172eec455aae7e164b937b68f90e277b7baf38290ccf6610fc5c2fc2",
+      "line": 43,
+      "sentence_sha256": "c8c1e4df4999cf611977168764a9a28735a861d354275093c902938409182d1b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4797,8 +5133,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 41,
-      "sentence_sha256": "73927256e03ec1fa4601e207b2323e0e85d459ccae81d99c6bb7f570f04ca814",
+      "line": 47,
+      "sentence_sha256": "2747a3f1efabc6d17449798f9065c777f6503844bb82edc85ca03d7fa3e97ec5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4811,8 +5147,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 41,
-      "sentence_sha256": "d1e573c61d96918024f03c60bad790973e9e4d303304ce7242af834915c796e0",
+      "line": 47,
+      "sentence_sha256": "b5555c5b656eb09624e24049ccd913f8e85f54f0901f712c780a12f6adb4937b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4825,8 +5161,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 41,
-      "sentence_sha256": "3f6c8e6f9537468e811561a64ed2ef9439ddcd423d51878e4242cb7712bb5e43",
+      "line": 47,
+      "sentence_sha256": "4fcc2e468e05a074589b2d4102596b8b88d4e739339f999837bf13e5fd01d3c6",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4839,8 +5175,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 43,
-      "sentence_sha256": "1f1a7069eaba70276a0cad65dc267bace48e2a12b66b9bb1b9d12f9ab0f94b3e",
+      "line": 49,
+      "sentence_sha256": "f195f0bc46135ea672f5ed3eee6b19fd219ec8bbfd7331a0cf18a3b9546aad5d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4853,8 +5189,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 43,
-      "sentence_sha256": "411588e6579d3b15e81e15a8de5a7f7ca232f2782c653288e9c1bc4917410f5a",
+      "line": 49,
+      "sentence_sha256": "4ac427feaf2c444bd3016cd28e7f5b5fba2422ecbf52ec8aedaedf1c36a0c415",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4867,8 +5203,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 47,
-      "sentence_sha256": "750f42f5bc58325f85a67b67909344a51e85ba7afd60f1b05633bd2a91722c12",
+      "line": 53,
+      "sentence_sha256": "ac8b2a1d31cb9013c9090fe31d50d4e76bfb55d4db46fc02273bf634fbee9dae",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4881,8 +5217,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 47,
-      "sentence_sha256": "15e81876bc7b2d152a704fc7f05cbb05d5b2abf3cb0e94ca16188f567678107e",
+      "line": 53,
+      "sentence_sha256": "099f4e318adbedc922dac9f882a619461a82a7cd68da375dc9a03d2fceb7cb39",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4895,8 +5231,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 49,
-      "sentence_sha256": "2367d7532ea909307faaf5991c3d2b1a6663748827c37aa7347cedcea8fa150f",
+      "line": 55,
+      "sentence_sha256": "810e35df1e37a64f8b1981a8d3c509def4a2f8f188c1051f7965808ffe4b1b43",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4909,8 +5245,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 49,
-      "sentence_sha256": "6df90c6f850c31724fc750a3748495106033d60e447f3de5f45ca01963688bf8",
+      "line": 55,
+      "sentence_sha256": "460163036366a9711a4b503361c5c1234c73f478cfc483ee853a26e19f637078",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4923,8 +5259,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 53,
-      "sentence_sha256": "7feae6b97666f8ebe9c84c7621fe150904edcfcbd90087ed642396f048a0be5f",
+      "line": 59,
+      "sentence_sha256": "b007a03e73e7d85fdcb1842b1f95d3606785161e433e814484c5aa8599461fc6",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4937,8 +5273,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 53,
-      "sentence_sha256": "e8005a9deb475c526157aa1d4ae63472697bc799a0c98178da3f0b3176f67128",
+      "line": 59,
+      "sentence_sha256": "9dfe7c0244c7b6f362dbd4186ebcfe1f4509483fe2d8cdb7947ed518ef8aaab3",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4951,8 +5287,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 53,
-      "sentence_sha256": "99508c0c0f85235270c5497db4f6c8adcc59690dcaacf785c28904bf18bdc8a2",
+      "line": 59,
+      "sentence_sha256": "7f64f07d4193f9a57701dd65c87d52d326a5e9b76f93f7e510ad19051da3546b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4965,8 +5301,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 55,
-      "sentence_sha256": "ee10bab4d163cb091656283d884f6e28da5a070f42db9fb4730fa1cb0c02a4f4",
+      "line": 61,
+      "sentence_sha256": "faa45eb1aeba8e184225d1c6ceb14a95bee6340d786fe22690c677369dff9359",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4979,8 +5315,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 55,
-      "sentence_sha256": "186a65f20ace52e5b6acb49ac95a3f78f6d281c089f4c0f1b55f08a8999748f0",
+      "line": 61,
+      "sentence_sha256": "719bb3bb116f041faf9d7b09c00816129d5f51edd3ea440573a628ca4cbf56de",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -4993,8 +5329,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 59,
-      "sentence_sha256": "ae4bab0e0c789fe2f35419228b55b32c71f58bf78eb473b2972a0b7e428a9d90",
+      "line": 65,
+      "sentence_sha256": "8a5ec6aca54d53989b9acd7d6e80db27e807a46e300905a406fe337439c9ebc5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -5007,8 +5343,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 59,
-      "sentence_sha256": "adeed18f96ab1b066d8267fe8fb869bc61e0edb495f29a7f8cf9478283401bfd",
+      "line": 65,
+      "sentence_sha256": "66650ee046330c6a3f8c5125cb0c4cefeb0f57eeeaf95c412ce1df8785c698a4",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -5021,8 +5357,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 59,
-      "sentence_sha256": "a51de596eea6619c7747d97803f30e501d39393fa23d1930e85d7a38834ab3af",
+      "line": 65,
+      "sentence_sha256": "5a233e7e3c3b38fc306abe902f9e177c9a78478bf2f1272950f635f7ecc67621",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -5035,8 +5371,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 61,
-      "sentence_sha256": "124681ccff5f5bbc8f0dc9f129ff8b67d01358090269b92d0ea5c04742a3e327",
+      "line": 67,
+      "sentence_sha256": "9624ca0e79f3da8352b55c14ed3490a6f0eef3865ab09fb315874845d7b80c0d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -5049,8 +5385,8 @@
     {
       "chapter": 9,
       "file": "09-diffusion-models.md",
-      "line": 61,
-      "sentence_sha256": "e4aae6d3bae74a23c87ce005933b3746157dfa1be74bbc7b8593dacc9827636d",
+      "line": 67,
+      "sentence_sha256": "89de114d7d811949bfb4338037f8a514f5c6053baabb4ec47cfe30658bed8026",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -5059,6 +5395,76 @@
         "source-boundary"
       ],
       "text": "只比較隨機樣本，很難知道改動來自模型進步還是抽樣運氣。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 71,
+      "sentence_sha256": "6a1e6554a9962bdfb7c94dad3e3fdbed28d2eae1615b3b1645669d4134fd2445",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "2026 的研究已經不只問「怎麼生成」，還會把 reward alignment、flow matching 與少步取樣放在同一個問題中。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 71,
+      "sentence_sha256": "b530edd951b7782454dcc7fede2372d1d1f9182648776c953a66d2efa95ecad7",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "這些是外部更新，不是原章節內容。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 71,
+      "sentence_sha256": "94d9cf9347d32a1585ecbca48a19f4604431d4dd053072bdc52fff18417e98bb",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "閱讀時先固定比較條件：有沒有 fine-tuning、用幾次網路評估、獎勵是否能外推，以及生成品質用什麼方式測量。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 73,
+      "sentence_sha256": "3fb697e95747f03d9bdf8afc1492946bc1d0f9f79462c79238eb39c295307d24",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "例如 [Alignment of Diffusion Model and Flow Matching for Text-to-Image Generation](〔受保護內容〕 把兩種模型的對齊都放到 reward-weighted distribution 的觀點下。"
+    },
+    {
+      "chapter": 9,
+      "file": "09-diffusion-models.md",
+      "line": 73,
+      "sentence_sha256": "f5f0b654add8946017efaa4486038cdc06bc46e1b422de3813c20a4b3fee74ed",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "它提供了一條新連結，但不等於 diffusion 和 flow matching 在所有實作條件下已經等價。"
     },
     {
       "chapter": 10,
@@ -9866,7 +10272,77 @@
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
       "line": 7,
-      "sentence_sha256": "c05bdbc42ed7f807aaa2144001d5849b93137b3ac1f05df5283d7682116b04ca",
+      "sentence_sha256": "2624c8fe346a20434773725a0f7ec539f08fbcf228e50a770bd6d9d2c830c33e",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "你叫模型改寫電子郵件時，感覺像是一個懂你意思的助理。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 7,
+      "sentence_sha256": "ddc3f790300ff0e94354028d0f2761e9896ef555711568fae59513056652be85",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "打開機制以後，最底層仍然是根據上下文預測後續 token。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 7,
+      "sentence_sha256": "c7eeb76492d1cc8364bb5d8ab832db4c512c37b3df52307f67ef0a81d415cd9c",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "那為什麼它會像助理呢？"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 7,
+      "sentence_sha256": "f2036e3ad1fe6fbbb5fc8f05bee8a8a0c15c0c70f55b63abb21e3681e1e45f7d",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "因為預訓練之上，還疊了指令資料、偏好學習、對話狀態、檢索與工具。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 9,
+      "sentence_sha256": "8a25c579e86b85bb55283852b64c03cfe58dcb1bd68da4e372fb5ca817b3c723",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "這章的 punchline 是：**「很會說話的模型」和「能安全完成任務的系統」中間，差的不是一句更神奇的 prompt，而是整條可驗證的工程鏈。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 13,
+      "sentence_sha256": "d580b448446bebe558be918535cb45befd364357ce2827e08c6b4dcfb9d33d86",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9879,8 +10355,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 7,
-      "sentence_sha256": "4a190a6ac8c35797a2954196e88fc775397d2426a7d014b061a4232f1bd8d842",
+      "line": 13,
+      "sentence_sha256": "773ab609d3dfab2ec43dfc117f2dc16688d6f56a66deca853a129461a249ba72",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9893,8 +10369,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 7,
-      "sentence_sha256": "948763abc6bae2e32db2764023ed0aaa3477923016adb0e28a68a663097b9d31",
+      "line": 13,
+      "sentence_sha256": "ac8958fe59357ef45b557b063fec36665534498970a6013b1a88df41ab260a15",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9907,8 +10383,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 9,
-      "sentence_sha256": "f7c0ccdf4aacf44903407548c067ff49362b46938d569b92d0bd2d313241560a",
+      "line": 15,
+      "sentence_sha256": "15b6abce89038c96d2633cdc4a92b6c340410d1873f73bb62cb296bbebee8227",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9921,8 +10397,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 9,
-      "sentence_sha256": "7147dd9bd003870a48552549faef65cc720628e1c57a2fefa65fb94cc9e30a20",
+      "line": 15,
+      "sentence_sha256": "f9ef436a0e3f26fce7ccde512a5815df1c789bac6a7b40185cc39d587ab821ba",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9935,8 +10411,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 13,
-      "sentence_sha256": "53217f857c2115e9bcc11cca51bdf11ca22db537ecf7f25b48a849dbcd8a9352",
+      "line": 19,
+      "sentence_sha256": "800b660f8b7a7ec182d24166fd67d72feec70f7fbdda67864a50c0523c348509",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9949,8 +10425,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 13,
-      "sentence_sha256": "1936c6b24a88004f1ee071888104cee3044f566eb7889754c25078067cfca4db",
+      "line": 19,
+      "sentence_sha256": "a23601188845522e041d5287805f79795b0c4a7a7186a39f7b26e089661a077f",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9963,8 +10439,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 15,
-      "sentence_sha256": "1722f191cf5430182ef60248b9168d3c166a7a5a4a6f6c2f2292289d6f4a7db9",
+      "line": 21,
+      "sentence_sha256": "03b53212ddbab82bedaf381aa4950f0175debfaff9f9f70b921f3402744427c7",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9977,8 +10453,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 15,
-      "sentence_sha256": "042c41bc2a94d30a21fa01a6b1e45c195e843617752bc0e6fd0691c421c75f41",
+      "line": 21,
+      "sentence_sha256": "f8d26943b7c28d925b82cfef0dd8e3f56b9c76a04769c3e717fff5688da88dcd",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -9991,8 +10467,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 15,
-      "sentence_sha256": "28824ceb2c36ceb04e297df0a8ceef09daf80ab10a128ca4482e02dc8eb88b99",
+      "line": 21,
+      "sentence_sha256": "717ae37986c24707bb4d482b76f85513116c549f16d5d885d8f3776608db75bb",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10005,8 +10481,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 19,
-      "sentence_sha256": "d13c332ccde12302c1e3aa889297bd5f4bdd68cd8eca73db116221a5a14c009a",
+      "line": 25,
+      "sentence_sha256": "957c1e08e14bd3cb2ed80a84b76bdc7dcc727228136dee8a028f9cfe2f689b17",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10019,8 +10495,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 19,
-      "sentence_sha256": "e6f5119043a1d90618df2ef646e410d5873493a63ee5e9942af4ccc37901e6f7",
+      "line": 25,
+      "sentence_sha256": "e2ee4ef2251857a69d3f1ff4bb589c3b7a0ee14bdb61dba0ecaec7e81270e062",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10033,8 +10509,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 21,
-      "sentence_sha256": "c52d10bb3caa899dae5132f5a7453a08819493beda1ee6a8a63b83576e1af3a7",
+      "line": 27,
+      "sentence_sha256": "ee9a613140aa0bc0b35e69cbe570707153414dfdd80896e69920f718fae09291",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10047,8 +10523,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 21,
-      "sentence_sha256": "2c0aa00546d9656986f12e06d2bb2caa898e524821dae048b223ec06bd119d78",
+      "line": 27,
+      "sentence_sha256": "c2f388993aad70ec38d40a9862c9b00849b89afad2b07b643758f98fcb09c66f",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10061,8 +10537,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 25,
-      "sentence_sha256": "356d892343bdabbab2503aa7a96bfd43728ab54593d733585f0aeff37df1ade1",
+      "line": 31,
+      "sentence_sha256": "0934848c20ff0b824b06df2f120982d68e1ce245ae88583fa69cc774d6f3de7d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10075,8 +10551,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 25,
-      "sentence_sha256": "e45dc1575b87f1b2b6a7535490f9d2e483492a39f970dcf2150c87281eef9b4c",
+      "line": 31,
+      "sentence_sha256": "e20a87acc40059695543e6b617243fab57a59e1197ac2dd5b7bc329cecb97be3",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10089,8 +10565,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 25,
-      "sentence_sha256": "846d181dbbeed52336ee33f3c53f4c049ec720e6513369f19e715266f2024e3e",
+      "line": 31,
+      "sentence_sha256": "bdd0099907f14e2e3ec600d39f926ab1a6f4e98e6abd234aca8f7b61e16f2614",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10103,8 +10579,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 27,
-      "sentence_sha256": "190c7f75cfab69d9f25514da6b48a0cdcf1050ac3300ba315a49e4c6361f1333",
+      "line": 33,
+      "sentence_sha256": "ac4c6e0c574a297f5708464c2368d0d0a3897414c60e76af17d0067efa1869ae",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10117,8 +10593,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 27,
-      "sentence_sha256": "af45a2fb459652dbc8539d26dc7e6cad2f307b33ac843a95b9129daa3a41385d",
+      "line": 33,
+      "sentence_sha256": "42df4ea8caefe507da267cc26f8f601b0299e43b5e02da235fe58807f6eb009a",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10131,8 +10607,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 27,
-      "sentence_sha256": "4332727394cbea45f68c5e117cd2a9746dac67f12581c058fc6b068b5886bb48",
+      "line": 33,
+      "sentence_sha256": "1de98e8a4aae4132ba3da0c954df8222d7847e96b52dfbcd9b0a17dd8578c6c0",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10145,8 +10621,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 31,
-      "sentence_sha256": "1ddae6f6e2f03a557b399688a09c810a1d7791e763e155bc388b874e8b9c9476",
+      "line": 37,
+      "sentence_sha256": "2fbd9bac739d9df269022a0325e95fb49f8e2e5bcaee217cb68f0df3c8034ef1",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10159,8 +10635,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 31,
-      "sentence_sha256": "6e579db812065a51a7397e84b9ae76be9c6ab56a05b0627441d7dd50d91cf1de",
+      "line": 37,
+      "sentence_sha256": "b83c552278e9be8c1ad61ba1538fbfe281d1f315072cbcdac6134fc0e783bf49",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10173,8 +10649,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 33,
-      "sentence_sha256": "430fbee4950f262227d3b1775a89422e25eef6fc422869283770593d7aeb5825",
+      "line": 39,
+      "sentence_sha256": "447eb74e1c3913feeb3879dd90bf290e989a85a88edb46ccd10e51a70cdffb4d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10187,8 +10663,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 33,
-      "sentence_sha256": "c238877940938bdce6625a1c03cdba7307ed458d4e6573570f881957c1e6f035",
+      "line": 39,
+      "sentence_sha256": "3559dfad6de029acee739804270d848fec602f0005b5aacfee50c230735cf420",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10201,8 +10677,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 37,
-      "sentence_sha256": "9c2e6054145f24c64b95e8e36647cd8a527158a22edce8cb4d0b518e43dfd96b",
+      "line": 43,
+      "sentence_sha256": "b268987082c5e0bafb2c330e9ee92934e5e2d3c98dbb7de196ac3cdff1ecaba7",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10215,8 +10691,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 37,
-      "sentence_sha256": "e04edba6fcb47322fd752a8a8727bf05e230c890a5dfa95ff2382d98b0d429db",
+      "line": 43,
+      "sentence_sha256": "f80ca664d6761fec8ff3c9a9d233c6df3aa81c825522f95858ffb1514be9094c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10229,8 +10705,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 39,
-      "sentence_sha256": "8639a258b43fb9a44f75728c57e38c04f29ca1d6d8ef48160e88ff4107ff592f",
+      "line": 45,
+      "sentence_sha256": "42ce2290bebf7460a4681f188b1b3dd098ac860c17b6bf7a85a75a44d67481d9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10243,8 +10719,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 39,
-      "sentence_sha256": "417efbdf6ed57ec7a269c25da0a7fd0278923f587e388e9cc60152343cdfbc39",
+      "line": 45,
+      "sentence_sha256": "6bbfaeb7e3b11d8342cf31874a4cf24e2d7555ddf6370c4046191aa2c1d03181",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10257,8 +10733,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 43,
-      "sentence_sha256": "318e622a6c108d0ec8eb8c857240c33482e3fd08a96ae57de933b8f318b2fc91",
+      "line": 49,
+      "sentence_sha256": "ba5ec87d8cdc2b97d186487cd5288eceb83089af1e9f8cf719f5adde7952915e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10271,8 +10747,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 43,
-      "sentence_sha256": "5496430a6b4ebe07856c5f2941b63cd5452e75c50fbb5d16f29e3ce3a23cf19b",
+      "line": 49,
+      "sentence_sha256": "9a1b4614834a58621fe4349af04ece477335763b07d79ff1d6f7955d6d2815e2",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10285,8 +10761,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 45,
-      "sentence_sha256": "5494a3ea2b028109bf897ef22f15d3ad034373fdb2155842c9cdeda10ca9381e",
+      "line": 51,
+      "sentence_sha256": "a095b58e93bea500af60d7b37388939c629f21b3adb6b6012fd103c4398e855d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10299,8 +10775,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 45,
-      "sentence_sha256": "a21816bdda67324266ca2dec19a9814075641b3010966d6a84173e93754262d2",
+      "line": 51,
+      "sentence_sha256": "d4bab386467e3f578f2797876c88ee959783f5633e1d586e462039a6bc6a0da7",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10313,8 +10789,134 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 49,
-      "sentence_sha256": "07a15e306b4158fe6b7b0ee42d1890f9f6cce827c4932f6188624819b548f75a",
+      "line": 55,
+      "sentence_sha256": "1da42c15d89cfeb3965b09a92d4137e6f3a326f55a866365b8ab0909b9fe31b1",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "早期評估常比較最終文字。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 55,
+      "sentence_sha256": "22cbb7eeef3f782b8840a010da2c51352f9495a5da4a29ab336c2d8270dc35ed",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "但 agent 會呼叫 API、修改檔案或建立行事曆，這時「說得像做完了」完全不夠。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 55,
+      "sentence_sha256": "115c83a5abac7dc5d67d8a69c1be9158c96950f1598f7fa9aab8c852317c8564",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "[Agent-Diff](〔受保護內容〕 以執行前後的環境 state diff 檢查任務結果。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 55,
+      "sentence_sha256": "43a041c7a9836d34bd6b7776520f74c101a7c2b32979a04a34aef777a8ddc551",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "意思很直接：不是看 agent 表演得多忙，而是看行事曆到底有沒有被正確改掉。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 57,
+      "sentence_sha256": "0c5326e1e621e25964217fd49c360d9c5bc24e05d002c270af3181d18858c15e",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "另一條 2026 路線是讓 agent 預測動作後的世界，再把預測與實際狀態比較。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 57,
+      "sentence_sha256": "57a7bfabe373488e198db6cb95e3d00e47675be3b927d1d467e35f5e13022895",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "[Reinforcement World Model Learning for LLM-based Agents](〔受保護內容〕 就是這類案例。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 57,
+      "sentence_sha256": "d4cce2034d42979b9ab037a9a61ebfd9d0d14d296ec3fbc78ae1b8d829086bc6",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "閱讀這些結果時，要分開三件事：預測狀態是否相似、任務是否完成，以及是否產生不允許的副作用。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 59,
+      "sentence_sha256": "076e9b7a4017cfec65f5388225bcd59fa2a4f5789a6436e8800d812d1e0e99e0",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "還有一個很重要的反直覺：推理寫得更長，不一定更準。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 59,
+      "sentence_sha256": "f966da1aab64148a13c71b223d2cd5a9d0218b71b7c216dd860895196f81d77c",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "ICLR 2026 的 [CESAR](〔受保護內容〕 在語音大型語言模型上分析 test-time inverse scaling，把「推理長度」從宣傳詞變回可實驗的變因。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 63,
+      "sentence_sha256": "fe94c74ac18bff98e679ca5eb1a2bb4bda128b23a5f203d630f5fd95426ceb04",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10327,8 +10929,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 49,
-      "sentence_sha256": "f2a841858e4cf1f2b435929210dda78500fcea015e03a66762f014574bb0556e",
+      "line": 63,
+      "sentence_sha256": "0051b0be819f922c444762e0488e10f40cfacdb9e62e8169dd64e452c21b8c57",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10341,8 +10943,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 51,
-      "sentence_sha256": "7a0d354bdcd4ebe16726f162568c3a2f850a0fc441af2dd830da71120cd921aa",
+      "line": 65,
+      "sentence_sha256": "93fe911df642538547160922da2ae6aa35c95544df8ba0dfad49ec8f9b77ef1f",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10355,8 +10957,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 51,
-      "sentence_sha256": "1daa405cf53d9edcce68a68f1a6ca5efec446efbb966abc74dd32ee2239d3ef3",
+      "line": 65,
+      "sentence_sha256": "9f306b1d0b8ff24eebe12f9c24be419dfe24a99d1772589c235e0d52ca714dbd",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10369,8 +10971,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 55,
-      "sentence_sha256": "cbd90e15b2f52a5ca7dee1016d3333ff5cca25f4c72fa2ce519d1cb6ee0390fd",
+      "line": 69,
+      "sentence_sha256": "45c2ba5cf743094b3ea6fa185f5f0038d9760722bf4ba99eb73086c9116ffd6e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10383,8 +10985,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 55,
-      "sentence_sha256": "21a153c61bb666998d63f7bd82a5f1184dabec96817e2cab91f97d5a5fc5837e",
+      "line": 69,
+      "sentence_sha256": "ba8c1fb1925acf13529a14c93e72592c003231f9fbdf47f1966f2df2a3ffb35e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10397,8 +10999,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 57,
-      "sentence_sha256": "b6f519af53f2f7db6660684966bc25254931812cb000c63c6c43bf0a36be4dbe",
+      "line": 71,
+      "sentence_sha256": "3716d77dc89588858e4fadf193ba3128ae0e03a7017e624a1599e88c71a3f657",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10411,8 +11013,8 @@
     {
       "chapter": 19,
       "file": "19-chatgpt-and-llms.md",
-      "line": 57,
-      "sentence_sha256": "3e700e1824f56567036644186764d262337b345ca456e9aee7085b64432b7e34",
+      "line": 71,
+      "sentence_sha256": "5a25dc91eea83bcf685e92d8e52561bba51050d2ba6b3c48f5cd1bf485f77f4b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10421,6 +11023,34 @@
         "source-boundary"
       ],
       "text": "系統若無法取得可靠證據，應明確說明限制，而不是用流暢文字填滿空缺。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 75,
+      "sentence_sha256": "7db6cc5abee0aaec93f055ed20f2da6c578c3d65b7c9eb1b95a7037e3b02e151",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "遇到「這個模型會不會 X」的問題，先改問「在哪個系統、哪組工具、哪種評分與哪些權限下會不會 X」。"
+    },
+    {
+      "chapter": 19,
+      "file": "19-chatgpt-and-llms.md",
+      "line": 75,
+      "sentence_sha256": "a20360efccae341285d58a412c86c78fcd9d1f8afa6c49f7f947d3cb565d25e5",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "把那些條件拿掉，答案就通常不再成立。"
     },
     {
       "chapter": 20,
@@ -10565,8 +11195,36 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 13,
-      "sentence_sha256": "30561d1f0bd8dd8b528fe19b691e3abb52fb44d545f3369fca2847a0150a70f6",
+      "line": 11,
+      "sentence_sha256": "3f07fe8fe18d01103805f1e54c3a84c3a99a72be3533275a456ad2f63c4b2f93",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "本章的 punchline 是：**論文不是一組要相信的結論，而是一條可以逐節施壓的論證鏈。"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 11,
+      "sentence_sha256": "749d79b9ab4fe7fd71482f71417527982c130e961a70ff89377bb4ed2a64a2b0",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "**你的工作不是把摘要背起來，而是找出哪一節斷掉後，主張就不再成立。"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 15,
+      "sentence_sha256": "7020f6ab86b2aa90b02771a97336e9529f1d2a8c5448b52517729b64575a3464",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10579,8 +11237,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 13,
-      "sentence_sha256": "ba5e085ff97ee71d05936b3dedb0bd6391321ce0b91f1cfc52c20426ad414592",
+      "line": 15,
+      "sentence_sha256": "7b7c214b6e043932289aeb842efb01d5f4a69b0ca9104904c85356a21d9c6077",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10593,8 +11251,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 15,
-      "sentence_sha256": "00868f514856d0936a287927a61d0be294d975a53ca2bde60671668a7a8e16d0",
+      "line": 17,
+      "sentence_sha256": "0d5402df93edd3c49c759b892490b8bf6183feeef08181dbe49be850f9e01ecc",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10607,8 +11265,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 15,
-      "sentence_sha256": "3e77c77d66266259c416d332811671f1a313d8fdc0147c9a0eb49493ca45fefd",
+      "line": 17,
+      "sentence_sha256": "850e1fef292d1449c6240286768d37d8e6a4d63d9de03c59fabceaf1a3e5a131",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10621,8 +11279,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 19,
-      "sentence_sha256": "cda52b3a61bf1d64489b0d5139381f2f7caf777a5d0bb487ce5e065f2b72d4ad",
+      "line": 21,
+      "sentence_sha256": "251767dea7bea9c7e20514dcd8fbac087d52113dcea7d99d33f1fc4d897b658d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10635,8 +11293,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 19,
-      "sentence_sha256": "0cb2845bff535c701dcb16b987ebf2236fee57aa6f07840289f3d048159b45b1",
+      "line": 21,
+      "sentence_sha256": "086a0b591adc54384965adb7547628fc8eee817e06ee504fca9d7eb6215d885d",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10649,8 +11307,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 19,
-      "sentence_sha256": "6967bdb1ef5fb015e002c263d1571749a5c7c765d7ed0dcbff0fdba0f22a3809",
+      "line": 21,
+      "sentence_sha256": "8704758993777ffa374b62eed250b34eaa30d078ae9c682163eea0747c3ec566",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10663,8 +11321,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 19,
-      "sentence_sha256": "69420faef7e158a3aca7ed1ed5343666895ab71fc4482f682e00f744babd3dd2",
+      "line": 21,
+      "sentence_sha256": "68bb327366fa56c2f3b55c6fd4c325415aa5fd0cbf61201c2d21e320faa8f00c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10677,8 +11335,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 19,
-      "sentence_sha256": "ece50a153cdfa4b07634c6b3d49708812ee0194e43829d7b7f362c000c212c2b",
+      "line": 21,
+      "sentence_sha256": "53fe8e2e154ac77b051b9ca27cd5534e316b878a1912560b0d6a65cf4f235629",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10691,8 +11349,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 21,
-      "sentence_sha256": "025780bca9c9f395eaa98ffe1e09dabb0b1ba96fc20915680df1061de6ec9958",
+      "line": 23,
+      "sentence_sha256": "a8778b1bf06971facf26078b2d04fe5992e2bb0f646f54f6b974c3e6c3c14faa",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10705,8 +11363,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 21,
-      "sentence_sha256": "897a42b6d5538296891e7a048d2adffbb5fbfcfb4053600e3d655c637f8ca0e2",
+      "line": 23,
+      "sentence_sha256": "7f66f969015b8a504caa73a5f8d45718dada42a8d3121b33727249117b2f1258",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10719,8 +11377,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 25,
-      "sentence_sha256": "8dd40b7a7c4d4b4a9aaf560655560df3cdbd25593eb80eb2622185ac71c3371e",
+      "line": 27,
+      "sentence_sha256": "bb7868ee470c03e2237baf047d18c09b9306a8e4da198f0ca4e92e93547e01c0",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10733,8 +11391,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 25,
-      "sentence_sha256": "70cc9f18ad0579e8fd236be696870d22195b54213e1817f671f3b6b9ad7f5042",
+      "line": 27,
+      "sentence_sha256": "42b1e6975a3ff930b9719ab5311afff4fc35aca22bd82d02be100bf5694f39f0",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10747,8 +11405,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 27,
-      "sentence_sha256": "c791ff0c8d6b144c63282db4393ea53d5b0e9521e4ad3510b16cac2588a8a2aa",
+      "line": 29,
+      "sentence_sha256": "a89fc84949edf46dd0cb01970e2a3c9824cf73cc600d2ca11515becb8061212a",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10761,8 +11419,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 27,
-      "sentence_sha256": "4d7a5f8c73ff3e6e2e504f0d13b13ed1b8e59d1c00ee9157c1066e251812ca0c",
+      "line": 29,
+      "sentence_sha256": "34bfec935da19fbf81ee501d44a13f74fc228886853db2f99c71301bfa1344fd",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10775,8 +11433,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 31,
-      "sentence_sha256": "033700aa1ef0fba23f46fa1a2e26c54bda8abf0de09ecb3dd904aad7a47aad32",
+      "line": 33,
+      "sentence_sha256": "331be8c74b699c6408dc4c4a41d1ec2ac07f5b314d1db81fe10d0d318722d4a1",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10789,8 +11447,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 31,
-      "sentence_sha256": "ec0be2dc74e166ac1b9468cb68e9d8ce86999c380634fa9b79b96a80d6c0f947",
+      "line": 33,
+      "sentence_sha256": "a254bbb8fe973a5d828218ede51ed59c46f986bbaaef4a84824c2f283d7c0da5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10803,8 +11461,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 33,
-      "sentence_sha256": "11d5f3bfbb30d644a601abfc8654b1c8e74ad8b1bec8ea52c4aa627bbb50dca8",
+      "line": 35,
+      "sentence_sha256": "ffae22fe2f2352016971cc4b5e2980fa6eaa499884fce75758b4a81c1cc8114b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10817,8 +11475,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 33,
-      "sentence_sha256": "20d7679767c714c3c15b997fc7a1f3cbdb17cc94e1b9079122bbead79c155c5e",
+      "line": 35,
+      "sentence_sha256": "b37fd1e9374bcab164e14e2bb0fa2c61d56f1f557c9e2bc0c988834c03e645f9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10831,8 +11489,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 37,
-      "sentence_sha256": "ab989a1e9693a597fc201a5acd41e35f2c627920b813f4dcaae10a833b393ea0",
+      "line": 39,
+      "sentence_sha256": "46155a180e414d1ec8ce6aa8e34478187f340aa21d3c0ce578967aa1f3ada251",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10845,8 +11503,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 37,
-      "sentence_sha256": "02e85b00fe3fb400ebe93704ccd433aaea659ad5e8b6be713c40ac38ea9262eb",
+      "line": 39,
+      "sentence_sha256": "a95d84f095caea164ac6336aff93c5577ad573ea8b197db060ff04047c6a0736",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10859,8 +11517,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 39,
-      "sentence_sha256": "faee33a5d0c2625b4c7deddd4218e34d8850e90bd4e456e8e2f2b929bbcc7cae",
+      "line": 41,
+      "sentence_sha256": "919d2463d3e268d13a2584c41b29408e47119f98064743540b21ea05da7f0abe",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10873,8 +11531,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 39,
-      "sentence_sha256": "7f704c42ca6652ec74c7a7038d2378a6c2e7a8ce81569eb3cbcd1329642883ce",
+      "line": 41,
+      "sentence_sha256": "b1736145044746c73ae95f662e2121e2a9cd4f11ed041e9da4e52ba81e33d75e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10887,8 +11545,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 43,
-      "sentence_sha256": "e0774439d658167ee744fbf17ef48f0fc049383b37a6036bfa3f702b51383628",
+      "line": 45,
+      "sentence_sha256": "3a08d72ef996707e03cfe599522f52f0d416d345b8d9e8823f975ab0f91f0ac0",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10901,8 +11559,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 43,
-      "sentence_sha256": "912315a61a825668867fd0835331a3347c7979e09fba67f305ee1c213a05831f",
+      "line": 45,
+      "sentence_sha256": "75b6a763cdbec0e8e8cd19bf0a9307dbba05e4d9cd381d4b193b17f0bca8baf9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10915,8 +11573,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 45,
-      "sentence_sha256": "18838b6597fd1d776535f25aff45a6db2b12efce72335fa1f4ed176cef6238e1",
+      "line": 47,
+      "sentence_sha256": "7eb8ab008de4d29b1c4cdbf1fdd67024deb989f62da3f2670dbcd6d62ed3beb9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10929,8 +11587,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 45,
-      "sentence_sha256": "3b840ff7cf2f46d9844a42e109c7a916a19c9a892b610d15fa3868a20b02f002",
+      "line": 47,
+      "sentence_sha256": "0ef6bfa9a2bef86defb52d5fcfede792f19bff8b49b88f3f6c097247b2f01250",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10943,8 +11601,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 45,
-      "sentence_sha256": "dca3352b6fda23cad36c118e8586e245a33b48ed6f311f36b7d6232324631416",
+      "line": 47,
+      "sentence_sha256": "03f4d45c453f18a255e7ae27f4853fb3d4a13896ee9151dcdd6cf6a6a53ae29e",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10957,8 +11615,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 49,
-      "sentence_sha256": "86df92eef542728ae2560560f5febe7f52931b165482055249a8867633bef3b7",
+      "line": 51,
+      "sentence_sha256": "04542878f3388d53490deed915bde59f3ed614657c5bfdfdb60f8bd43fb79ad8",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10971,8 +11629,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 49,
-      "sentence_sha256": "f6844533f35c4bc0e4142251f44ef2d55f5ec633c3a8a619a0ce12461a26a076",
+      "line": 51,
+      "sentence_sha256": "6581c64fbd9d3d09de4616059f55730e1fb9d43192be1151fd103c4d99f32fb9",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10985,8 +11643,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 49,
-      "sentence_sha256": "b1be36b626d79f9c3d7dd8cee9a825939e155f4a75acd52fef46cc09c0a65953",
+      "line": 51,
+      "sentence_sha256": "805e88f7d2133335469d4f8a1516cff2ac0291403d7a180c7172f58bbdfa678b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -10999,8 +11657,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 51,
-      "sentence_sha256": "a7178dce7be4a814779cc4516369addbb14ac4a985218c4e3610da19de90286e",
+      "line": 53,
+      "sentence_sha256": "bb1cd56c7f9092e1ed899be95c92fff3519a997c0c96e0c16a651339d4fdea6c",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11013,8 +11671,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 55,
-      "sentence_sha256": "53ec10e1576f7fc53c31709ff94c60d8eaf1ca975e91ed0f9cf8825896ed30bd",
+      "line": 57,
+      "sentence_sha256": "f1b8d80942ad6ecd780c0088597d18628c040ae3d243f1e1c384b1972377bf07",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11027,8 +11685,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 55,
-      "sentence_sha256": "6b35d332c9db2c9011242f9a077ebd3db645faef27b97937b03abffbbc9e574b",
+      "line": 57,
+      "sentence_sha256": "dd0093b207f7100ef92164634a778b76eae9a27bb729aa73095af510ecfeb323",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11041,8 +11699,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 55,
-      "sentence_sha256": "40d6b38ba7af06c8466f913a6e1881149eb352966c66fcbf851c87b2a45f6a2b",
+      "line": 57,
+      "sentence_sha256": "413682f398c7c44468056ae3024babc1dcca5cd18c3f9901db26e8ba046302a7",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11055,8 +11713,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 55,
-      "sentence_sha256": "50f7df162e485bf8912024abc20e1cf8797ad10cbc735950204790c9ac3edfd7",
+      "line": 57,
+      "sentence_sha256": "0bbaa2c96606a9599c039984dc12398a46655d8b6362fa30ac9359b02e87f63b",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11069,8 +11727,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 57,
-      "sentence_sha256": "6549b5ada4f2d518e4d9ee7c1d299c1094dea6e6ce2bc85b97664b9259dd811e",
+      "line": 59,
+      "sentence_sha256": "024aa61fefb468ab81ab956093b69c74cc6acfbebd6b9baf7e49351133c71ae2",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11083,8 +11741,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 57,
-      "sentence_sha256": "ddab79b5e56467f8a8a34395b770cee02a30a392c765d5f5b94e084126c108f0",
+      "line": 59,
+      "sentence_sha256": "b583642b9f3d7bf93a7b473f4761a25b4a89e717ea911213d36db1ace43a1193",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11097,8 +11755,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 57,
-      "sentence_sha256": "d369dbd0cd29bc24e9521e289c3263530307020b6f0d8534e06170b2f01ea234",
+      "line": 59,
+      "sentence_sha256": "ade0d4b5ecd47e0fbc26dcbef0a12267719d9f56bbfcf883843a652cd0cec577",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11111,8 +11769,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 57,
-      "sentence_sha256": "b4643905f8c7d62a193261046dcee041635a3a9d0db480a82b2eea9db552fb7d",
+      "line": 59,
+      "sentence_sha256": "5547d97d89d9742522b771fcebde63fe94e20d5cca0a46f6e87eb026304dab29",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11125,8 +11783,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 59,
-      "sentence_sha256": "e9acb725b638ee0aa9bde09a95a39de5ffa869e43bb1d13f1a8881029fec88cd",
+      "line": 61,
+      "sentence_sha256": "0811b0ef31bbf45bbd251b6fd4b6100c122a574316f2b7c0158d2e2ed8a262bc",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11139,8 +11797,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 61,
-      "sentence_sha256": "bb8a026c8365858266e8604ac577793a5da34f8dc2c84afa1151c0e2d15702e2",
+      "line": 63,
+      "sentence_sha256": "26ab934a16ee93150b2dc8d06f092197155a56e689ece39c7c4d0110f95568a4",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11153,8 +11811,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 62,
-      "sentence_sha256": "83ea4d9b240a0158c76b448a2288ba15dfcc232a48924f6dff54048524411a9a",
+      "line": 64,
+      "sentence_sha256": "f6c42a2bbb9a59495bc3d40750cf5c0e61b539096f229e79c138573cbb0b8438",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11167,8 +11825,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 63,
-      "sentence_sha256": "c2425d27495bfc3250aab21ac6278cf7d81c98f5dad1e2ddbe707ed1c83f5426",
+      "line": 65,
+      "sentence_sha256": "36f06f859403803a7b9c1422f2e198f377c3e44da2a8b076f642b1d91f35defc",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11181,8 +11839,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 64,
-      "sentence_sha256": "a2331b98131984d1b48a60c5bc7f28f8ea194655426b8c337eb91b951b81c0f3",
+      "line": 66,
+      "sentence_sha256": "f2d0c64fb650f40c42a95c4b869f3791cee9252b3979cdf2b1db9e95d8fbf437",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11195,8 +11853,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 68,
-      "sentence_sha256": "8577e42fbca48a7c516f9e56b2f920294b89fd3caa484633f7ea589408c2064e",
+      "line": 70,
+      "sentence_sha256": "8892193fca71f1c6eae460c4542b472c126ce6653e15727508cde90b006d8130",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11209,8 +11867,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 68,
-      "sentence_sha256": "67aff3f05fed17b23ee749dabf81b9f751b9a3b6ad6ada74181410241c09b2dc",
+      "line": 70,
+      "sentence_sha256": "d06661c9024f42944b82bbed2f938334d9f411b9ef59555deeda15afa6a0b5b3",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11223,8 +11881,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 68,
-      "sentence_sha256": "ea36d016046fd9c50672c54869e86d51dbc48df623381d89bc2f505d00c87df8",
+      "line": 70,
+      "sentence_sha256": "b1710a891c81d5cac40ca7d0dc4531b4faec6d0bc09a3d386b1a6c28ed700364",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11237,8 +11895,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 72,
-      "sentence_sha256": "c01ad8c40a82dc0b32a578cf5f609dc32de96e693df01d21e5e39ddcc3931b56",
+      "line": 74,
+      "sentence_sha256": "836b11b6f0060da70b9525fcb32eacea1e8c8321d8ff606594726d6a7a47c5a1",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11251,8 +11909,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 72,
-      "sentence_sha256": "b0875304349b3449c3f25359b9ed89c88716f92cdb1f46d398e6b584de513ad7",
+      "line": 74,
+      "sentence_sha256": "5ab2e6ea13e12cc1b99a2ed47fcab4963601afdf8a25b1eb37e6c923dca34ed7",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11265,8 +11923,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 74,
-      "sentence_sha256": "5bc34c0fb991bf5a01099374d3e71f84da6581e2b9c34576f9b02c8e373aaed8",
+      "line": 76,
+      "sentence_sha256": "23b064e99b2d0261cba12b48a7d04632003707c454d7c8d02bd9b78e2bfc48e5",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11279,8 +11937,8 @@
     {
       "chapter": 20,
       "file": "20-paper-reading-lab.md",
-      "line": 74,
-      "sentence_sha256": "e74632ed2b3cd38eb37ffc7071066032ae22a7efe36aaade69bfd01c2e0301c1",
+      "line": 76,
+      "sentence_sha256": "77926872532fb1e4b0be489e50ee1904ca0d36003d86e9ad3dc1c46b1026b863",
       "status": "pass",
       "checks": [
         "zh-Hant-TW",
@@ -11289,6 +11947,104 @@
         "source-boundary"
       ],
       "text": "能提出具體失效條件，通常比背下架構圖更接近研究理解。"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 80,
+      "sentence_sha256": "a0e55c4246f01b225f4ef553e1fbdd34ab220abe73de7047c81e72a422359361",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "截至 2026 年 7 月，本站的新增研究同時包含已接受的會議論文、工作坊立場論文與 arXiv preprint。"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 80,
+      "sentence_sha256": "29c4612c4f1a321eaab909f5229a7e9f4f76459411ab05e801893da54aab6da1",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "這三者不能只因為都寫著 2026 就放在同一個證據層級。"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 82,
+      "sentence_sha256": "19f9a6e6c9cc2401e8c31d704809cf3e62b8ac6e35319dbab18d6805dc092140",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "ICLR 2026 Poster，例如 [Value Flows](〔受保護內容〕"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 83,
+      "sentence_sha256": "64c513cee099524fc844037071ea250c63e2b93cf3739ec48fa07fe09909037a",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "2026 arXiv preprint，例如 [Agent-Diff](〔受保護內容〕"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 84,
+      "sentence_sha256": "22760fdfdd7652e21dd6f796a6d8c27e64d29ed4e3dc520a8859c6b53794573b",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "ICML 2026 工作坊立場論文，例如 [Interpretability Can Be Actionable](〔受保護內容〕"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 86,
+      "sentence_sha256": "d799fed9a28220a47a4394ad4280a0bcb72ffd0c07eba0d1b2a0a921ec8615b6",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "實作時，請在每張紙卡上寫下「版本日期」、「發表狀態」、「主張」、「直接證據」與「還不能下的結論」。"
+    },
+    {
+      "chapter": 20,
+      "file": "20-paper-reading-lab.md",
+      "line": 86,
+      "sentence_sha256": "6479931791ef55bd55decc07e9c7ab3e95599784c18e6244b191be83d8d7303f",
+      "status": "pass",
+      "checks": [
+        "zh-Hant-TW",
+        "terminology",
+        "punctuation",
+        "source-boundary"
+      ],
+      "text": "這比在標題旁邊寫一個「最新」有用得多。"
     }
   ]
 }

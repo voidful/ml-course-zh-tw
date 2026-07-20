@@ -70,14 +70,21 @@ function learningObjectives(chapter) {
 function referenceHTML(ref) {
   const validated = ref.validation?.validated;
   const title = ref.validation?.title || ref.title;
+  const evidenceBadges = [ref.publication_status, ref.evidence_tier]
+    .filter(Boolean)
+    .map(value => `<span class="ref-badge ref-status">${escapeHTML(value)}</span>`)
+    .join("");
+  const checked = ref.last_checked ? `<p class="reference-checked">最後人工複核：${escapeHTML(ref.last_checked)}</p>` : "";
   return `<article class="reference-card">
     <div class="reference-meta">
       <span class="ref-badge">${escapeHTML(ref.level)}</span>
       <span class="ref-badge">${ref.year}</span>
+      ${evidenceBadges}
       <span class="ref-badge ${validated ? "ref-verified" : ""}">${validated ? "建置時已核對原始頁" : "原始論文策展。請複核版本"}</span>
     </div>
     <h4><a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(title)}</a></h4>
     <p>${escapeHTML(ref.note)}</p>
+    ${checked}
   </article>`;
 }
 
@@ -93,6 +100,80 @@ function quizHTML(chapter) {
     <div class="quiz-actions"><button class="primary-button quiz-submit" type="button" disabled>檢查答案</button><span class="quiz-status" aria-live="polite"></span></div>
     <p class="quiz-feedback">${escapeHTML(q.explanation)}</p>
   </section>`;
+}
+
+function labShell(type, title, intro, body) {
+  return `<section class="lab-panel" data-lab="${type}" aria-labelledby="lab-title-${type}">
+    <div class="lab-heading">
+      <div><p class="panel-kicker">互動視覺化</p><h2 id="lab-title-${type}" class="panel-title">${title}</h2></div>
+      <span class="lab-badge" aria-hidden="true">LIVE</span>
+    </div>
+    <p class="lab-intro">${intro}</p>
+    ${body}
+  </section>`;
+}
+
+function regressionLabHTML() {
+  return labShell("regression", "用拉桿擬合一條直線", "調整權重 w 和偏置 b，觀察預測線、殘差與均方誤差如何同步改變。先猜哪一組參數會最好，再動手驗證。", `
+    <div class="lab-layout">
+      <div class="lab-controls">
+        <label class="range-control" for="regression-weight"><span>權重 w</span><output id="regression-weight-value">0.5</output></label>
+        <input id="regression-weight" type="range" min="-1" max="3" value="0.5" step="0.1">
+        <label class="range-control" for="regression-bias"><span>偏置 b</span><output id="regression-bias-value">0.0</output></label>
+        <input id="regression-bias" type="range" min="-2" max="3" value="0" step="0.1">
+        <button class="lab-reset" type="button">重設參數</button>
+        <div class="lab-metric" aria-live="polite"><span>均方誤差 MSE</span><strong id="regression-mse">5.50</strong><small id="regression-hint">試著讓誤差接近 0</small></div>
+      </div>
+      <div class="lab-canvas">
+        <svg id="regression-chart" viewBox="0 0 640 360" role="img" aria-label="資料點、回歸直線與殘差圖">
+          <g class="chart-grid"><line x1="48" y1="42" x2="48" y2="318"></line><line x1="48" y1="318" x2="610" y2="318"></line><line x1="48" y1="180" x2="610" y2="180"></line><line x1="329" y1="42" x2="329" y2="318"></line></g>
+          <g id="regression-residuals" class="residuals"></g>
+          <line id="regression-line" class="prediction-line"></line>
+          <g id="regression-points" class="data-points"></g>
+          <text x="600" y="341" class="axis-label">x</text><text x="27" y="51" class="axis-label">y</text>
+        </svg>
+      </div>
+    </div>`);
+}
+
+function attentionLabHTML() {
+  return labShell("attention", "解剖注意力權重", "選擇一個查詢詞元，再調整 softmax 溫度。先預測溫度降低時熱圖會如何變化，再觀察權重與分布熵。", `
+    <div class="attention-toolbar">
+      <fieldset><legend>查詢詞元</legend><div id="attention-query" class="segmented"></div></fieldset>
+      <div class="attention-temperature">
+        <label class="range-control" for="attention-temp"><span>softmax 溫度</span><output id="attention-temp-value">1.0</output></label>
+        <input id="attention-temp" type="range" min="0.4" max="2.5" value="1" step="0.1">
+        <button class="lab-reset" type="button">回復基準</button>
+      </div>
+    </div>
+    <div class="attention-stage">
+      <div id="attention-map" class="attention-map" role="grid" aria-label="注意力權重熱圖"></div>
+      <div class="lab-metric" aria-live="polite"><span>目前查詢最關注</span><strong id="attention-focus">學習</strong><small id="attention-entropy">分布熵 0.00</small></div>
+    </div>`);
+}
+
+function diffusionLabHTML() {
+  return labShell("diffusion", "拖動擴散時間軸", "從乾淨訊號開始，逐步混入固定雜訊。先預測何時還能辨認資料結構，再拖動時間步並比較訊號雜訊比。", `
+    <div class="diffusion-controls">
+      <label class="range-control" for="diffusion-step"><span>時間步 t</span><output id="diffusion-step-value">0 / 100</output></label>
+      <input id="diffusion-step" type="range" min="0" max="100" value="0" step="1">
+      <button class="lab-reset" type="button">回到乾淨訊號</button>
+    </div>
+    <div class="lab-canvas diffusion-canvas">
+      <svg id="diffusion-chart" viewBox="0 0 640 300" role="img" aria-label="乾淨訊號與加噪訊號曲線">
+        <line class="signal-axis" x1="30" y1="150" x2="610" y2="150"></line>
+        <polyline id="clean-signal" class="clean-signal" points=""></polyline>
+        <polyline id="noisy-signal" class="noisy-signal" points=""></polyline>
+      </svg>
+      <div class="signal-legend"><span><i class="legend-clean"></i>乾淨訊號</span><span><i class="legend-noisy"></i>目前 x<sub>t</sub></span><strong id="diffusion-snr">SNR ∞</strong></div>
+    </div>`);
+}
+
+function interactiveHTML(chapter) {
+  if (chapter.slug === "machine-learning-foundations") return regressionLabHTML();
+  if (chapter.slug === "self-attention") return attentionLabHTML();
+  if (chapter.slug === "diffusion-models") return diffusionLabHTML();
+  return "";
 }
 
 function updatesHTML(chapter) {
@@ -129,16 +210,20 @@ async function loadChapter(slug, anchor = "") {
   }
   const done = state.completed.has(chapter.slug);
   lesson.innerHTML = `<article class="lesson-inner">
-    <header>
-      <p class="breadcrumb">章節 ${chapter.order + 1} / ${state.chapters.length}</p>
-      <h1 class="lesson-title">${escapeHTML(chapter.title)}</h1>
-      <p class="lesson-lead">本頁呈現經逐句校訂的繁中教學重編稿，並以獨立區塊加入互動檢核與近期研究。</p>
-      <div class="lesson-toolbar">
-        <span class="meta-pill">約 ${chapter.minutes} 分鐘</span>
-        <span class="meta-pill">${chapter.word_count.toLocaleString("zh-TW")} 字詞單位</span>
-        <span class="meta-pill">${chapter.headings.length} 個段落節點</span>
-        <button class="complete-button ${done ? "done" : ""}" type="button">${done ? "已完成 ✓" : "標記為已完成"}</button>
+    <header class="lesson-hero">
+      <div class="hero-copy">
+        <p class="breadcrumb">章節 ${chapter.order + 1} / ${state.chapters.length}</p>
+        <h1 class="lesson-title">${escapeHTML(chapter.title)}</h1>
+        <p class="lesson-lead">從問題出發，通過可操作實驗、觀念檢核與原始論文，把方法的來由與限制串成一條路徑。</p>
+        <div class="topic-chips">${chapter.topics.slice(0, 4).map(topic => `<span>${escapeHTML(topic)}</span>`).join("")}</div>
+        <div class="lesson-toolbar">
+          <span class="meta-pill">約 ${chapter.minutes} 分鐘</span>
+          <span class="meta-pill">${chapter.word_count.toLocaleString("zh-TW")} 字詞單位</span>
+          <span class="meta-pill">${chapter.headings.length} 個段落節點</span>
+          <button class="complete-button ${done ? "done" : ""}" type="button">${done ? "已完成 ✓" : "標記為已完成"}</button>
+        </div>
       </div>
+      <div class="hero-visual" aria-hidden="true"><span class="hero-index">${String(chapter.order + 1).padStart(2, "0")}</span><i></i><i></i><i></i></div>
     </header>
     <section class="learning-objectives" aria-labelledby="objectives-title">
       <p class="panel-kicker">互動版補充</p>
@@ -146,6 +231,7 @@ async function loadChapter(slug, anchor = "") {
       <ol>${learningObjectives(chapter).map(x => `<li>${escapeHTML(x)}</li>`).join("")}</ol>
     </section>
     <section class="source-panel"><strong>來源標示：</strong>下方「經校訂教材」來自 <code>${escapeHTML(chapter.source)}</code>。對應來源主題為「${escapeHTML(chapter.source_sections.join("、"))}」。正文是教學重編，不是原書逐字轉錄。公式與程式碼維持原有記號。</section>
+    ${interactiveHTML(chapter)}
     <section class="prose" aria-label="經校訂教材"><p class="eyebrow">經校訂教材</p>${sourceHTML}</section>
     ${quizHTML(chapter)}
     ${updatesHTML(chapter)}
@@ -162,7 +248,7 @@ async function loadChapter(slug, anchor = "") {
   $("#sidebar").classList.remove("open");
   if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({block: "start"}));
   else window.scrollTo({top: 0, behavior: "auto"});
-  if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([lesson]).catch(() => {});
+  updateReadingProgress();
 }
 
 function setupChapterInteractions(chapter) {
@@ -221,7 +307,126 @@ function setupChapterInteractions(chapter) {
       document.getElementById(id)?.scrollIntoView({block: "start"});
     });
   });
+  setupInteractiveLab();
   applyGlossary($(".prose"));
+}
+
+function setupInteractiveLab() {
+  const lab = $("[data-lab]");
+  if (!lab) return;
+  if (lab.dataset.lab === "regression") setupRegressionLab(lab);
+  if (lab.dataset.lab === "attention") setupAttentionLab(lab);
+  if (lab.dataset.lab === "diffusion") setupDiffusionLab(lab);
+}
+
+function setupRegressionLab(root) {
+  const points = [[-2, -3], [-1, -1], [0, 1], [1, 3], [2, 5]];
+  const weight = $("#regression-weight", root);
+  const bias = $("#regression-bias", root);
+  const x = value => 48 + ((value + 3) / 6) * 562;
+  const y = value => 318 - ((value + 6) / 14) * 276;
+  $("#regression-points", root).innerHTML = points.map(([px, py]) => `<circle cx="${x(px)}" cy="${y(py)}" r="7"></circle>`).join("");
+
+  const update = () => {
+    const w = Number(weight.value);
+    const b = Number(bias.value);
+    $("#regression-weight-value", root).textContent = w.toFixed(1);
+    $("#regression-bias-value", root).textContent = b.toFixed(1);
+    const line = $("#regression-line", root);
+    line.setAttribute("x1", x(-3));
+    line.setAttribute("y1", y(w * -3 + b));
+    line.setAttribute("x2", x(3));
+    line.setAttribute("y2", y(w * 3 + b));
+    $("#regression-residuals", root).innerHTML = points.map(([px, py]) =>
+      `<line x1="${x(px)}" y1="${y(py)}" x2="${x(px)}" y2="${y(w * px + b)}"></line>`
+    ).join("");
+    const mse = points.reduce((sum, [px, py]) => sum + (py - (w * px + b)) ** 2, 0) / points.length;
+    $("#regression-mse", root).textContent = mse.toFixed(2);
+    $("#regression-hint", root).textContent = mse < 0.01 ? "完美擬合：w = 2，b = 1" : mse < 0.5 ? "很接近了，繼續微調" : "試著讓橙色殘差變短";
+    root.classList.toggle("lab-solved", mse < 0.01);
+  };
+  [weight, bias].forEach(input => input.addEventListener("input", update));
+  $(".lab-reset", root).addEventListener("click", () => { weight.value = "0.5"; bias.value = "0"; update(); });
+  update();
+}
+
+function softmax(values, temperature) {
+  const scaled = values.map(value => value / temperature);
+  const ceiling = Math.max(...scaled);
+  const exps = scaled.map(value => Math.exp(value - ceiling));
+  const total = exps.reduce((sum, value) => sum + value, 0);
+  return exps.map(value => value / total);
+}
+
+function setupAttentionLab(root) {
+  const tokens = ["我", "正在", "學習", "模型"];
+  const logits = [[2.8, 0.7, 1.1, 0.2], [1.0, 2.5, 1.5, 0.6], [0.5, 1.4, 3.0, 1.0], [0.3, 0.8, 1.8, 2.6]];
+  let selected = 2;
+  const query = $("#attention-query", root);
+  query.innerHTML = tokens.map((token, index) => `<button type="button" data-index="${index}" class="${index === selected ? "active" : ""}">${token}</button>`).join("");
+  const map = $("#attention-map", root);
+  map.innerHTML = `<span></span>${tokens.map(token => `<strong>${token}</strong>`).join("")}` + tokens.map((token, row) =>
+    `<strong>${token}</strong>${tokens.map((key, col) => `<span class="attention-cell" data-row="${row}" data-col="${col}" role="gridcell" aria-label="${token} 對 ${key} 的注意力"></span>`).join("")}`
+  ).join("");
+
+  const update = () => {
+    const temperature = Number($("#attention-temp", root).value);
+    $("#attention-temp-value", root).textContent = temperature.toFixed(1);
+    logits.forEach((row, rowIndex) => {
+      const weights = softmax(row, temperature);
+      weights.forEach((value, colIndex) => {
+        const cell = $(`.attention-cell[data-row="${rowIndex}"][data-col="${colIndex}"]`, root);
+        cell.style.setProperty("--weight", `${Math.round(value * 84)}%`);
+        cell.textContent = `${Math.round(value * 100)}%`;
+        cell.classList.toggle("selected-row", rowIndex === selected);
+        cell.classList.toggle("high-weight", value >= 0.38);
+      });
+    });
+    const weights = softmax(logits[selected], temperature);
+    const focus = weights.indexOf(Math.max(...weights));
+    const entropy = -weights.reduce((sum, value) => sum + value * Math.log(value), 0);
+    $("#attention-focus", root).textContent = tokens[focus];
+    $("#attention-entropy", root).textContent = `分布熵 ${entropy.toFixed(2)} · ${entropy < 0.8 ? "聚焦" : "分散"}`;
+  };
+  $$("button", query).forEach(button => button.addEventListener("click", () => {
+    selected = Number(button.dataset.index);
+    $$("button", query).forEach(item => item.classList.toggle("active", item === button));
+    update();
+  }));
+  $("#attention-temp", root).addEventListener("input", update);
+  $(".lab-reset", root).addEventListener("click", () => {
+    selected = 2;
+    $("#attention-temp", root).value = "1";
+    $$("button", query).forEach(button => button.classList.toggle("active", Number(button.dataset.index) === selected));
+    update();
+  });
+  update();
+}
+
+function setupDiffusionLab(root) {
+  const samples = Array.from({length: 60}, (_, index) => {
+    const phase = index / 59 * Math.PI * 4;
+    const clean = Math.sin(phase) * 0.82 + Math.sin(phase * 0.48) * 0.24;
+    const raw = Math.sin((index + 1) * 12.9898) * 43758.5453;
+    const noise = (raw - Math.floor(raw)) * 2 - 1;
+    return {clean, noise};
+  });
+  const slider = $("#diffusion-step", root);
+  const points = values => values.map((value, index) => `${30 + index / 59 * 580},${150 - value * 92}`).join(" ");
+  $("#clean-signal", root).setAttribute("points", points(samples.map(item => item.clean)));
+  const update = () => {
+    const step = Number(slider.value);
+    const alpha = step / 100;
+    const noisy = samples.map(item => Math.sqrt(1 - alpha) * item.clean + Math.sqrt(alpha) * item.noise);
+    $("#noisy-signal", root).setAttribute("points", points(noisy));
+    $("#diffusion-step-value", root).textContent = `${step} / 100`;
+    const snr = alpha === 0 ? "∞" : `${(10 * Math.log10((1 - alpha + 0.001) / (alpha + 0.001))).toFixed(1)} dB`;
+    $("#diffusion-snr", root).textContent = `SNR ${snr}`;
+    root.style.setProperty("--noise-level", alpha.toFixed(2));
+  };
+  slider.addEventListener("input", update);
+  $(".lab-reset", root).addEventListener("click", () => { slider.value = "0"; update(); });
+  update();
 }
 
 function applyGlossary(root) {
@@ -230,7 +435,7 @@ function applyGlossary(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-      if (node.parentElement.closest("code, pre, a, button, script, style, h1, h2, h3, h4")) return NodeFilter.FILTER_REJECT;
+      if (node.parentElement.closest("code, pre, math, a, button, script, style, h1, h2, h3, h4")) return NodeFilter.FILTER_REJECT;
       return terms.some(item => !used.has(item.term) && node.nodeValue.includes(item.term)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
@@ -389,10 +594,20 @@ function setupGlobalUI() {
     if (state.current) loadChapter(state.current.slug);
   });
 
+  window.addEventListener("scroll", updateReadingProgress, {passive: true});
+  window.addEventListener("resize", updateReadingProgress, {passive: true});
+
   window.addEventListener("hashchange", () => {
     const route = parseRoute();
     loadChapter(route.slug, route.anchor);
   });
+}
+
+function updateReadingProgress() {
+  const progress = $("#reading-progress");
+  if (!progress) return;
+  const available = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  progress.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / available))})`;
 }
 
 async function init() {

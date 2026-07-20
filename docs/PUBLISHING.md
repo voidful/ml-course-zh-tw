@@ -5,9 +5,10 @@
 - 倉庫：`voidful/ml-course-zh-tw`
 - 分支：`main`
 - 部署 workflow：`.github/workflows/pages.yml`
-- 預定網址：`https://voidful.github.io/ml-course-zh-tw/`
+- 正式網址：`https://eric-lam.com/ml-course-zh-tw/`
+- GitHub Pages 網址：`https://voidful.github.io/ml-course-zh-tw/`（依設定轉址到正式網址）
 
-本機可執行 `make publish`。發布腳本會建立或連接公開倉庫、把 Pages build type 設為 `workflow`、推送 `main`，再由 GitHub Actions 建置與部署。正式網址必須以 GitHub Pages deployment 回傳的 `page_url` 為準。倉庫尚未建立或 workflow 尚未成功時，預定網址不代表已上線。
+本機可執行 `make publish`。發布腳本會建立或連接公開倉庫、把 Pages build type 設為 `workflow`、推送 `main`，再由 GitHub Actions 建置與部署。正式網址以 GitHub Pages API 與 deployment 回傳的 `page_url` 為準。
 
 ## 發布前門檻
 

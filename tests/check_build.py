@@ -33,7 +33,13 @@ assert all(c["objectives"] for c in chapters), "Missing chapter objectives"
 assert all(c["source_sections"] for c in chapters), "Missing source-topic mapping"
 assert all(c["editorial_status"] == "sentence-reviewed" for c in chapters), "Review state drift"
 assert all(c["quiz"]["answer"] < len(c["quiz"]["options"]) for c in chapters), "Invalid quiz answer"
-assert len(refs) >= 25, "Research reference set is unexpectedly small"
+assert len(refs) >= 40, "Research reference set is unexpectedly small"
+latest_2026 = [reference for reference in refs if reference["year"] == 2026]
+assert len(latest_2026) >= 10, "2026 research radar is incomplete"
+assert all(reference.get("publication_status") for reference in latest_2026), "Missing 2026 publication status"
+assert all(reference.get("evidence_tier") for reference in latest_2026), "Missing 2026 evidence tier"
+assert all(reference.get("last_checked") == "2026-07-20" for reference in latest_2026), "2026 review date drift"
+assert len({reference["id"] for reference in refs}) == len(refs), "Duplicate research identifier"
 assert provenance["source"]["repository_snapshot"], "Missing source repository snapshot"
 assert provenance["source"]["release"] == "v1.2.4", "Unexpected source release"
 assert provenance["source"]["license"] == "CC BY-NC-SA 4.0", "Missing source license"
@@ -55,6 +61,7 @@ all_generated = [
     (SITE / "index.html").read_text("utf-8"),
     (SITE / "assets" / "app.js").read_text("utf-8"),
 ]
+math_count = 0
 for chapter in chapters:
     fragment = SITE / chapter["html_path"]
     static_page = SITE / "read" / f"{chapter['slug']}.html"
@@ -70,6 +77,23 @@ for chapter in chapters:
     assert len(soup.find_all("main")) == 1, f"Static chapter needs one main: {chapter['slug']}"
     assert len(soup.find_all("h1")) == 1, f"Static chapter needs one H1: {chapter['slug']}"
     assert soup.find("meta", attrs={"name": "viewport"}), f"Missing viewport: {chapter['slug']}"
+    if chapter["slug"] in {"machine-learning-foundations", "self-attention", "diffusion-models"}:
+        assert soup.select_one(".static-lab-fallback"), f"Missing static lab fallback: {chapter['slug']}"
+    fragment_soup = BeautifulSoup(fragment_text, "html.parser")
+    math_count += len(fragment_soup.find_all("math"))
+    assert not fragment_soup.select(".math-inline > code, .math-display > code:first-child"), (
+        f"Unrendered TeX remains in {chapter['slug']}"
+    )
+
+assert math_count >= 40, f"Expected rendered MathML formulas, found {math_count}"
+app_js = (SITE / "assets" / "app.js").read_text("utf-8")
+assert 'labShell("regression"' in app_js
+assert 'labShell("attention"' in app_js
+assert 'labShell("diffusion"' in app_js
+
+research_page = BeautifulSoup((SITE / "research.html").read_text("utf-8"), "html.parser")
+assert len(research_page.select(".research-latest")) == len(latest_2026)
+assert research_page.select_one("#research-2026")
 
 combined = "\n".join(all_generated)
 for forbidden in (

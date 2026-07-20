@@ -10,15 +10,17 @@
 - 逐句校訂紀錄。每句包含檔案、行號與 SHA-256。
 - 公開勘誤套用紀錄。
 - 全文搜尋、響應式章節導覽、深色模式、字級控制與本機閱讀進度。
+- 建置期原生 MathML；不依賴 MathJax CDN，並可展開查看 TeX 原文。
+- 線性回歸、注意力熱圖與擴散時間軸三個互動視覺化，另附無 JavaScript 靜態解讀。
 - 章節學習目標、觀念檢核、答案解釋與遷移問題。
-- 依主題策展的原始論文與資料更新。
+- 依主題策展的原始論文與資料更新，含截至 2026 年 7 月複核的研究雷達。
 - GitHub Pages 自動建置與部署 workflow。
 
 這個範圍不等於對 356 頁紙本或完整 PDF 進行頁碼對齊校樣。完整原書逐字校對需要合法取得的 PDF 文字層、頁面影像與逐頁來源對照。
 
 ## 遠端發布目標
 
-發布倉庫為 `voidful/ml-course-zh-tw`，預設分支為 `main`。`.github/workflows/pages.yml` 會在 `main` 更新後重新校訂、建置、測試並部署 GitHub Pages。預定網址為 `https://voidful.github.io/ml-course-zh-tw/`。只有在 push 成功且 Pages deployment 通過後，該網址才算正式啟用。部署方式見 `docs/PUBLISHING.md`。
+發布倉庫為 `voidful/ml-course-zh-tw`，預設分支為 `main`。`.github/workflows/pages.yml` 會在 `main` 更新後重新校訂、建置、測試並部署 GitHub Pages。正式網站為 <https://eric-lam.com/ml-course-zh-tw/>；`voidful.github.io` 網址會依 Pages 設定轉址到這個自訂網域。部署方式見 `docs/PUBLISHING.md`。
 
 ## 校訂證據
 

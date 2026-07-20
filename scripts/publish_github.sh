@@ -6,7 +6,6 @@ REPO="${GITHUB_REPOSITORY_NAME:-ml-course-zh-tw}"
 VISIBILITY="${GITHUB_VISIBILITY:-public}"
 FULL_NAME="${OWNER}/${REPO}"
 REMOTE_URL="https://github.com/${FULL_NAME}.git"
-EXPECTED_PAGES_URL="https://${OWNER}.github.io/${REPO}/"
 
 fail() {
   printf '錯誤：%s\n' "$*" >&2
@@ -65,11 +64,12 @@ else
 fi
 
 gh workflow run pages.yml --repo "$FULL_NAME" --ref main
+PAGES_URL="$(gh api "repos/${FULL_NAME}/pages" --jq .html_url)"
 
 printf '已推送：%s\n' "$REMOTE_URL"
 printf '已啟用：GitHub Pages，build_type=workflow\n'
 printf '已觸發：%s/actions/workflows/pages.yml\n' "https://github.com/${FULL_NAME}"
-printf '預期正式網址：%s\n' "$EXPECTED_PAGES_URL"
+printf '正式網址：%s\n' "$PAGES_URL"
 printf '\n檢查部署：\n'
 printf '  gh run list --repo %s --workflow pages.yml --limit 1\n' "$FULL_NAME"
 printf '  gh run watch --repo %s --exit-status\n' "$FULL_NAME"

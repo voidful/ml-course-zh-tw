@@ -23,6 +23,7 @@ from typing import Any
 try:
     import markdown
     from bs4 import BeautifulSoup
+    from latex2mathml.converter import convert as latex_to_mathml
     from opencc import OpenCC
 except ImportError as exc:  # pragma: no cover - dependency message is the useful output.
     print(f"Missing dependency: {exc}. Run: pip install -r requirements.txt", file=sys.stderr)
@@ -142,14 +143,22 @@ def protect_and_convert(text: str, converter: OpenCC) -> str:
 
 
 def render_math(text: str) -> str:
-    """Render TeX as accessible source notation without a network dependency."""
+    """Convert TeX to native MathML without a runtime network dependency."""
+
+    def convert(tex: str, display: str) -> str:
+        try:
+            return latex_to_mathml(tex, display=display)
+        except Exception as exc:
+            raise SystemExit(f"Invalid TeX expression {tex!r}: {exc}") from exc
 
     def display(match: re.Match[str]) -> str:
         tex = match.group(1).strip()
         escaped = html.escape(tex)
         return (
             f'\n<div class="math-display" role="math" aria-label="數學式：{escaped}">'
-            f'<code>{escaped}</code></div>\n'
+            f'{convert(tex, "block")}'
+            f'<details class="math-source"><summary>TeX 原文</summary>'
+            f'<code>{escaped}</code></details></div>\n'
         )
 
     def inline(match: re.Match[str]) -> str:
@@ -157,7 +166,7 @@ def render_math(text: str) -> str:
         escaped = html.escape(tex)
         return (
             f'<span class="math-inline" role="math" aria-label="數學式：{escaped}">'
-            f'<code>{escaped}</code></span>'
+            f'{convert(tex, "inline")}</span>'
         )
 
     text = DISPLAY_MATH_RE.sub(display, text)
@@ -297,6 +306,38 @@ def load_editorial_report() -> dict[str, Any]:
     return report
 
 
+def render_static_lab(chapter: Chapter) -> str:
+    """Provide a meaningful snapshot when the interactive application is unavailable."""
+
+    fallbacks = {
+        "machine-learning-foundations": (
+            "線性回歸靜態實驗",
+            "互動版可調整 w 與 b。基準設定 w = 0.5、b = 0 時，五個資料點的 MSE 是 5.50；"
+            "把參數改為 w = 2、b = 1，預測會穿過全部資料點，MSE 變成 0。這顯示最佳化是在參數空間中尋找較低損失的位置。",
+        ),
+        "self-attention": (
+            "注意力熱圖靜態實驗",
+            "互動版可選查詢詞元並改變 softmax 溫度。以「學習」為查詢、溫度 1.0 時，對「我／正在／學習／模型」的權重約為 6%／14%／70%／10%，分布熵約 0.91。降低溫度會讓最高權重更集中，但不會讓權重自動成為因果解釋。",
+        ),
+        "diffusion-models": (
+            "擴散時間軸靜態實驗",
+            "互動版可從 t = 0 拖到 t = 100。t = 0 時 xₜ 就是乾淨訊號；若在示意排程中令訊號與雜訊各占一半，SNR 約為 0 dB；接近 t = 100 時，原始結構幾乎被固定雜訊覆蓋。反向模型要學的是每一小步如何去除這些擾動。",
+        ),
+    }
+    fallback = fallbacks.get(chapter.slug)
+    if fallback is None:
+        return ""
+    title, explanation = fallback
+    return (
+        '<aside class="static-lab-fallback" aria-labelledby="static-lab-title">'
+        '<p class="panel-kicker">互動視覺化的靜態解讀</p>'
+        f'<h2 id="static-lab-title">{html.escape(title)}</h2>'
+        f'<p>{html.escape(explanation)}</p>'
+        '<p><a href="../">回到互動版操作並驗證你的預測</a></p>'
+        '</aside>'
+    )
+
+
 def render_static_chapters(chapters: list[Chapter]) -> None:
     if STATIC_CHAPTERS.exists():
         shutil.rmtree(STATIC_CHAPTERS)
@@ -333,6 +374,7 @@ def render_static_chapters(chapters: list[Chapter]) -> None:
                 '    <p>本頁是逐句校訂的繁中教學重編稿。它依官方章節主題重新組織，不是原書逐字轉錄。</p>',
                 f'    <p class="chapter-source">來源檔案：<code>{html.escape(chapter.source)}</code></p>',
                 f'    <nav class="static-nav" aria-label="章節導覽">{"".join(navigation)}</nav>',
+                f'    {render_static_lab(chapter)}',
                 f'    <article class="prose">{source_html}</article>',
                 f'    <nav class="static-nav" aria-label="章節導覽">{"".join(navigation)}</nav>',
                 "  </main>",
@@ -373,6 +415,7 @@ def render_index(chapters: list[Chapter]) -> None:
         <button id="font-toggle" class="icon-button" type="button" aria-label="調整字級">A</button>
         <button id="theme-toggle" class="icon-button" type="button" aria-label="切換深色模式">◐</button>
       </div>
+      <span id="reading-progress" class="reading-progress" aria-hidden="true"></span>
     </header>
     <div class="layout">
       <aside id="sidebar" class="sidebar" aria-label="課程章節">
@@ -403,17 +446,41 @@ def render_index(chapters: list[Chapter]) -> None:
 
 
 def render_research_page(references: list[dict[str, Any]]) -> None:
-    cards = []
-    for reference in sorted(references, key=lambda item: (item["year"], item["title"]), reverse=True):
+    def card(reference: dict[str, Any]) -> str:
         topics = "、".join(reference["topics"])
-        cards.append(
-            f'''<article class="research-entry">
-  <p class="reference-meta"><span class="ref-badge">{reference['year']}</span><span class="ref-badge">{html.escape(reference['level'])}</span></p>
-  <h2><a href="{html.escape(reference['url'])}" target="_blank" rel="noopener noreferrer">{html.escape(reference['title'])}</a></h2>
+        status = reference.get("publication_status")
+        evidence = reference.get("evidence_tier")
+        checked = reference.get("last_checked")
+        details = "".join(
+            f'<span class="ref-badge ref-status">{html.escape(str(value))}</span>'
+            for value in (status, evidence)
+            if value
+        )
+        checked_line = (
+            f'<p class="research-checked">最後複核：{html.escape(str(checked))}</p>'
+            if checked else ""
+        )
+        return f'''<article class="research-entry{' research-latest' if reference['year'] == 2026 else ''}">
+  <p class="reference-meta"><span class="ref-badge">{reference['year']}</span><span class="ref-badge">{html.escape(reference['level'])}</span>{details}</p>
+  <h3><a href="{html.escape(reference['url'])}" target="_blank" rel="noopener noreferrer">{html.escape(reference['title'])}</a></h3>
   <p>{html.escape(reference['note'])}</p>
   <p class="update-note">主題：{html.escape(topics)}</p>
+  {checked_line}
 </article>'''
-        )
+
+    latest = sorted(
+        (reference for reference in references if reference["year"] == 2026),
+        key=lambda item: item["title"],
+    )
+    foundations = sorted(
+        (reference for reference in references if reference["year"] != 2026),
+        key=lambda item: (item["year"], item["title"]),
+        reverse=True,
+    )
+    checked_dates = [item["last_checked"] for item in latest if item.get("last_checked")]
+    cutoff = max(checked_dates, default="2026-07-20")
+    accepted = sum(item.get("evidence_tier") == "已接受會議論文" for item in latest)
+    preprints = sum(item.get("evidence_tier") == "尚待正式審查" for item in latest)
     document = f'''<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -428,8 +495,25 @@ def render_research_page(references: list[dict[str, Any]]) -> None:
     <p class="eyebrow">獨立補充</p>
     <h1>研究更新與原始論文</h1>
     <p>這一頁把基礎教材與外部更新分開。清單優先連到原始論文頁。年份較新不代表證據較強，閱讀時仍需檢查資料、基線、消融與可重現性。</p>
+    <div class="research-summary" aria-label="研究資料摘要">
+      <p><strong>{len(latest)}</strong><span>筆 2026 研究</span></p>
+      <p><strong>{accepted}</strong><span>篇已接受會議論文</span></p>
+      <p><strong>{preprints}</strong><span>篇 preprint</span></p>
+      <p><strong>{html.escape(cutoff)}</strong><span>最後人工複核</span></p>
+    </div>
     <p><a href="./">返回課程</a></p>
-    <div class="research-index">{''.join(cards)}</div>
+    <section class="research-group" aria-labelledby="research-2026">
+      <p class="eyebrow">研究雷達</p>
+      <h2 id="research-2026">2026：分清楚發表狀態再讀結論</h2>
+      <p>會議論文、工作坊立場論文與 arXiv preprint 分開標示；「2026」只代表複核範圍，不代表品質排序。</p>
+      <div class="research-index">{''.join(card(item) for item in latest)}</div>
+    </section>
+    <section class="research-group" aria-labelledby="research-foundations">
+      <p class="eyebrow">演化路徑</p>
+      <h2 id="research-foundations">基礎工作與近年方法</h2>
+      <p>先讀建立問題與方法的核心來源，再把 2026 更新放回它們所延伸的脈絡。</p>
+      <div class="research-index">{''.join(card(item) for item in foundations)}</div>
+    </section>
   </main>
 </body>
 </html>'''
