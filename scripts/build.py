@@ -257,6 +257,34 @@ def headings_from_html(html_text: str) -> list[dict[str, Any]]:
     return headings
 
 
+def quiz_text(value: str) -> str:
+    """Treat prose as text, converting only delimited inline math."""
+    chunks = []
+    pos = 0
+    for match in INLINE_MATH_RE.finditer(value):
+        chunks.append(html.escape(value[pos:match.start()]))
+        chunks.append(render_math(match.group()))
+        pos = match.end()
+    chunks.append(html.escape(value[pos:]))
+    return "".join(chunks)
+
+
+def prepare_quiz(slug: str, title: str, text: str) -> dict[str, Any]:
+    matches = [quiz for quiz in QUIZ_BANK if quiz.get("slug") == slug]
+    if len(matches) > 1:
+        raise ValueError(f"Multiple quizzes assigned to {slug}")
+    quiz = matches[0].copy() if matches else select_quiz(title, text)
+    # Saved choices are meaningful only for this exact question and option order.
+    content = [quiz[key] for key in ("question", "options", "answer", "explanation")]
+    quiz["revision"] = hashlib.sha256(json.dumps(content).encode()).hexdigest()[:16]
+    quiz["rendered"] = {
+        "question": quiz_text(quiz["question"]),
+        "options": [quiz_text(option) for option in quiz["options"]],
+        "explanation": quiz_text(quiz["explanation"]),
+    }
+    return quiz
+
+
 def select_quiz(title: str, text: str) -> dict[str, Any]:
     haystack = f"{title} {text[:12000]}".lower()
     scored: list[tuple[int, dict[str, Any]]] = []
@@ -615,7 +643,7 @@ def build(source: Path) -> dict[str, Any]:
                 text=text[:80000],
                 headings=headings_from_html(body_html),
                 objectives=list(item["objectives"]),
-                quiz=select_quiz(item["title"], text),
+                quiz=prepare_quiz(item["slug"], item["title"], text),
                 topics=list(item["topics"]),
                 references=references,
                 interaction=interaction.copy() if interaction else None,

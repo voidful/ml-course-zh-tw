@@ -172,6 +172,29 @@ def main() -> int:
         assert "0.25" in page.locator("#convolution-equation").inner_text()
         page.locator('#chapter-nav a[href="#/chapter/self-attention"]').click()
         page.wait_for_selector('[data-lab="attention"]')
+        page.locator(".skip-link").focus()
+        page.keyboard.press("Enter")
+        assert page.evaluate("location.hash") == "#/chapter/self-attention"
+        assert page.evaluate("document.activeElement.id") == "lesson"
+        assert page.locator(".quiz-question math").count() == 1
+        page.locator(".quiz-option input").nth(1).check()
+        page.locator(".quiz-submit").click()
+        assert "答對" in page.locator(".quiz-status").inner_text()
+        page.locator('#chapter-nav a[href="#/chapter/transformer"]').click()
+        page.wait_for_function("document.querySelector('.lesson-title').innerText.includes('第 7 章')")
+        assert not page.locator(".quiz-feedback").is_visible()
+        page.locator("#search-toggle").click()
+        for query in ("Self-Attention", "Ｓｅｌｆ－Ａｔｔｅｎｔｉｏｎ", "self attention", "自注意力"):
+            page.locator("#search-input").fill(query)
+            assert page.locator(".search-result").first.get_attribute("href") == "#/chapter/self-attention"
+        page.locator("#search-input").press("Enter")
+        page.wait_for_selector('[data-lab="attention"]')
+        assert page.locator(".quiz-option input").nth(1).is_checked()
+        assert page.locator(".quiz-feedback").is_visible()
+        page.locator(".quiz-retry").click()
+        assert page.locator(".quiz-option input:checked").count() == 0
+        assert not page.locator(".quiz-feedback").is_visible()
+        assert page.locator(".attention-table-wrap").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
         assert page.locator(".attention-cell").count() == 16
         page.locator("#attention-temp").evaluate(
             "el => { el.value = '0.4'; el.dispatchEvent(new Event('input', {bubbles: true})); }"
@@ -228,6 +251,10 @@ def main() -> int:
         page.wait_for_selector('[data-lab="convolution"]')
         page.locator('[data-output="8"]').click()
         assert page.locator("#convolution-position").inner_text() == "2,2"
+        page.locator("#menu-toggle").click()
+        page.locator('#chapter-nav a[href="#/chapter/self-attention"]').click()
+        page.wait_for_selector('[data-lab="attention"]')
+        assert page.locator(".attention-table-wrap").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
         mobile_layout = page.evaluate("""() => {
           const rect = document.querySelector('.lesson-hero').getBoundingClientRect();
           return {

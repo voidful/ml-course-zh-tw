@@ -325,19 +325,28 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
 .return-bar-track { position: relative; align-self: stretch; min-height: 100px; overflow: hidden; border-radius: 7px; background: var(--surface-2); }
 .return-bar-track i { position: absolute; right: 0; bottom: 0; left: 0; min-height: 3px; background: var(--accent); transition: height .16s ease; }
 
-.attention-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-.attention-toolbar fieldset, .attention-temperature { margin: 0; padding: .8rem 1rem 1rem; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.attention-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.attention-toolbar fieldset, .attention-temperature { min-width: 0; margin: 0; padding: .8rem 1rem 1rem; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
 .attention-toolbar legend { padding: 0 .25rem; color: var(--muted); font-size: .75rem; font-weight: 750; }
 .segmented { display: flex; flex-wrap: wrap; gap: .35rem; }
 .segmented button { padding: .4rem .68rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
 .segmented button.active { border-color: var(--accent); background: var(--accent); color: white; }
 .attention-temperature { display: grid; gap: .5rem; }
-.attention-stage { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 1rem; }
+.attention-stage { display: grid; grid-template-columns: minmax(0, 1fr) 152px; gap: 1rem; }
 .attention-table-wrap { min-width: 0; overflow-x: auto; }
-.attention-map { min-width: 500px; border-collapse: separate; border-spacing: .35rem; table-layout: fixed; }
+.attention-map { width: 100%; border-collapse: separate; border-spacing: .35rem; table-layout: fixed; }
 .attention-map th { padding: .25rem; border: 0; background: transparent; color: var(--muted); text-align: center; font-size: .72rem; }
 .attention-cell { height: 58px; padding: .2rem; border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line)); border-radius: 9px; background: color-mix(in srgb, var(--accent) var(--weight), var(--surface)); color: var(--text); text-align: center; font-size: .72rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.attention-cell.high-weight { color: white; }
+.attention-cell.high-weight {
+  background: color-mix(in srgb, var(--accent-strong) var(--weight), var(--accent));
+  color: var(--surface);
+}
+.attention-map .attention-cell, .attention-map th { vertical-align: middle; }
+.attention-toolbar .segmented button { min-height: 44px; }
+html[data-theme="dark"] :is(.segmented button.active, .primary-button, .complete-button.done,
+                            .complete-button:hover, .lab-badge, .chapter-link.complete .chapter-number) {
+  color: var(--surface);
+}
 .attention-cell.selected-row { outline: 2px solid var(--warm); outline-offset: 1px; }
 .attention-stage .lab-metric { margin: 0; align-content: center; }
 
@@ -393,13 +402,20 @@ h1:hover .headerlink, h2:hover .headerlink, h3:hover .headerlink, h4:hover .head
 .glossary-tooltip strong, .glossary-tooltip span { display: block; }
 .glossary-tooltip span { margin-top: .18rem; opacity: .82; font-size: .73rem; }
 
+.quiz-panel { scroll-margin-top: 86px; }
+.quiz-jump { color: var(--accent-strong); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.quiz-note { font-size: .84rem; color: var(--muted); margin: .8rem 0 0; }
 .quiz-question { margin: .35rem 0 1rem; font-weight: 750; }
 .quiz-options { display: grid; gap: .55rem; }
 .quiz-option { display: grid; grid-template-columns: 22px 1fr; gap: .65rem; align-items: start; padding: .68rem .75rem; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .quiz-option:hover { background: var(--surface-2); }
+.quiz-actions button { min-height: 44px; }
+.quiz-option.correct span::after, .quiz-option.incorrect span::after { display: block; font-size: .8rem; font-weight: 700; }
+.quiz-option.correct span::after { content: "正確答案"; color: var(--accent-strong); }
+.quiz-option.incorrect span::after { content: "你的選擇"; }
 .quiz-option.correct { border-color: var(--accent); background: var(--accent-soft); }
 .quiz-option.incorrect { border-color: var(--warm); background: var(--warm-soft); }
-.quiz-actions { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; }
+.quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1rem; }
 .primary-button { padding: .55rem .9rem; border: 0; border-radius: 9px; background: var(--accent); color: white; font-weight: 750; cursor: pointer; }
 .primary-button:disabled { opacity: .5; cursor: not-allowed; }
 .quiz-feedback { display: none; margin: .9rem 0 0; padding: .75rem .85rem; border-radius: 9px; background: var(--surface-2); }
@@ -465,6 +481,10 @@ mark { padding: 0 .08em; border-radius: 3px; background: var(--warm-soft); color
   .layout { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
   .toc-panel { display: none; }
 }
+@media (max-width: 940px), (min-width: 1181px) and (max-width: 1230px) {
+  .attention-stage { grid-template-columns: minmax(0, 1fr); }
+  .attention-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 780px) {
   .mobile-only { display: inline-grid; place-items: center; }
   .topbar { height: 64px; padding: 0 .7rem; }
@@ -486,11 +506,17 @@ mark { padding: 0 .08em; border-radius: 3px; background: var(--warm-soft); color
   .lab-layout, .attention-stage, .attention-toolbar, .convolution-layout, .return-toolbar { grid-template-columns: 1fr; }
   .matrix-pair { grid-template-columns: minmax(150px, 1fr) minmax(88px, .55fr); }
   .diffusion-controls { grid-template-columns: 1fr; }
-  .attention-cell { min-height: 48px; font-size: .64rem; }
+  .attention-map { border-spacing: .23rem; }
+  .attention-map th { padding: 0; font-size: .7rem; }
+  .attention-cell { padding: 0; height: 48px; font-size: .75rem; border-radius: 6px; }
+  .attention-cell.selected-row { outline-offset: 0; }
   .research-summary { grid-template-columns: 1fr 1fr; }
   .lesson-nav { grid-template-columns: 1fr; }
   .lesson-nav a:last-child { text-align: left; }
   .search-dialog { padding: .85rem; }
+}
+@media (max-width: 380px) {
+  .topbar .brand-mark { display: none; }
 }
 @media print {
   .topbar, .sidebar, .toc-panel, .complete-button, .quiz-actions, .lesson-nav, .copy-code, .lab-reset, .math-explore-toggle, .math-explorer, input[type="range"] { display: none !important; }

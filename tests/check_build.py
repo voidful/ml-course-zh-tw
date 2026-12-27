@@ -30,6 +30,18 @@ assert editorial["chapters"] == 20, "Editorial report chapter count mismatch"
 assert len(editorial["chapter_files"]) == 20, "Editorial file hashes are incomplete"
 assert len({c["slug"] for c in chapters}) == 20, "Duplicate chapter slug"
 assert [c["id"] for c in chapters] == [c["id"] for c in manifest["chapters"]], "Manifest order drift"
+assert len({c["quiz"]["question"] for c in chapters}) == len(chapters), "Repeated concept check"
+for chapter in chapters:
+    quiz = chapter["quiz"]
+    assert quiz["slug"] == chapter["slug"], f"Wrong concept check for {chapter['slug']}"
+    assert 0 <= quiz["answer"] < len(quiz["options"])
+    assert len(set(quiz["options"])) == len(quiz["options"])
+    assert len(quiz["revision"]) == 16
+    rendered = quiz["rendered"]
+    fields = [rendered["question"], *rendered["options"], rendered["explanation"]]
+    assert all("$" not in value for value in fields), f"Raw TeX in {chapter['slug']} quiz"
+    if "$" in quiz["question"]:
+        assert "<math" in rendered["question"]
 assert all(c["objectives"] for c in chapters), "Missing chapter objectives"
 assert all(c["source_sections"] for c in chapters), "Missing source-topic mapping"
 assert all(c["editorial_status"] == "sentence-reviewed" for c in chapters), "Review state drift"

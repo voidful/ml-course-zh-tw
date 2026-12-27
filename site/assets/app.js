@@ -1,9 +1,32 @@
+// Local settings are optional. A blocked or malformed entry must not prevent reading.
+function readSetting(key) {
+  try { return localStorage.getItem(key); }
+  catch { return null; }
+}
+
+function readJSON(key) {
+  try { return JSON.parse(readSetting(key)); }
+  catch { return null; }
+}
+
+function writeSetting(key, value) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+    return true;
+  } catch { return false; }
+}
+
+const savedProgress = readJSON("leedl-progress-v1");
+const quizKey = slug => `leedl-quiz-v1:${slug}`;
+const lastChapterKey = "leedl-last-chapter-v1";
+
 const state = {
   chapters: [],
   glossary: [],
   provenance: null,
   current: null,
-  completed: new Set(JSON.parse(localStorage.getItem("leedl-progress-v1") || "[]")),
+  completed: new Set(Array.isArray(savedProgress) ? savedProgress : []),
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -20,7 +43,9 @@ function showToast(message) {
 }
 
 function saveProgress() {
-  localStorage.setItem("leedl-progress-v1", JSON.stringify([...state.completed]));
+  if (!writeSetting("leedl-progress-v1", JSON.stringify([...state.completed]))) {
+    showToast("瀏覽器無法儲存進度，這次的變更只在本頁有效。");
+  }
   renderProgress();
 }
 
@@ -52,7 +77,8 @@ function parseRoute() {
   const raw = location.hash.slice(1);
   const [path, anchor = ""] = raw.split("#", 2);
   const match = path.match(/^\/chapter\/([^/]+)/);
-  const fallback = state.chapters[0]?.slug;
+  const saved = readSetting(lastChapterKey);
+  const fallback = state.chapters.find(c => c.slug === saved)?.slug || state.chapters[0]?.slug;
   return { slug: decodeURIComponent(match?.[1] || fallback || ""), anchor: decodeURIComponent(anchor || "") };
 }
 
@@ -90,15 +116,24 @@ function referenceHTML(ref) {
 
 function quizHTML(chapter) {
   const q = chapter.quiz;
-  return `<section class="quiz-panel" aria-labelledby="quiz-title">
+  // The build escapes prose before inserting MathML. Support older chapter files too.
+  const view = q.rendered || {
+    question: escapeHTML(q.question), options: q.options.map(escapeHTML), explanation: escapeHTML(q.explanation)
+  };
+  return `<section id="quiz" tabindex="-1" class="quiz-panel" aria-labelledby="quiz-title">
     <p class="panel-kicker">互動版補充</p>
     <h2 id="quiz-title" class="panel-title">觀念檢核</h2>
-    <p class="quiz-question">${escapeHTML(q.question)}</p>
+    <p class="quiz-question">${view.question}</p>
     <div class="quiz-options" role="radiogroup" aria-label="答案選項">
-      ${q.options.map((option, index) => `<label class="quiz-option"><input type="radio" name="quiz-${escapeHTML(chapter.slug)}" value="${index}"><span>${escapeHTML(option)}</span></label>`).join("")}
+      ${view.options.map((option, index) => `<label class="quiz-option"><input type="radio" name="quiz-${escapeHTML(chapter.slug)}" value="${index}"><span>${option}</span></label>`).join("")}
     </div>
-    <div class="quiz-actions"><button class="primary-button quiz-submit" type="button" disabled>檢查答案</button><span class="quiz-status" aria-live="polite"></span></div>
-    <p class="quiz-feedback">${escapeHTML(q.explanation)}</p>
+    <div class="quiz-actions">
+      <button class="primary-button quiz-submit" type="button" disabled>檢查答案</button>
+      <button class="primary-button quiz-retry" type="button" hidden>重新作答</button>
+      <span class="quiz-status" role="status"></span>
+    </div>
+    <p class="quiz-feedback">${view.explanation}</p>
+    <p class="quiz-note">作答結果會儲存在這個瀏覽器。章節進度請另按「標記為已完成」。</p>
   </section>`;
 }
 
@@ -304,6 +339,7 @@ async function loadChapter(slug, anchor = "") {
     return;
   }
   if (requestId !== state.loadRequestId) return;
+  writeSetting(lastChapterKey, chapter.slug);
   const done = state.completed.has(chapter.slug);
   lesson.innerHTML = `<article class="lesson-inner">
     <header class="lesson-hero">
@@ -316,6 +352,7 @@ async function loadChapter(slug, anchor = "") {
           <span class="meta-pill">約 ${chapter.minutes} 分鐘</span>
           <span class="meta-pill">${chapter.word_count.toLocaleString("zh-TW")} 字詞單位</span>
           <span class="meta-pill">${chapter.headings.length} 個段落節點</span>
+          <a class="quiz-jump" href="#/chapter/${encodeURIComponent(chapter.slug)}#quiz">前往觀念檢核</a>
           <button class="complete-button ${done ? "done" : ""}" type="button">${done ? "已完成 ✓" : "標記為已完成"}</button>
         </div>
       </div>
@@ -357,21 +394,65 @@ function setupChapterInteractions(chapter) {
     saveProgress();
   });
 
+  $(".quiz-jump").addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(null, "", event.currentTarget.hash);
+    $("#quiz").focus({preventScroll: true});
+    $("#quiz").scrollIntoView({block: "start"});
+  });
+
   const options = $$(".quiz-option");
   const submit = $(".quiz-submit");
+  const retry = $(".quiz-retry");
+  const note = $(".quiz-note");
+  const defaultNote = note.textContent;
+  const key = quizKey(chapter.slug);
+  const {answer, revision} = chapter.quiz;
+  const showResult = index => {
+    options.forEach((option, i) => {
+      const input = $("input", option);
+      input.checked = i === index;
+      input.disabled = true;
+      option.classList.toggle("correct", i === answer);
+      option.classList.toggle("incorrect", i === index && i !== answer);
+    });
+    $(".quiz-status").textContent = index === answer ? "答對了" : `再想一想。正確答案是第 ${answer + 1} 項。`;
+    $(".quiz-feedback").classList.add("show");
+    submit.hidden = true;
+    retry.hidden = false;
+    $(".quiz-jump").textContent = "回顧作答結果";
+  };
+  const saved = readJSON(key);
+  if (revision && saved?.revision === revision && Number.isInteger(saved.index) && options[saved.index]) {
+    showResult(saved.index);
+  }
   options.forEach(option => option.addEventListener("change", () => { submit.disabled = false; }));
-  submit?.addEventListener("click", () => {
+  submit.addEventListener("click", () => {
     const selected = $("input:checked", $(".quiz-options"));
     if (!selected) return;
     const index = Number(selected.value);
-    options.forEach((option, i) => {
-      option.classList.toggle("correct", i === chapter.quiz.answer);
-      option.classList.toggle("incorrect", i === index && i !== chapter.quiz.answer);
-      $("input", option).disabled = true;
+    showResult(index);
+    if (!revision || !writeSetting(key, JSON.stringify({revision, index}))) {
+      note.textContent = "這個瀏覽器無法儲存本次作答。請在離開前讀完解析。";
+    }
+    retry.focus({preventScroll: true});
+  });
+  retry.addEventListener("click", () => {
+    options.forEach(option => {
+      const input = $("input", option);
+      input.disabled = false;
+      input.checked = false;
+      option.classList.remove("correct", "incorrect");
     });
-    $(".quiz-status").textContent = index === chapter.quiz.answer ? "答對了" : "再檢查核心假設";
-    $(".quiz-feedback").classList.add("show");
+    $(".quiz-feedback").classList.remove("show");
+    $(".quiz-status").textContent = "";
+    $(".quiz-jump").textContent = "前往觀念檢核";
+    note.textContent = writeSetting(key, null) ? defaultNote : "無法清除已儲存的作答。";
+    retry.hidden = true;
+    submit.hidden = false;
     submit.disabled = true;
+    $("input", options[0]).focus();
   });
 
   $$("pre", $(".prose")).filter(pre => !pre.closest(".math-source")).forEach(pre => {
@@ -888,6 +969,10 @@ function highlight(value, query) {
   return escapeHTML(value).replace(pattern, match => `<mark>${match}</mark>`);
 }
 
+function searchTerm(value) {
+  return normalize(value).replace(/[\s_\u2010-\u2015-]+/g, "");
+}
+
 function search(query) {
   const q = normalize(query);
   const results = $("#search-results");
@@ -895,11 +980,26 @@ function search(query) {
     results.innerHTML = `<div class="search-empty">可搜尋章名、段落、術語與教材內文。按 <kbd>Esc</kbd> 關閉。</div>`;
     return;
   }
+  // Chapter slugs and glossary entries supply English equivalents even when
+  // a Traditional Chinese lesson contains only the translated term.
+  const term = searchTerm(q);
+  const translations = term ? state.glossary
+    .filter(entry => searchTerm(entry.en || "") === term)
+    .map(entry => normalize(entry.term)) : [];
   const ranked = state.chapters.map(chapter => {
     const title = normalize(chapter.title);
     const headings = normalize(chapter.headings.map(h => h.text).join(" "));
     const text = normalize(chapter.text);
     let score = 0;
+    const slug = searchTerm(chapter.slug);
+    if (term && slug === term) score += 90;
+    else if (term && slug.includes(term)) score += 16;
+    if (term && chapter.topics.some(topic => searchTerm(topic) === term)) score += 8;
+    for (const translated of translations) {
+      if (title.includes(translated)) score += 30;
+      else if (headings.includes(translated)) score += 12;
+      else if (text.includes(translated)) score += 3;
+    }
     if (title.includes(q)) score += 30;
     if (headings.includes(q)) score += 12;
     const matches = text.split(q).length - 1;
@@ -913,6 +1013,12 @@ function search(query) {
 }
 
 function setupGlobalUI() {
+  $(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    const lesson = $("#lesson");
+    lesson.focus({preventScroll: true});
+    lesson.scrollIntoView({block: "start"});
+  });
   $("#menu-toggle").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
   document.addEventListener("click", event => {
     if (innerWidth <= 780 && $("#sidebar").classList.contains("open") && !event.target.closest("#sidebar, #menu-toggle")) $("#sidebar").classList.remove("open");
@@ -923,34 +1029,41 @@ function setupGlobalUI() {
   const openSearch = () => { dialog.showModal(); setTimeout(() => input.focus(), 0); search(input.value); };
   $("#search-toggle").addEventListener("click", openSearch);
   input.addEventListener("input", () => search(input.value));
+  input.addEventListener("keydown", event => {
+    if (event.isComposing || event.key !== "Enter") return;
+    event.preventDefault();
+    $(".search-result")?.click();
+  });
   document.addEventListener("keydown", event => {
     if ((event.key === "/" && !event.target.matches("input, textarea")) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k")) {
       event.preventDefault(); openSearch();
     }
   });
 
-  const storedTheme = localStorage.getItem("leedl-theme");
-  if (storedTheme) document.documentElement.dataset.theme = storedTheme;
+  const storedTheme = readSetting("leedl-theme");
+  if (["light", "dark"].includes(storedTheme)) document.documentElement.dataset.theme = storedTheme;
   else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
   $("#theme-toggle").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("leedl-theme", next);
+    writeSetting("leedl-theme", next);
   });
 
   const sizes = ["1rem", "1.1rem", "1.2rem"];
-  let sizeIndex = Number(localStorage.getItem("leedl-font-index") || 0) % sizes.length;
+  const storedSize = Number(readSetting("leedl-font-index"));
+  let sizeIndex = Number.isInteger(storedSize) && sizes[storedSize] ? storedSize : 0;
   document.documentElement.style.setProperty("--reading-size", sizes[sizeIndex]);
   $("#font-toggle").addEventListener("click", () => {
     sizeIndex = (sizeIndex + 1) % sizes.length;
     document.documentElement.style.setProperty("--reading-size", sizes[sizeIndex]);
-    localStorage.setItem("leedl-font-index", sizeIndex);
+    writeSetting("leedl-font-index", sizeIndex);
     showToast(`教材字級 ${Math.round(parseFloat(sizes[sizeIndex]) * 100)}%`);
   });
 
   $("#reset-progress").addEventListener("click", () => {
-    if (!confirm("要清除這個瀏覽器中的全部學習進度嗎？")) return;
+    if (!confirm("要清除這個瀏覽器中的章節完成記號及全部作答紀錄嗎？")) return;
     state.completed.clear(); saveProgress();
+    for (const chapter of state.chapters) writeSetting(quizKey(chapter.slug), null);
     if (state.current) loadChapter(state.current.slug);
   });
 
@@ -982,7 +1095,7 @@ async function init() {
     state.provenance = provenance;
     renderNavigation();
     setupGlobalUI();
-    if (!location.hash) location.replace(`#/chapter/${encodeURIComponent(chapters[0].slug)}`);
+    if (!location.hash) location.replace(`#/chapter/${encodeURIComponent(parseRoute().slug)}`);
     else {
       const route = parseRoute();
       await loadChapter(route.slug, route.anchor);

@@ -1,9 +1,58 @@
-"""Small concept checks selected by chapter keywords."""
+"""One concept check per chapter, with keyword fallbacks for other material."""
 from __future__ import annotations
 
 QUIZ_BANK = [
     {
+        "slug": "practical-methodology",
+        "keywords": ["驗證集", "測試集", "交叉驗證"],
+        "question": "每次看完測試分數就修改超參數。要保留一次獨立評估，接下來該怎麼做？",
+        "options": ["把測試集加進訓練集後再打分數", "選擇測試分數最高的版本直接報告", "用驗證集選模型，另留未參與選擇的資料做最後評估", "把已看過的測試分數取平均"],
+        "answer": 2,
+        "explanation": "測試結果一旦影響模型選擇，就參與了開發。把調參和最後評估用的資料分開，才能觀察對未見資料的表現。",
+    },
+    {
+        "slug": "transformer",
+        "keywords": ["因果遮罩", "解碼器", "decoder"],
+        "question": "訓練自迴歸 Transformer 解碼器時，因果遮罩會擋住哪一類資訊？",
+        "options": ["當前位置以前的詞元", "編碼器提供的整段來源文字", "當前位置的位置編碼", "目標序列中位於當前位置之後的詞元"],
+        "answer": 3,
+        "explanation": "在解碼器自注意力中，位置 $t$ 只能讀取到 $t$ 為止的詞元，避免訓練時提前看到未來的答案。",
+    },
+    {
+        "slug": "autoencoders",
+        "keywords": ["自動編碼器", "autoencoder", "重建誤差"],
+        "question": "把圖片送進自動編碼器，要求輸出盡量接近原圖。哪一項最直接衡量這個訓練目標？",
+        "options": ["分類結果和類別標籤之間的差距", "編碼器參數的總數", "原圖和解碼器輸出之間的重建誤差", "不同圖片的檔案大小差距"],
+        "answer": 2,
+        "explanation": "重建任務以輸入為目標。比較原圖與經過瓶頸後還原的圖片，就能衡量重建時丟失的資訊。",
+    },
+    {
+        "slug": "continual-learning",
+        "keywords": ["終身學習", "災難性遺忘", "continual learning"],
+        "question": "依序學習 A、B 兩個任務。學完 B 後，要判斷是否發生災難性遺忘，還缺哪項比較？",
+        "options": ["B 的訓練速度和模型大小", "A 和 B 的訓練樣本數", "兩個任務各有幾種類別", "學 B 前後在同一份 A 測試資料上的表現"],
+        "answer": 3,
+        "explanation": "遺忘指原本具備的能力退步。固定 A 的評估方式，比較學習 B 前後的分數，才能直接觀察舊能力是否下降。",
+    },
+    {
+        "slug": "chatgpt-and-llms",
+        "keywords": ["指令微調", "instruction tuning", "大型語言模型"],
+        "question": "希望模型按指定欄位整理會議紀錄。哪一組資料最直接示範指令微調所需的行為？",
+        "options": ["一批沒有整理指令的原始會議逐字稿", "模型的參數數量與推論時間", "每份逐字稿、整理指令及符合欄位要求的理想回覆", "只有每份會議紀錄的字數"],
+        "answer": 2,
+        "explanation": "指令微調用輸入和理想回覆示範任務。這裡的示範要包含如何從逐字稿擷取資訊並依指定格式排列。",
+    },
+    {
+        "slug": "paper-reading-lab",
+        "keywords": ["消融實驗", "ablation", "論文閱讀"],
+        "question": "論文同時加入新資料、損失函數與解碼器後分數上升。要查解碼器在這個組合中的貢獻，應補哪項實驗？",
+        "options": ["只增加完整模型的訓練時間", "換一個評估資料集後重測完整模型", "同時移除新資料與新解碼器", "固定其他條件，只換回原本的解碼器再比較"],
+        "answer": 3,
+        "explanation": "一次更動一個元件，才能把差異連回要檢驗的假設。這個結果只說明解碼器在其餘條件固定時的貢獻。",
+    },
+    {
         "keywords": ["regression", "迴歸", "回归"],
+        "slug": "machine-learning-foundations",
         "question": "驗證集誤差開始上升，但訓練集誤差仍持續下降。哪一個解釋最合理？",
         "options": ["模型正在擬合不足", "模型可能開始過度擬合", "學習率一定等於零", "資料一定沒有雜訊"],
         "answer": 1,
@@ -11,6 +60,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["classification", "分類", "分类", "softmax"],
+        "slug": "deep-learning-foundations",
         "question": "多類別分類中的 softmax 主要做什麼？",
         "options": ["直接移除錯誤標籤", "將 logits 轉成總和為一的非負值", "保證模型校準良好", "讓所有類別機率相同"],
         "answer": 1,
@@ -25,6 +75,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["convolution", "cnn", "卷積", "卷积"],
+        "slug": "convolutional-neural-networks",
         "question": "卷積層相較於全連接層的核心結構偏置是什麼？",
         "options": ["每個位置使用完全不同的權重", "局部連接與權重共享", "輸出一定與輸入同尺寸", "不需要非線性函數"],
         "answer": 1,
@@ -32,6 +83,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["attention", "transformer", "注意力"],
+        "slug": "self-attention",
         "question": "縮放點積注意力使用 $1/\\sqrt{d_k}$ 的主要目的為何？",
         "options": ["減少序列長度", "控制點積尺度，避免 softmax 過度飽和", "移除位置資訊", "保證注意力矩陣稀疏"],
         "answer": 1,
@@ -39,6 +91,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["rnn", "recurrent", "循環", "循环", "lstm"],
+        "slug": "recurrent-neural-networks",
         "question": "長序列中的梯度消失最直接影響哪一件事？",
         "options": ["模型無法建立任何輸出", "遠距依賴較難透過梯度學習", "批次一定變大", "詞彙表會自動縮小"],
         "answer": 1,
@@ -46,6 +99,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["gan", "生成對抗", "生成对抗"],
+        "slug": "generative-models-and-gan",
         "question": "GAN 的 mode collapse 指什麼現象？",
         "options": ["鑑別器參數全部為零", "生成器只涵蓋資料分布中的少數模式", "訓練資料完全消失", "輸入維度必然過高"],
         "answer": 1,
@@ -53,6 +107,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["diffusion", "擴散", "扩散", "generative"],
+        "slug": "diffusion-models",
         "question": "擴散模型的反向過程通常學習什麼？",
         "options": ["逐步移除雜訊的條件轉移", "一次精確排序所有資料", "把所有圖像壓成同一向量", "固定分類邊界"],
         "answer": 0,
@@ -60,6 +115,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["self-supervised", "自監督", "自监督"],
+        "slug": "self-supervised-learning",
         "question": "自監督式學習的監督訊號主要來自哪裡？",
         "options": ["只來自人工標註", "由資料本身的結構建立", "只來自強化學習獎勵", "完全不使用目標函數"],
         "answer": 1,
@@ -67,6 +123,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["reinforcement", "強化學習", "强化学习", "dqn"],
+        "slug": "reinforcement-learning",
         "question": "折扣因子 $\\gamma$ 變小時，代理人通常會如何改變？",
         "options": ["更重視近期回報", "更重視極遠期回報", "狀態空間必然變小", "策略一定變成隨機"],
         "answer": 0,
@@ -81,6 +138,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["explain", "interpret", "可解釋", "可解释", "xai"],
+        "slug": "explainable-machine-learning",
         "question": "特徵歸因圖最安全的解讀是什麼？",
         "options": ["它直接證明因果關係", "它描述特定方法下輸入與輸出的敏感度或貢獻", "它保證模型沒有偏誤", "它等同於人類推理過程"],
         "answer": 1,
@@ -88,6 +146,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["adversarial", "對抗", "对抗"],
+        "slug": "adversarial-attacks",
         "question": "對抗式樣本揭示的核心問題為何？",
         "options": ["模型在某些小擾動下可能不穩健", "所有資料都標註錯誤", "神經網路無法微分", "輸入一定不可見"],
         "answer": 0,
@@ -95,6 +154,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["compression", "pruning", "quantization", "壓縮", "压缩", "剪枝", "量化", "distill"],
+        "slug": "model-compression",
         "question": "知識蒸餾與直接使用硬標籤相比，教師分布可額外提供什麼？",
         "options": ["類別間的相對相似性", "保證學生模型更大", "保證沒有資料偏誤", "消除所有推論成本"],
         "answer": 0,
@@ -102,6 +162,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["domain", "adaptation", "領域", "领域", "transfer"],
+        "slug": "transfer-learning",
         "question": "領域適應假設最直接處理哪一種問題？",
         "options": ["來源與目標資料分布不同", "模型沒有任何參數", "標籤只能是連續值", "資料完全相同"],
         "answer": 0,
@@ -109,6 +170,7 @@ QUIZ_BANK = [
     },
     {
         "keywords": ["meta", "後設", "元学习", "few-shot"],
+        "slug": "meta-learning",
         "question": "後設學習中的 episode 通常模擬什麼？",
         "options": ["部署時會遇到的小型任務", "單一固定批次的排序", "硬體溫度變化", "資料壓縮格式"],
         "answer": 0,
