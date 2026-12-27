@@ -42,6 +42,7 @@ for chapter in chapters:
     assert all("$" not in value for value in fields), f"Raw TeX in {chapter['slug']} quiz"
     if "$" in quiz["question"]:
         assert "<math" in rendered["question"]
+        assert quiz.get("reading", "").strip(), f"Missing formula reading for {chapter['slug']}"
 assert all(c["objectives"] for c in chapters), "Missing chapter objectives"
 assert all(c["source_sections"] for c in chapters), "Missing source-topic mapping"
 assert all(c["editorial_status"] == "sentence-reviewed" for c in chapters), "Review state drift"

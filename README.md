@@ -14,6 +14,7 @@
 - 六個公式旁互動視覺化：線性回歸、softmax／交叉熵、卷積乘加、注意力熱圖、擴散係數與折扣回報。
 - 每個區塊公式都可逐項拆解符號；互動會同步更新數值代入、圖形與文字解釋。
 - 每個互動都附有緊鄰原公式的無 JavaScript 靜態解讀。
+- 觀念檢核中的公式題保留 MathML，也附上文字讀法。純文字閱讀時仍能分辨根號與下標。
 - 章節學習目標、觀念檢核、答案解釋與遷移問題。
 - 依主題策展的原始論文與資料更新，含截至 2026 年 7 月複核的研究雷達。
 - GitHub Pages 自動建置與部署 workflow。
@@ -63,7 +64,7 @@ python -m http.server 8000 --directory site
 make browser-smoke
 ```
 
-這項測試會檢查桌面版、行動版、搜尋、閱讀進度與無 JavaScript 閱讀路徑，並輸出 `reports/browser-smoke.json`。
+這項測試會檢查桌面版、行動版、搜尋、閱讀進度與無 JavaScript 閱讀路徑，並輸出 `reports/browser-smoke.json`。截圖存入 `test-results/`，報告中的路徑從專案根目錄算起。
 
 ## 發布至 GitHub Pages
 

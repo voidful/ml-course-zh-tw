@@ -11,8 +11,8 @@ from playwright.sync_api import Page, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 REPORT = ROOT / "reports" / "browser-smoke.json"
-DESKTOP = ROOT.parent / "leedl-tw-preview-desktop.png"
-MOBILE = ROOT.parent / "leedl-tw-preview-mobile.png"
+DESKTOP = ROOT / "test-results" / "leedl-tw-preview-desktop.png"
+MOBILE = ROOT / "test-results" / "leedl-tw-preview-mobile.png"
 
 
 def browser_fixture() -> dict[str, dict[str, str]]:
@@ -176,7 +176,9 @@ def main() -> int:
         page.keyboard.press("Enter")
         assert page.evaluate("location.hash") == "#/chapter/self-attention"
         assert page.evaluate("document.activeElement.id") == "lesson"
-        assert page.locator(".quiz-question math").count() == 1
+        assert page.locator(".quiz-question math msqrt").count() == 1
+        assert "平方根" in page.locator(".quiz-question").inner_text()
+        assert page.locator(".quiz-options").get_attribute("aria-describedby") == "quiz-question"
         page.locator(".quiz-option input").nth(1).check()
         page.locator(".quiz-submit").click()
         assert "答對" in page.locator(".quiz-status").inner_text()
@@ -248,7 +250,7 @@ def main() -> int:
             "collapsible_tex_source": "pass",
             "formula_explorers": "pass",
             "interactive_labs": 6,
-            "screenshot": str(DESKTOP),
+            "screenshot": DESKTOP.relative_to(ROOT).as_posix(),
         }
         desktop.close()
 
@@ -283,7 +285,7 @@ def main() -> int:
             "navigation": "pass",
             "interactive_formula": "pass",
             "horizontal_overflow": "none",
-            "screenshot": str(MOBILE),
+            "screenshot": MOBILE.relative_to(ROOT).as_posix(),
         }
         mobile.close()
 

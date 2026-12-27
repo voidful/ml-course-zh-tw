@@ -423,6 +423,7 @@ h1:hover .headerlink, h2:hover .headerlink, h3:hover .headerlink, h4:hover .head
 .quiz-jump { color: var(--accent-strong); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .quiz-note { font-size: .84rem; color: var(--muted); margin: .8rem 0 0; }
 .quiz-question { margin: .35rem 0 1rem; font-weight: 750; }
+.quiz-reading { display: block; margin-top: .4rem; font-size: .95rem; font-weight: 500; color: var(--muted); }
 .quiz-options { display: grid; gap: .55rem; }
 .quiz-option { display: grid; grid-template-columns: 22px 1fr; gap: .65rem; align-items: start; padding: .68rem .75rem; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .quiz-option:hover { background: var(--surface-2); }

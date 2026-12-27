@@ -123,8 +123,9 @@ function quizHTML(chapter) {
   return `<section id="quiz" tabindex="-1" class="quiz-panel" aria-labelledby="quiz-title">
     <p class="panel-kicker">互動版補充</p>
     <h2 id="quiz-title" class="panel-title">觀念檢核</h2>
-    <p class="quiz-question">${view.question}</p>
-    <div class="quiz-options" role="radiogroup" aria-label="答案選項">
+    <p id="quiz-question" class="quiz-question">${view.question}${q.reading
+      ? `<span class="quiz-reading">${escapeHTML(q.reading)}</span>` : ""}</p>
+    <div class="quiz-options" role="radiogroup" aria-label="答案選項" aria-describedby="quiz-question">
       ${view.options.map((option, index) => `<label class="quiz-option"><input type="radio" name="quiz-${escapeHTML(chapter.slug)}" value="${index}"><span>${option}</span></label>`).join("")}
     </div>
     <div class="quiz-actions">

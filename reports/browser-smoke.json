@@ -8,14 +8,14 @@
     "collapsible_tex_source": "pass",
     "formula_explorers": "pass",
     "interactive_labs": 6,
-    "screenshot": "/home/voidful/leedl-tw-preview-desktop.png"
+    "screenshot": "test-results/leedl-tw-preview-desktop.png"
   },
   "mobile": {
     "status": "pass",
     "navigation": "pass",
     "interactive_formula": "pass",
     "horizontal_overflow": "none",
-    "screenshot": "/home/voidful/leedl-tw-preview-mobile.png"
+    "screenshot": "test-results/leedl-tw-preview-mobile.png"
   },
   "no_javascript": {
     "status": "pass",
