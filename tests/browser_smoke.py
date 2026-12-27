@@ -189,6 +189,16 @@ def main() -> int:
             assert page.locator(".search-result").first.get_attribute("href") == "#/chapter/self-attention"
         page.locator("#search-input").press("Enter")
         page.wait_for_selector('[data-lab="attention"]')
+        page.keyboard.press("Tab")
+        assert page.locator(".quiz-jump").evaluate("e => e === document.activeElement")
+        page.keyboard.press("Enter")
+        page.locator(".quiz-review").focus()
+        page.keyboard.press("Enter")
+        assert "飽和" in page.locator(".quiz-passage").inner_text()
+        page.keyboard.press("Tab")
+        assert page.locator(".quiz-return").evaluate("e => e === document.activeElement")
+        page.keyboard.press("Enter")
+        assert page.evaluate("document.activeElement.id") == "quiz"
         assert page.locator(".quiz-option input").nth(1).is_checked()
         assert page.locator(".quiz-feedback").is_visible()
         page.locator(".quiz-retry").click()

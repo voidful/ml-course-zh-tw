@@ -394,13 +394,48 @@ function setupChapterInteractions(chapter) {
     saveProgress();
   });
 
+  function showQuiz() {
+    $("#quiz").focus({preventScroll: true});
+    $("#quiz").scrollIntoView({block: "start"});
+  }
+
   $(".quiz-jump").addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     history.replaceState(null, "", event.currentTarget.hash);
-    $("#quiz").focus({preventScroll: true});
-    $("#quiz").scrollIntoView({block: "start"});
+    showQuiz();
   });
+
+  // Link only an unambiguous paragraph in the source, excluding injected lab text.
+  const hint = chapter.quiz.review_hint;
+  const passages = hint ? $$(".prose p").filter(p =>
+    !p.closest(".lab-panel") && p.textContent.includes(hint)
+  ) : [];
+  if (passages.length === 1) {
+    const passage = passages[0];
+    const review = document.createElement("button");
+    review.type = "button";
+    review.className = "quiz-review";
+    review.textContent = "回看相關段落";
+    $(".quiz-status").before(review);
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "quiz-return";
+    back.textContent = "回到觀念檢核";
+    review.addEventListener("click", () => {
+      passage.classList.add("quiz-passage");
+      passage.tabIndex = -1;
+      passage.after(back);
+      passage.focus({preventScroll: true});
+      passage.scrollIntoView({block: "center"});
+    });
+    back.addEventListener("click", () => {
+      back.remove();
+      passage.classList.remove("quiz-passage");
+      passage.removeAttribute("tabindex");
+      showQuiz();
+    });
+  }
 
   const options = $$(".quiz-option");
   const submit = $(".quiz-submit");
@@ -1009,7 +1044,14 @@ function search(query) {
     return {chapter, score, snippet};
   }).filter(x => x.score > 0).sort((a,b) => b.score - a.score).slice(0, 20);
   results.innerHTML = ranked.length ? ranked.map(({chapter, snippet}) => `<a class="search-result" href="#/chapter/${encodeURIComponent(chapter.slug)}"><strong>${highlight(chapter.title, query)}</strong><span>${highlight(snippet, query)}…</span></a>`).join("") : `<div class="search-empty">找不到「${escapeHTML(query)}」。可改用英文術語或較短關鍵字。</div>`;
-  $$(".search-result", results).forEach(link => link.addEventListener("click", () => $("#search-dialog").close()));
+  $$(".search-result", results).forEach(link => link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    $("#search-dialog").close();
+    // The lesson root survives asynchronous chapter changes and same-page searches.
+    const lesson = $("#lesson");
+    lesson.focus({preventScroll: true});
+    if (link.hash === location.hash) lesson.scrollIntoView({block: "start"});
+  }));
 }
 
 function setupGlobalUI() {

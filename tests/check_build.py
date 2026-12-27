@@ -86,6 +86,9 @@ for chapter in chapters:
     assert fragment.exists(), f"Missing fragment: {fragment}"
     assert static_page.exists(), f"Missing static page: {static_page}"
     fragment_text = fragment.read_text("utf-8")
+    hint = chapter["quiz"]["review_hint"]
+    paragraphs = BeautifulSoup(fragment_text, "html.parser").find_all("p")
+    assert sum(hint in p.get_text() for p in paragraphs) == 1, f"Ambiguous quiz passage for {chapter['slug']}"
     static_text = static_page.read_text("utf-8")
     all_generated.extend([fragment_text, static_text])
     assert not re.search(r"<script\b", fragment_text, re.I), f"Source script tag in {chapter['source']}"

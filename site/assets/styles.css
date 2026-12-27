@@ -402,6 +402,23 @@ h1:hover .headerlink, h2:hover .headerlink, h3:hover .headerlink, h4:hover .head
 .glossary-tooltip strong, .glossary-tooltip span { display: block; }
 .glossary-tooltip span { margin-top: .18rem; opacity: .82; font-size: .73rem; }
 
+.quiz-review, .quiz-return {
+  min-height: 44px;
+  border-radius: .6rem;
+  padding: .55rem .9rem;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-weight: 700;
+  cursor: pointer;
+}
+.quiz-review:hover, .quiz-return:hover { background: var(--accent-soft); }
+.prose .quiz-passage {
+  border-radius: .4rem;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 .4rem var(--accent-soft);
+  scroll-margin-block: 6rem;
+}
 .quiz-panel { scroll-margin-top: 86px; }
 .quiz-jump { color: var(--accent-strong); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .quiz-note { font-size: .84rem; color: var(--muted); margin: .8rem 0 0; }
