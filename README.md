@@ -4,6 +4,8 @@
 
 教學架構參考 `voidful/tutorial-creator`。繁中用語與編輯原則參考 `voidful/hung-yi-lee-skill` 及 `voidful/michelin`。網站預設採靜態建置，不需要帳號或後端服務。
 
+[文件](docs) · [Python 套件設定](pyproject.toml) · [相依套件](requirements.txt) · [測試](tests)
+
 ## 目前範圍
 
 - 20 章繁中教學重編稿。
